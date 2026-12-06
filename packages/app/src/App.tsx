@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage'
+import WorkshopsPage from './pages/WorkshopsPage'
 import GameDetailPage from './pages/GameDetailPage'
 import AchievementsPage from './pages/AchievementsPage'
 import DuelsPage from './pages/DuelsPage'
@@ -29,6 +30,7 @@ function App() {
               <Routes>
                 <Route path="/" element={<Layout />}>
                   <Route index element={<HomePage />} />
+                  <Route path="workshops" element={<WorkshopsPage />} />
                   <Route path="game/:gameId" element={<GameDetailPage />} />
                   <Route path="duels" element={<DuelsPage />} />
                   <Route path="duels/records" element={<DuelRecordsPage />} />

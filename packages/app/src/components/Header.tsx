@@ -127,6 +127,14 @@ const Header = () => {
             <div className="flex items-center gap-4 flex-1 justify-end">
               <SearchBar onSearch={handleSearch} />
               <Link
+                to="/workshops"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-dark-card border border-neon-blue/30 hover:bg-dark-border hover:border-neon-blue/60 transition-all flex-shrink-0 group"
+                title="Creation Workshops - build, verify and share levels"
+              >
+                <i className="fas fa-hammer text-neon-blue group-hover:animate-pulse"></i>
+                <span className="hidden xl:inline font-medium text-gray-300">Workshops</span>
+              </Link>
+              <Link
                 to="/duels"
                 className="flex items-center gap-2 px-4 py-2 rounded-lg bg-dark-card border border-neon-green/30 hover:bg-dark-border hover:border-neon-green/60 transition-all flex-shrink-0 group"
                 title="Duel Arena - local and AI battles"

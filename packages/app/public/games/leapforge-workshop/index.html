@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#07131b">
+  <title>跃铸工坊 · 60 关与每日挑战</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307131b'/%3E%3Cpath d='M12 45h13V31h12V18h15' fill='none' stroke='%234de8e1' stroke-width='7'/%3E%3Cpath d='m41 12 11 6-11 6' fill='%23ffbd59'/%3E%3C/svg%3E">
+  <script>
+    window.__BOOTERR = [];
+    window.addEventListener('error', function (e) { window.__BOOTERR.push(String(e.message || e.error || '脚本错误')); });
+    window.addEventListener('unhandledrejection', function (e) { window.__BOOTERR.push(String(e.reason && e.reason.message || e.reason || '未处理的异步错误')); });
+    window.__NET = { fetch: 0, xhr: 0, websocket: 0, beacon: 0, external: 0, requests: [] };
+    (function () {
+      function audit(kind, raw) {
+        var url = typeof raw === 'string' ? raw : (raw && raw.url) || '';
+        try {
+          var parsed = new URL(url, location.href);
+          var external = (parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.origin !== location.origin;
+          window.__NET[kind]++;
+          window.__NET.requests.push({ kind: kind, url: parsed.href, external: external });
+          if (external) window.__NET.external++;
+        } catch (_) {
+          window.__NET[kind]++;
+          window.__NET.requests.push({ kind: kind, url: String(url), external: false });
+        }
+      }
+      if (window.fetch) {
+        var originalFetch = window.fetch;
+        window.fetch = function () { audit('fetch', arguments[0]); return originalFetch.apply(this, arguments); };
+      }
+      if (window.XMLHttpRequest) {
+        var open = window.XMLHttpRequest.prototype.open;
+        window.XMLHttpRequest.prototype.open = function (method, url) { audit('xhr', url); return open.apply(this, arguments); };
+      }
+      if (window.WebSocket) {
+        var NativeSocket = window.WebSocket;
+        window.WebSocket = new Proxy(NativeSocket, { construct: function (target, args) { audit('websocket', args[0]); return Reflect.construct(target, args); } });
+      }
+      if (navigator.sendBeacon) {
+        var beacon = navigator.sendBeacon.bind(navigator);
+        navigator.sendBeacon = function (url, data) { audit('beacon', url); return beacon(url, data); };
+      }
+    }());
+  </script>
+  <style>
+    :root{color-scheme:dark;--ink:#07131b;--panel:#0b1d27;--panel2:#102833;--line:#24434e;--cyan:#4de8e1;--cyan2:#1a9ea7;--amber:#ffbd59;--red:#ff6474;--text:#e8f6f4;--muted:#83a6ad;--cell:24px}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:var(--text);font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif}body{overflow-x:hidden;background-image:radial-gradient(circle at 15% -10%,#113747 0,transparent 36%),linear-gradient(180deg,#07151e,#050e14)}button,input,textarea,select{font:inherit}button{color:var(--text);background:#122b36;border:1px solid #2a4b57;border-radius:6px;padding:8px 12px;cursor:pointer;letter-spacing:.04em}button:hover{border-color:var(--cyan2);background:#173844}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:2px}button:disabled{opacity:.38;cursor:not-allowed}.primary{background:var(--cyan);border-color:var(--cyan);color:#042126;font-weight:800}.primary:hover{background:#83fff5;color:#042126}.amber{background:var(--amber);border-color:var(--amber);color:#291a03;font-weight:800}.danger{color:#ff9aa5;border-color:#753642}.ghost{background:transparent}.small{padding:5px 8px;font-size:12px}.hidden{display:none!important}
+    #app{width:min(1500px,100%);margin:auto;padding:12px 18px 22px}.topbar{height:58px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);margin-bottom:12px}.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left}.brand-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--cyan);color:var(--cyan);font-weight:900;clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%)}.brand strong{font-size:18px;letter-spacing:.16em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em;margin-top:2px}.topnav{display:flex;gap:6px;margin-left:20px}.topnav button{border-color:transparent;background:transparent;color:var(--muted)}.topnav button.active{color:var(--cyan);border-bottom-color:var(--cyan);border-radius:0}.top-spacer{flex:1}.mode-chip{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--amber);border:1px solid #69532f;padding:5px 9px;border-radius:4px}.icon-btn{width:36px;height:34px;padding:0;display:grid;place-items:center}
+    .workbench{display:grid;grid-template-columns:154px minmax(480px,1fr) 224px;gap:12px;align-items:start}.side-panel{background:linear-gradient(180deg,rgba(15,39,50,.96),rgba(8,25,34,.96));border:1px solid var(--line);border-radius:8px;overflow:hidden}.panel-heading{display:flex;align-items:center;justify-content:space-between;padding:10px 11px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;color:#b9d5d8}.panel-heading span{color:var(--cyan);font:10px ui-monospace,monospace}.tools{padding:7px;display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:520px;overflow:auto}.tool{min-height:43px;padding:5px 3px;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#a9c3c8}.tool b{font:17px ui-monospace,monospace;color:var(--cyan)}.tool[data-tool="coin"] b,.tool[data-tool="spring"] b,.tool[data-tool="goal"] b,.tool[data-tool="portalB"] b{color:var(--amber)}.tool[data-tool="spike"] b{color:var(--red)}.tool.active{border-color:var(--cyan);background:#16424b;color:white;box-shadow:inset 0 0 0 1px rgba(77,232,225,.16)}.history-row{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:7px;border-top:1px solid var(--line)}
+    .center-column{min-width:0}.stage-wrap{position:relative;width:100%;aspect-ratio:40/22;background:#06151d;border:1px solid #315560;border-radius:8px;overflow:hidden;box-shadow:0 16px 50px #0007}canvas{display:block;width:100%;height:100%;touch-action:none;image-rendering:auto;cursor:crosshair}.stage-corner{position:absolute;pointer-events:none;width:18px;height:18px;border-color:var(--cyan);opacity:.6}.stage-corner.tl{left:7px;top:7px;border-left:1px solid;border-top:1px solid}.stage-corner.br{right:7px;bottom:7px;border-right:1px solid;border-bottom:1px solid}.hud{display:flex;align-items:center;gap:14px;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-top:0;background:#0a1b24;border-radius:0 0 7px 7px;font:12px ui-monospace,"Microsoft YaHei",monospace;color:#a9c7cb}.hud strong{color:var(--text)}.hud .score{color:var(--amber)}.hud .spacer{flex:1}.hint-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);max-width:40%}
+    .editor-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.editor-actions button{font-size:12px;padding:7px 9px}.play-actions{display:flex;gap:7px;margin-top:9px}.play-actions button{font-size:12px}.inspector{padding:11px}.field{margin-bottom:12px}.field label{display:flex;justify-content:space-between;align-items:center;color:#a8c2c7;font-size:11px;margin-bottom:5px}.field label output{color:var(--amber);font:11px ui-monospace,monospace}.field input,.field textarea,.field select{width:100%;background:#071820;border:1px solid #294752;color:var(--text);border-radius:5px;padding:7px;font-size:12px}.field textarea{resize:vertical;min-height:52px}.field input[type=range]{padding:0;accent-color:var(--cyan);border:0;background:transparent}.subhead{font-size:11px;color:var(--cyan);letter-spacing:.12em;border-top:1px solid var(--line);padding-top:12px;margin:15px 0 10px}.selection-empty{font-size:11px;line-height:1.7;color:var(--muted);border:1px dashed #2b4a54;padding:9px;border-radius:5px}.validation-box{font-size:11px;line-height:1.55;color:var(--muted);background:#071820;border-left:2px solid #365661;padding:8px;margin:10px 0;min-height:48px}.validation-box.ok{border-color:var(--cyan);color:#a8e7df}.validation-box.bad{border-color:var(--red);color:#ffb1b8}.full{width:100%}
+    .overlay{position:absolute;inset:0;z-index:5;background:rgba(4,15,22,.9);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;overflow:auto}.title-card{width:min(860px,96%);padding:24px 28px;position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:24px;align-items:center}.title-main{min-width:0}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.24em;color:var(--cyan);margin-bottom:12px}.title-card h1{font-size:clamp(38px,5vw,64px);line-height:1;margin:0;letter-spacing:.12em;text-shadow:3px 3px 0 #113842}.title-en{font:12px ui-monospace,monospace;letter-spacing:.35em;color:var(--amber);margin:12px 0 16px}.title-card .lead{font-size:17px;margin:0 0 8px}.title-card .desc{color:var(--muted);font-size:12px;line-height:1.7;max-width:480px}.title-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 12px}.title-buttons button{padding:9px 14px}.title-meta{display:flex;gap:18px;color:#7e9ba2;font:11px ui-monospace,"Microsoft YaHei",monospace}.title-meta b{color:var(--amber)}.blueprint-lines{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 49.8%,rgba(77,232,225,.04) 50%,transparent 50.2%)}
+    .daily-card{min-width:0;padding:16px;background:linear-gradient(145deg,#102c38f2,#081923f2);border:1px solid #35606c;border-radius:9px;box-shadow:0 10px 30px #0005}.daily-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #2b4b56;padding-bottom:9px;margin-bottom:9px}.daily-head strong{font-size:16px;color:var(--amber);letter-spacing:.08em}.daily-head span{font:10px ui-monospace,monospace;color:var(--cyan)}.daily-date{font:12px ui-monospace,monospace;color:#d7eeee}.daily-seed{font:10px ui-monospace,monospace;color:#749aa4;margin:3px 0 10px}.daily-selected{padding:9px;background:#071922;border-left:2px solid var(--cyan);margin-bottom:9px}.daily-selected b{display:block;font-size:14px;margin-bottom:4px}.daily-selected span{display:block;color:#b6cdd1;font-size:11px;line-height:1.55}.daily-selected small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.daily-card .primary{width:100%;padding:8px;font-size:12px}.calendar-label{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;color:#a9c6ca;font-size:11px}.calendar-label b{color:var(--amber);font-size:13px}.daily-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.daily-day{min-width:0;text-align:center;padding:5px 1px;background:#0b202a;border:1px solid #274852;border-radius:4px;color:#71939c}.daily-day span,.daily-day small{display:block;font-size:8px}.daily-day b{display:block;font:12px ui-monospace,monospace;color:#adc5ca;margin:2px 0}.daily-day.today{border-color:var(--amber)}.daily-day.done{background:#123c3d;border-color:#3a9d91;color:#8ff5d8}.daily-day.done b,.daily-day.done small{color:#8ff5d8}.daily-foot{display:flex;justify-content:space-between;margin-top:8px;color:#7699a2;font-size:10px}.daily-foot b{color:var(--cyan)}
+    .daily-session{margin-top:8px;padding:8px 11px;border:1px solid #3b6670;border-left:3px solid var(--amber);border-radius:5px;background:#0b222c;color:#c5dcdf;font-size:11px;line-height:1.6}.stage-daily-session{position:absolute;z-index:4;top:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;margin:0;text-align:center;pointer-events:none;background:#071820ed}
+    .stage-wrap[data-daily-theme="amber"]{border-color:var(--amber);box-shadow:0 12px 42px #ffbd5918}.stage-wrap[data-daily-theme="violet"]{border-color:#c7a0ff;box-shadow:0 12px 42px #c7a0ff20}.stage-wrap[data-daily-theme="cyan"]{border-color:var(--cyan)}
+    .level-card{width:94%;height:94%;padding:18px;background:#091b25f2;border:1px solid #2d505b;border-radius:8px;display:flex;flex-direction:column}.level-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}.level-head h2{font-size:20px;margin:0;letter-spacing:.08em}.level-head span{color:var(--muted);font-size:11px}.level-head .spacer{flex:1}.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;overflow:auto;padding:12px 2px;min-height:0}.level-item{text-align:left;min-height:70px;padding:8px;position:relative;background:#0d2530}.level-item .num{font:10px ui-monospace,monospace;color:var(--cyan)}.level-item strong{display:block;font-size:12px;margin:5px 0}.level-item small{display:block;color:var(--muted);font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.level-item .medal{position:absolute;right:7px;top:7px;color:var(--amber);font-size:10px}.level-item:hover{transform:translateY(-1px)}
+    .result-card{width:min(420px,88%);padding:26px;text-align:center;background:#0b202af5;border:1px solid #355863;border-radius:8px}.result-symbol{font-size:36px;color:var(--amber)}.result-card h2{font-size:28px;margin:8px 0}.result-card p{color:var(--muted);font-size:13px;line-height:1.7}.result-stats{display:flex;justify-content:center;gap:24px;margin:18px 0;font:12px ui-monospace,"Microsoft YaHei",monospace}.result-stats b{display:block;font-size:22px;color:var(--amber);margin-top:4px}.result-buttons{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+    #touch-controls{display:none;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;touch-action:none}.touch-group{display:flex;gap:8px}.touch-key{width:54px;height:48px;padding:0;font-size:20px;background:#102c39;border-color:#3b626e;user-select:none;-webkit-user-select:none}.touch-key.jump{width:76px;color:var(--amber);border-color:#8d6937;font-size:13px}.touch-key.active{background:#225363;border-color:var(--cyan)}
+    .statusbar{display:flex;justify-content:space-between;gap:12px;color:#587a83;font:10px ui-monospace,"Microsoft YaHei",monospace;padding:12px 2px 0}.statusbar span:last-child{text-align:right}
+    #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:40;background:#102b36;border:1px solid var(--cyan2);box-shadow:0 8px 30px #0009;padding:10px 18px;border-radius:6px;font-size:12px;opacity:0;pointer-events:none;transition:.18s}#toast.show{opacity:1;transform:translate(-50%,0)}#toast.error{border-color:var(--red);color:#ffc0c6}
+    #modal-backdrop{position:fixed;inset:0;z-index:30;background:#02090dc9;display:flex;align-items:center;justify-content:center;padding:18px}#modal{width:min(600px,100%);max-height:88vh;overflow:auto;background:#0c202a;border:1px solid #31525e;border-radius:9px;box-shadow:0 20px 80px #000b;padding:18px}.modal-head{display:flex;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}.modal-head h2{font-size:18px;margin:0}.modal-head .spacer{flex:1}.modal-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:14px}.code-area{width:100%;min-height:130px;resize:vertical;background:#05151d;border:1px solid #2b4a55;color:#a9e8e2;border-radius:5px;padding:10px;font:11px ui-monospace,monospace;word-break:break-all}.modal-note{font-size:11px;line-height:1.7;color:var(--muted)}.slot-list{display:grid;gap:8px}.slot{display:grid;grid-template-columns:1fr auto;gap:8px;padding:11px;background:#091922;border:1px solid #27444e;border-radius:6px}.slot h3{margin:0 0 5px;font-size:13px}.slot p{margin:0;color:var(--muted);font-size:10px}.slot-buttons{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.slot.empty{align-items:center;color:var(--muted);font-size:12px}.inline-input{background:#06161e;border:1px solid #355661;color:white;border-radius:4px;padding:6px;width:150px}
+    #test-report{position:fixed;z-index:50;left:8px;bottom:8px;max-width:min(760px,95vw);max-height:42vh;overflow:auto;background:#031017ed;border:1px solid var(--cyan);color:#bcebe6;padding:8px;font:10px ui-monospace,monospace;white-space:pre-wrap;pointer-events:none}.no-auto *,.no-auto *::before,.no-auto *::after{animation:none!important;transition:none!important}
+    body.play-mode .workbench{grid-template-columns:minmax(480px,1100px);justify-content:center}body.play-mode #tool-panel{display:none}body.title-mode .workbench,body.level-mode .workbench{grid-template-columns:minmax(480px,1fr)}body.title-mode #tool-panel,body.title-mode #inspector-panel,body.level-mode #tool-panel,body.level-mode #inspector-panel{display:none}body.title-mode .center-column{max-width:1100px;margin:auto;width:100%}
+    @media (pointer:coarse),(max-width:900px){#touch-controls{display:flex}.statusbar{display:none}}
+    @media(max-width:1050px){#app{padding:8px}.workbench{grid-template-columns:130px minmax(420px,1fr) 196px;gap:7px}.inspector{padding:8px}.topnav{margin-left:4px}.brand small{display:none}.hint-line{display:none}.level-grid{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:760px){.topbar{height:auto;min-height:52px;flex-wrap:wrap;gap:6px;padding-bottom:7px}.brand strong{font-size:15px}.topnav{order:3;width:100%;justify-content:center}.topnav button{padding:5px 12px}.mode-chip{display:none}.workbench,body.play-mode .workbench{display:flex;flex-direction:column}.center-column{width:100%;order:1}.side-panel{width:100%;order:2}#tool-panel{order:2}#inspector-panel{order:3}.tools{grid-template-columns:repeat(7,1fr);max-height:none}.tool{min-height:42px}.history-row{grid-template-columns:1fr 1fr}.level-grid{grid-template-columns:repeat(3,1fr)}.level-card{height:96%;padding:10px}.title-card{padding:16px}.title-card h1{font-size:38px}.title-card .lead{font-size:13px}.title-card .desc{font-size:10px}.title-buttons{margin:10px 0}.title-meta{font-size:9px}.hud{font-size:10px;gap:8px}.editor-actions{justify-content:center}.top-spacer{display:block}.overlay{position:absolute}.result-card{padding:16px}.result-card h2{font-size:22px}}
+    @media(max-width:760px){body.title-mode .stage-wrap{min-height:690px;aspect-ratio:auto}body.title-mode #game{position:absolute;inset:0}body.title-mode .center-column{margin:0;max-width:100%}body.title-mode .title-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;max-width:100%;margin:0;padding:16px 13px}body.title-mode .title-main{max-width:100%;overflow-wrap:anywhere}body.title-mode .title-card h1{font-size:34px}body.title-mode .title-en{margin:8px 0 10px}body.title-mode .title-card .desc{margin:6px 0}body.title-mode .title-buttons{margin:8px 0}body.title-mode .title-buttons button{padding:7px 10px;font-size:11px}.daily-card{width:100%;max-width:100%;padding:12px;overflow:hidden}.daily-head{flex-wrap:wrap;margin-bottom:6px;padding-bottom:6px}.daily-selected{padding:7px;margin-bottom:7px}.calendar-label{flex-wrap:wrap;gap:4px;margin-top:8px}.daily-calendar{width:100%;gap:3px}.daily-day{padding:4px 1px}.daily-foot{flex-wrap:wrap;gap:4px}.daily-session{font-size:10px}.level-item{min-height:66px}}
+  </style>
+</head>
+<body class="title-mode">
+<div id="app">
+  <header class="topbar">
+    <button class="brand" id="brand-home" aria-label="返回标题">
+      <span class="brand-mark">跃</span><span><strong>跃铸工坊</strong><small>LEAPFORGE WORKSHOP</small></span>
+    </button>
+    <nav class="topnav" aria-label="主导航">
+      <button id="nav-title">首页</button><button id="nav-levels">官方关卡</button><button id="nav-editor" class="active">工坊</button>
+    </nav>
+    <div class="top-spacer"></div><span class="mode-chip" id="mode-label">BLUEPRINT / 01</span>
+    <button class="icon-btn" id="pause-btn" title="暂停 / 继续（P）" aria-label="暂停">Ⅱ</button>
+    <button class="icon-btn" id="mute-btn" title="静音（M）" aria-label="静音">♪</button>
+  </header>
+
+  <main class="workbench">
+    <aside class="side-panel" id="tool-panel">
+      <div class="panel-heading">构件库 <span>TOOLS</span></div>
+      <div class="tools" id="tools">
+        <button class="tool active" data-tool="select"><b>↖</b>选择拖动</button>
+        <button class="tool" data-tool="erase"><b>⌫</b>删除</button>
+        <button class="tool" data-tool="#"><b>■</b>实体块</button>
+        <button class="tool" data-tool="C"><b>▰</b>悬崖块</button>
+        <button class="tool" data-tool="/"><b>╱</b>右升坡</button>
+        <button class="tool" data-tool="\"><b>╲</b>左升坡</button>
+        <button class="tool" data-tool="="><b>═</b>单向板</button>
+        <button class="tool" data-tool="spawn"><b>◉</b>出生点</button>
+        <button class="tool" data-tool="goal"><b>⚑</b>终点门</button>
+        <button class="tool" data-tool="spike"><b>▲</b>尖刺</button>
+        <button class="tool" data-tool="coin"><b>●</b>金币</button>
+        <button class="tool" data-tool="enemy"><b>◆</b>巡逻机</button>
+        <button class="tool" data-tool="spring"><b>⇈</b>弹簧</button>
+        <button class="tool" data-tool="portalA"><b>A</b>传送门 A</button>
+        <button class="tool" data-tool="portalB"><b>B</b>传送门 B</button>
+      </div>
+      <div class="history-row"><button id="undo-btn" class="small">↶ 撤销</button><button id="redo-btn" class="small">↷ 重做</button></div>
+    </aside>
+
+    <section class="center-column">
+      <div class="stage-wrap" id="stage-wrap">
+        <canvas id="game" width="960" height="528" role="img" aria-label="跃铸工坊 40 乘 22 平台关卡画布">浏览器需要支持 Canvas。</canvas>
+        <i class="stage-corner tl"></i><i class="stage-corner br"></i>
+        <div class="overlay" id="title-screen">
+          <div class="blueprint-lines"></div>
+          <div class="title-card">
+            <div class="title-main">
+              <div class="eyebrow">BLUEPRINT SYSTEM / 60 ARCHIVES</div>
+              <h1>跃铸工坊</h1><div class="title-en">LEAPFORGE WORKSHOP</div>
+              <p class="lead">画一条能抵达终点的路。</p>
+              <p class="desc">60 张官方蓝图循序渐进。铺设地形，调校重力与跳跃，放入机关和巡逻机；每张蓝图都能立即试玩、验证并压缩成分享码。</p>
+              <div class="title-buttons"><button class="primary" id="quick-start">开始第一关</button><button class="amber" id="open-editor">创建蓝图</button><button id="open-levels">60 张官方蓝图</button><button class="ghost" id="platform-share">分享工坊</button></div>
+              <div class="title-meta"><span>网格 <b>40 × 22</b></span><span>固定步长 <b>60 HZ</b></span><span>最佳分 <b id="title-best">0</b></span></div>
+              <p class="desc">方向键 / WASD 移动 · 空格 / W / ↑ 跳跃 · P 暂停 · M 静音</p>
+            </div>
+            <aside class="daily-card" aria-label="每日挑战与打卡日历">
+              <div class="daily-head"><strong>每日挑战</strong><span>UTC DAILY</span></div>
+              <div class="daily-date" id="daily-date">----年--月--日 · UTC</div><div class="daily-seed" id="daily-seed">SEED --------</div>
+              <div class="daily-selected"><b id="daily-level">-- · 蓝图</b><span id="daily-modifier">确定性变体</span><small id="daily-par">目标计算中</small></div>
+              <button class="primary" id="daily-start">开始今日挑战</button>
+              <div class="calendar-label"><span>打卡日历 · 最近 7 天</span><span>连续 <b id="daily-streak">0</b> 天</span></div>
+              <div class="daily-calendar" id="daily-calendar"></div>
+              <div class="daily-foot"><span>仅真实通关标记</span><span>累计 <b id="daily-total">0</b> 天</span></div>
+            </aside>
+          </div>
+        </div>
+        <div class="overlay hidden" id="level-screen">
+          <div class="level-card"><div class="level-head"><h2>官方蓝图档案</h2><span>60 张 · 每关均有确定性参考路线</span><div class="spacer"></div><button class="small" id="close-levels">返回</button></div><div class="level-grid" id="level-grid"></div></div>
+        </div>
+        <div class="overlay hidden" id="result-screen">
+          <div class="result-card"><div class="result-symbol" id="result-symbol">◇</div><h2 id="result-title">测试完成</h2><p id="result-message"></p><div class="result-stats"><span>得分<b id="result-score">0</b></span><span>金币<b id="result-coins">0</b></span><span>用时<b id="result-time">0.0s</b></span></div><div class="result-buttons"><button class="primary" id="result-restart">再试一次</button><button id="result-next">下一关</button><button id="result-editor">回工坊</button><button id="result-title-btn">回标题</button></div></div>
+        </div>
+        <div class="daily-session stage-daily-session hidden" id="daily-session" aria-live="polite"></div>
+      </div>
+      <div class="hud" id="hud"><strong id="hud-level">自由蓝图</strong><span class="score">分数 <b id="hud-score">000000</b></span><span>金币 <b id="hud-coins">0/0</b></span><span>时间 <b id="hud-time">00.00</b></span><span class="hint-line" id="hud-hint">抵达终点门</span><div class="spacer"></div><span id="hud-state">编辑中</span></div>
+      <div class="editor-actions" id="editor-actions"><button class="primary" id="test-btn">▶ 测试蓝图</button><button id="validate-btn">◎ 可达性验证</button><button id="save-btn">▣ 存档槽</button><button id="export-btn">⇧ 导出分享码</button><button id="import-btn">⇩ 导入</button><button id="new-btn">＋ 新建</button></div>
+      <div class="play-actions hidden" id="play-actions"><button id="restart-btn">↻ 重新开始（R）</button><button id="replay-btn">◎ 播放参考路线</button><button id="back-editor-btn">⌘ 返回工坊</button></div>
+      <div id="touch-controls" aria-label="触屏操作"><div class="touch-group"><button class="touch-key" data-key="left" aria-label="向左">←</button><button class="touch-key" data-key="right" aria-label="向右">→</button><button class="touch-key" data-key="down" aria-label="下落">↓</button></div><button class="touch-key jump" data-key="jump" aria-label="跳跃">跳跃 / JUMP</button></div>
+    </section>
+
+    <aside class="side-panel" id="inspector-panel">
+      <div class="panel-heading">蓝图参数 <span>INSPECTOR</span></div>
+      <div class="inspector">
+        <div class="field"><label for="level-name">蓝图名称</label><input id="level-name" maxlength="24" value="未命名蓝图"></div>
+        <div class="field"><label for="level-hint">引导提示</label><textarea id="level-hint" maxlength="80">抵达右侧的琥珀色终点门</textarea></div>
+        <div class="field"><label for="gravity-input">重力 <output id="gravity-value">1500</output></label><input type="range" id="gravity-input" min="700" max="2200" step="10" value="1500"></div>
+        <div class="field"><label for="jump-input">跳跃初速度 <output id="jump-value">470</output></label><input type="range" id="jump-input" min="280" max="650" step="5" value="470"></div>
+        <div class="field"><label for="speed-input">水平速度 <output id="speed-value">185</output></label><input type="range" id="speed-input" min="90" max="300" step="5" value="185"></div>
+        <div class="subhead">选中构件</div><div class="selection-empty" id="selection-empty">使用“选择拖动”点击实体。<br>拖动改变位置，右侧调整参数。</div>
+        <div id="selection-controls" class="hidden"><div class="field"><label>类型 / 坐标</label><input id="selected-label" readonly></div><div class="field" id="enemy-options"><label for="enemy-dir">巡逻方向</label><select id="enemy-dir"><option value="1">向右</option><option value="-1">向左</option></select></div><div class="field" id="enemy-range-field"><label for="enemy-range">巡逻半径 <output id="enemy-range-value">2 格</output></label><input type="range" id="enemy-range" min="1" max="8" value="2"></div><div class="field hidden" id="spring-options"><label for="spring-power">弹力 <output id="spring-power-value">560</output></label><input type="range" id="spring-power" min="360" max="850" step="10" value="560"></div></div>
+        <div class="validation-box" id="validation-text">编辑后运行可达性验证。搜索有上限；未找到路线不等于不可通。</div><button class="full" id="side-test-btn">在工坊中测试</button>
+      </div>
+    </aside>
+  </main>
+  <footer class="statusbar"><span>LFW / 本地存档 · 无外部素材 · FNV-1A 校验分享</span><span>右键删除 · 撤销/重做 Ctrl+Z / Ctrl+Y · 触屏可玩</span></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal-backdrop" class="hidden"><section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title">对话框</h2><div class="spacer"></div><button class="small" id="modal-close" aria-label="关闭">关闭</button></div><div id="modal-content"></div></section></div>
+<pre id="test-report" class="hidden" aria-live="polite"></pre>
+<script src="static/play68.js" defer></script>
+<script src="static/play68bar.js" defer></script>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

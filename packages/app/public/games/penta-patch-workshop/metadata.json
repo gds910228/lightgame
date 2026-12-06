@@ -1,0 +1,130 @@
+{
+  "id": "penta-patch-workshop",
+  "title": "Penta Patch Workshop",
+  "category": "Workshop",
+  "description": "A polished Chinese pentomino creator with 24 runtime-solver-verified official puzzles, all with exactly one solution. Place, rotate, reflect, drag, and remove the 12 standard five-cell pieces across rectangle and irregular-mask boards. Includes real current-state hints, step-by-step solution demonstrations, dead-end detection, scoring, a complete quilt-mask editor with undo/redo and three local slots, strict LGW1-pentapatch share codes, touch controls, synthesized audio, and zero external assets. A deterministic UTC daily challenge selects an official puzzle, may mirror its mask while preserving uniqueness, uses live solver hints, and provides a seven-day calendar, consecutive streaks, and separate daily bests.",
+  "controls": "Select a piece and click or tap the board to place it. Drag placed pieces to move them or drop them outside the board to return them to the palette. Arrow keys move the ghost, Enter places, R rotates, F reflects, Z undoes, Shift+R restarts, P pauses, and M mutes. Touch Rotate, Flip, Undo, Reset, and Hint buttons are included. In the editor, paint or erase cells, select and drag cells, resize the mask, enable pieces, tune solver and scoring parameters, undo or redo, validate and test, save to three slots, and import or export a strict share code.",
+  "type": "local",
+  "path": "/games/penta-patch-workshop/index.html",
+  "thumbnail": "./thumbnail.jpg",
+  "image": "./thumbnail.jpg",
+  "aspectRatio": "16:9",
+  "tags": [
+    "pentomino",
+    "exact-cover",
+    "puzzle",
+    "level-editor",
+    "canvas",
+    "workshop",
+    "chinese",
+    "offline"
+  ],
+  "author": "LightGame",
+  "version": "1.0.0",
+  "features": [
+    "24 unique-solution official puzzles",
+    "Pure exact-cover solver",
+    "Mask editor",
+    "Three save slots",
+    "Strict share codes",
+    "Touch controls"
+  ],
+  "levelThumbnails": [
+    {
+      "id": "pentapatch-01",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-001.jpg"
+    },
+    {
+      "id": "pentapatch-02",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-002.jpg"
+    },
+    {
+      "id": "pentapatch-03",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-003.jpg"
+    },
+    {
+      "id": "pentapatch-04",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-004.jpg"
+    },
+    {
+      "id": "pentapatch-05",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-005.jpg"
+    },
+    {
+      "id": "pentapatch-06",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-006.jpg"
+    },
+    {
+      "id": "pentapatch-07",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-007.jpg"
+    },
+    {
+      "id": "pentapatch-08",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-008.jpg"
+    },
+    {
+      "id": "pentapatch-09",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-009.jpg"
+    },
+    {
+      "id": "pentapatch-10",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-010.jpg"
+    },
+    {
+      "id": "pentapatch-11",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-011.jpg"
+    },
+    {
+      "id": "pentapatch-12",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-012.jpg"
+    },
+    {
+      "id": "pentapatch-13",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-013.jpg"
+    },
+    {
+      "id": "pentapatch-14",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-014.jpg"
+    },
+    {
+      "id": "pentapatch-15",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-015.jpg"
+    },
+    {
+      "id": "pentapatch-16",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-016.jpg"
+    },
+    {
+      "id": "pentapatch-17",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-017.jpg"
+    },
+    {
+      "id": "pentapatch-18",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-018.jpg"
+    },
+    {
+      "id": "pentapatch-19",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-019.jpg"
+    },
+    {
+      "id": "pentapatch-20",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-020.jpg"
+    },
+    {
+      "id": "pentapatch-21",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-021.jpg"
+    },
+    {
+      "id": "pentapatch-22",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-022.jpg"
+    },
+    {
+      "id": "pentapatch-23",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-023.jpg"
+    },
+    {
+      "id": "pentapatch-24",
+      "thumbnail": "/games/penta-patch-workshop/thumbnails/official-024.jpg"
+    }
+  ]
+}

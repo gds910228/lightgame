@@ -1,0 +1,106 @@
+{
+  "id": "marble-relay-workshop",
+  "title": "Marble Relay Workshop",
+  "category": [
+    "Workshop",
+    "Puzzle",
+    "Physics"
+  ],
+  "description": "Build polished Chinese Rube Goldberg machines with deterministic circle physics, gears, linked belts, ramps, trigger channels, gates, and three contact-driven goal types. Includes 20 simulation-verified official machines, a complete editor, strict share codes, local slots, and a live event-chain display. A deterministic UTC daily challenge selects official machines with score/time targets, visual themes, a seven-day calendar, streaks, and daily bests without changing the required-event simulation.",
+  "controls": "Press Space or G to run and release marbles; you can also click a marble source. P pauses, R resets, and M mutes. Touch Run, Release, and Reset buttons are included. In the editor, place, select, drag, rotate, and delete components; tune gear, belt, trigger, gravity, and simulation parameters; undo or redo; test with the production simulator; save to three slots; and import or export an LGW1-marblerelay share code.",
+  "image": "thumbnail.jpg",
+  "thumbnail": "thumbnail.jpg",
+  "tags": [
+    "marble",
+    "rube-goldberg",
+    "physics",
+    "level-editor",
+    "canvas",
+    "workshop",
+    "deterministic"
+  ],
+  "author": "LightGame",
+  "version": "1.0.0",
+  "levelThumbnails": [
+    {
+      "id": "mrw01",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-001.jpg"
+    },
+    {
+      "id": "mrw02",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-002.jpg"
+    },
+    {
+      "id": "mrw03",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-003.jpg"
+    },
+    {
+      "id": "mrw04",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-004.jpg"
+    },
+    {
+      "id": "mrw05",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-005.jpg"
+    },
+    {
+      "id": "mrw06",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-006.jpg"
+    },
+    {
+      "id": "mrw07",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-007.jpg"
+    },
+    {
+      "id": "mrw08",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-008.jpg"
+    },
+    {
+      "id": "mrw09",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-009.jpg"
+    },
+    {
+      "id": "mrw10",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-010.jpg"
+    },
+    {
+      "id": "mrw11",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-011.jpg"
+    },
+    {
+      "id": "mrw12",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-012.jpg"
+    },
+    {
+      "id": "mrw13",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-013.jpg"
+    },
+    {
+      "id": "mrw14",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-014.jpg"
+    },
+    {
+      "id": "mrw15",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-015.jpg"
+    },
+    {
+      "id": "mrw16",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-016.jpg"
+    },
+    {
+      "id": "mrw17",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-017.jpg"
+    },
+    {
+      "id": "mrw18",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-018.jpg"
+    },
+    {
+      "id": "mrw19",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-019.jpg"
+    },
+    {
+      "id": "mrw20",
+      "thumbnail": "/games/marble-relay-workshop/thumbnails/official-020.jpg"
+    }
+  ]
+}

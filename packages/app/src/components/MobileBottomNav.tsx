@@ -14,6 +14,7 @@ const MobileBottomNav = () => {
 
   const navItems: NavItem[] = [
     { path: '/', icon: 'fa-home', label: 'Home' },
+    { path: '/workshops', icon: 'fa-hammer', label: 'Create' },
     { path: '/duels', icon: 'fa-bolt', label: 'Duels' },
     { path: '/?favorites=true', icon: 'fa-heart', label: 'Favorites' },
     { path: '#', icon: 'fa-search', label: 'Search' }, // Search button triggers Header's search

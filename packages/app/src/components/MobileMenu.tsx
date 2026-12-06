@@ -100,6 +100,14 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 <span className="ml-3 font-medium text-gray-300">Home</span>
               </Link>
               <Link
+                to="/workshops"
+                onClick={onClose}
+                className="flex items-center px-4 py-3 rounded-lg hover:bg-dark-border transition-colors"
+              >
+                <i className="fas fa-hammer text-neon-blue w-6"></i>
+                <span className="ml-3 font-medium text-gray-300">Creation Workshops</span>
+              </Link>
+              <Link
                 to="/?favorites=true"
                 onClick={onClose}
                 className="flex items-center px-4 py-3 rounded-lg hover:bg-dark-border transition-colors"

@@ -17,6 +17,7 @@ const categoryIcons: Record<string, string> = {
   'Racing': 'fa-car',
   'Multiplayer': 'fa-users',
   'Duel': 'fa-bolt',
+  'Workshop': 'fa-hammer',
 }
 
 // 热门分类：按收录游戏数取前 N 个固定展示，其余收进 More 下拉

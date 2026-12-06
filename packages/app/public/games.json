@@ -409,6 +409,129 @@
       "image": "/games/color-brain-challenge/logo.jpg"
     },
     {
+      "id": "cratecraft-workshop",
+      "title": "Cratecraft Workshop",
+      "category": [
+        "Workshop",
+        "Puzzle",
+        "Sokoban"
+      ],
+      "description": "Create, solve, and share polished Sokoban warehouse blueprints. Includes 24 runtime-verified official levels, a push-optimal A* solver with full move reconstruction, undo, deadlock detection, local slots, and a complete Canvas editor. A deterministic UTC daily challenge adds solvable mirrored warehouses, score/par modifiers, a seven-day calendar, streaks, and daily bests.",
+      "controls": "Move and push with Arrow keys or WASD. Press Z to undo, Y to redo, R to restart, P to pause, and M to mute. Touch D-pad controls are included. In the editor, paint walls, floors, crates, goals, and the player; drag entities, resize the board, tune solver and animation settings, test, save, and export an LGW1-cratecraft share code.",
+      "image": "/games/cratecraft-workshop/thumbnail.jpg",
+      "thumbnail": "/games/cratecraft-workshop/thumbnail.jpg",
+      "tags": [
+        "sokoban",
+        "puzzle",
+        "level-editor",
+        "canvas",
+        "workshop",
+        "solver"
+      ],
+      "author": "LightGame",
+      "version": "1.0.0",
+      "levelThumbnails": [
+        {
+          "id": "official-01",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-001.jpg"
+        },
+        {
+          "id": "official-02",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-002.jpg"
+        },
+        {
+          "id": "official-03",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-003.jpg"
+        },
+        {
+          "id": "official-04",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-004.jpg"
+        },
+        {
+          "id": "official-05",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-005.jpg"
+        },
+        {
+          "id": "official-06",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-006.jpg"
+        },
+        {
+          "id": "official-07",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-007.jpg"
+        },
+        {
+          "id": "official-08",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-008.jpg"
+        },
+        {
+          "id": "official-09",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-009.jpg"
+        },
+        {
+          "id": "official-10",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-010.jpg"
+        },
+        {
+          "id": "official-11",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-011.jpg"
+        },
+        {
+          "id": "official-12",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-012.jpg"
+        },
+        {
+          "id": "official-13",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-013.jpg"
+        },
+        {
+          "id": "official-14",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-014.jpg"
+        },
+        {
+          "id": "official-15",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-015.jpg"
+        },
+        {
+          "id": "official-16",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-016.jpg"
+        },
+        {
+          "id": "official-17",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-017.jpg"
+        },
+        {
+          "id": "official-18",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-018.jpg"
+        },
+        {
+          "id": "official-19",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-019.jpg"
+        },
+        {
+          "id": "official-20",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-020.jpg"
+        },
+        {
+          "id": "official-21",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-021.jpg"
+        },
+        {
+          "id": "official-22",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-022.jpg"
+        },
+        {
+          "id": "official-23",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-023.jpg"
+        },
+        {
+          "id": "official-24",
+          "thumbnail": "/games/cratecraft-workshop/thumbnails/official-024.jpg"
+        }
+      ],
+      "path": "/games/cratecraft-workshop/index.html",
+      "type": "local"
+    },
+    {
       "id": "crucible-atelier",
       "title": "Crucible Atelier 坩埚炼金坊",
       "category": "Guizang,Idle,Alchemy",
@@ -1219,6 +1342,274 @@
       "type": "local"
     },
     {
+      "id": "leapforge-workshop",
+      "title": "Leapforge Workshop",
+      "category": [
+        "Workshop",
+        "Platformer",
+        "Puzzle"
+      ],
+      "description": "Build, test, validate, and share precision platformer blueprints. Includes 60 official levels with embedded deterministic solutions, a seeded UTC daily challenge, a seven-day check-in calendar and streaks, varied physics, and a full level editor.",
+      "controls": "Move with Arrow keys or WASD. Jump with Space, W, or Up Arrow. Use P to pause, R to restart, and M to mute. Touch controls are included. Choose any of 60 official levels or start the UTC daily challenge from the title screen. In the editor, paint tiles, drag entities, adjust physics, undo or redo, and export an LGW1 share code.",
+      "image": "/games/leapforge-workshop/thumbnail.jpg",
+      "thumbnail": "/games/leapforge-workshop/thumbnail.jpg",
+      "tags": [
+        "platformer",
+        "level-editor",
+        "puzzle",
+        "canvas",
+        "workshop",
+        "physics",
+        "daily-challenge"
+      ],
+      "author": "LightGame",
+      "version": "1.1.0",
+      "levelThumbnails": [
+        {
+          "id": "official-01",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-001.jpg"
+        },
+        {
+          "id": "official-02",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-002.jpg"
+        },
+        {
+          "id": "official-03",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-003.jpg"
+        },
+        {
+          "id": "official-04",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-004.jpg"
+        },
+        {
+          "id": "official-05",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-005.jpg"
+        },
+        {
+          "id": "official-06",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-006.jpg"
+        },
+        {
+          "id": "official-07",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-007.jpg"
+        },
+        {
+          "id": "official-08",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-008.jpg"
+        },
+        {
+          "id": "official-09",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-009.jpg"
+        },
+        {
+          "id": "official-10",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-010.jpg"
+        },
+        {
+          "id": "official-11",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-011.jpg"
+        },
+        {
+          "id": "official-12",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-012.jpg"
+        },
+        {
+          "id": "official-13",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-013.jpg"
+        },
+        {
+          "id": "official-14",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-014.jpg"
+        },
+        {
+          "id": "official-15",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-015.jpg"
+        },
+        {
+          "id": "official-16",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-016.jpg"
+        },
+        {
+          "id": "official-17",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-017.jpg"
+        },
+        {
+          "id": "official-18",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-018.jpg"
+        },
+        {
+          "id": "official-19",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-019.jpg"
+        },
+        {
+          "id": "official-20",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-020.jpg"
+        },
+        {
+          "id": "official-21",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-021.jpg"
+        },
+        {
+          "id": "official-22",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-022.jpg"
+        },
+        {
+          "id": "official-23",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-023.jpg"
+        },
+        {
+          "id": "official-24",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-024.jpg"
+        },
+        {
+          "id": "official-25",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-025.jpg"
+        },
+        {
+          "id": "official-26",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-026.jpg"
+        },
+        {
+          "id": "official-27",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-027.jpg"
+        },
+        {
+          "id": "official-28",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-028.jpg"
+        },
+        {
+          "id": "official-29",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-029.jpg"
+        },
+        {
+          "id": "official-30",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-030.jpg"
+        },
+        {
+          "id": "official-31",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-031.jpg"
+        },
+        {
+          "id": "official-32",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-032.jpg"
+        },
+        {
+          "id": "official-33",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-033.jpg"
+        },
+        {
+          "id": "official-34",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-034.jpg"
+        },
+        {
+          "id": "official-35",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-035.jpg"
+        },
+        {
+          "id": "official-36",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-036.jpg"
+        },
+        {
+          "id": "official-37",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-037.jpg"
+        },
+        {
+          "id": "official-38",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-038.jpg"
+        },
+        {
+          "id": "official-39",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-039.jpg"
+        },
+        {
+          "id": "official-40",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-040.jpg"
+        },
+        {
+          "id": "official-41",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-041.jpg"
+        },
+        {
+          "id": "official-42",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-042.jpg"
+        },
+        {
+          "id": "official-43",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-043.jpg"
+        },
+        {
+          "id": "official-44",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-044.jpg"
+        },
+        {
+          "id": "official-45",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-045.jpg"
+        },
+        {
+          "id": "official-46",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-046.jpg"
+        },
+        {
+          "id": "official-47",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-047.jpg"
+        },
+        {
+          "id": "official-48",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-048.jpg"
+        },
+        {
+          "id": "official-49",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-049.jpg"
+        },
+        {
+          "id": "official-50",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-050.jpg"
+        },
+        {
+          "id": "official-51",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-051.jpg"
+        },
+        {
+          "id": "official-52",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-052.jpg"
+        },
+        {
+          "id": "official-53",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-053.jpg"
+        },
+        {
+          "id": "official-54",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-054.jpg"
+        },
+        {
+          "id": "official-55",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-055.jpg"
+        },
+        {
+          "id": "official-56",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-056.jpg"
+        },
+        {
+          "id": "official-57",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-057.jpg"
+        },
+        {
+          "id": "official-58",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-058.jpg"
+        },
+        {
+          "id": "official-59",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-059.jpg"
+        },
+        {
+          "id": "official-60",
+          "thumbnail": "/games/leapforge-workshop/thumbnails/official-060.jpg"
+        }
+      ],
+      "path": "/games/leapforge-workshop/index.html",
+      "type": "local"
+    },
+    {
       "id": "lexicon-bastion",
       "title": "Lexicon Bastion 词垒防线",
       "category": [
@@ -1296,6 +1687,114 @@
       "author": "LightGame",
       "version": "1.0.0",
       "path": "/games/lumberjack-tap/index.html",
+      "type": "local"
+    },
+    {
+      "id": "marble-relay-workshop",
+      "title": "Marble Relay Workshop",
+      "category": [
+        "Workshop",
+        "Puzzle",
+        "Physics"
+      ],
+      "description": "Build polished Chinese Rube Goldberg machines with deterministic circle physics, gears, linked belts, ramps, trigger channels, gates, and three contact-driven goal types. Includes 20 simulation-verified official machines, a complete editor, strict share codes, local slots, and a live event-chain display. A deterministic UTC daily challenge selects official machines with score/time targets, visual themes, a seven-day calendar, streaks, and daily bests without changing the required-event simulation.",
+      "controls": "Press Space or G to run and release marbles; you can also click a marble source. P pauses, R resets, and M mutes. Touch Run, Release, and Reset buttons are included. In the editor, place, select, drag, rotate, and delete components; tune gear, belt, trigger, gravity, and simulation parameters; undo or redo; test with the production simulator; save to three slots; and import or export an LGW1-marblerelay share code.",
+      "image": "/games/marble-relay-workshop/thumbnail.jpg",
+      "thumbnail": "/games/marble-relay-workshop/thumbnail.jpg",
+      "tags": [
+        "marble",
+        "rube-goldberg",
+        "physics",
+        "level-editor",
+        "canvas",
+        "workshop",
+        "deterministic"
+      ],
+      "author": "LightGame",
+      "version": "1.0.0",
+      "levelThumbnails": [
+        {
+          "id": "mrw01",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-001.jpg"
+        },
+        {
+          "id": "mrw02",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-002.jpg"
+        },
+        {
+          "id": "mrw03",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-003.jpg"
+        },
+        {
+          "id": "mrw04",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-004.jpg"
+        },
+        {
+          "id": "mrw05",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-005.jpg"
+        },
+        {
+          "id": "mrw06",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-006.jpg"
+        },
+        {
+          "id": "mrw07",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-007.jpg"
+        },
+        {
+          "id": "mrw08",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-008.jpg"
+        },
+        {
+          "id": "mrw09",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-009.jpg"
+        },
+        {
+          "id": "mrw10",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-010.jpg"
+        },
+        {
+          "id": "mrw11",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-011.jpg"
+        },
+        {
+          "id": "mrw12",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-012.jpg"
+        },
+        {
+          "id": "mrw13",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-013.jpg"
+        },
+        {
+          "id": "mrw14",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-014.jpg"
+        },
+        {
+          "id": "mrw15",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-015.jpg"
+        },
+        {
+          "id": "mrw16",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-016.jpg"
+        },
+        {
+          "id": "mrw17",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-017.jpg"
+        },
+        {
+          "id": "mrw18",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-018.jpg"
+        },
+        {
+          "id": "mrw19",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-019.jpg"
+        },
+        {
+          "id": "mrw20",
+          "thumbnail": "/games/marble-relay-workshop/thumbnails/official-020.jpg"
+        }
+      ],
+      "path": "/games/marble-relay-workshop/index.html",
       "type": "local"
     },
     {
@@ -1469,6 +1968,443 @@
       "type": "local"
     },
     {
+      "id": "numa-grid-workshop",
+      "title": "Numa Grid Workshop",
+      "category": "Workshop",
+      "description": "A polished Chinese parameterized Sudoku creator with exactly 100 static, author-selected puzzles across 4x4, 6x6, and 9x9 boards, standard blocks, and connected jigsaw regions. Every official puzzle is runtime-verified as exhaustively unique by a pure MRV constraint solver. Play with candidates, real solver hints, scoring and mistake limits, or build puzzles with clue dragging, region painting, undo/redo, test play, three slots, and strict canonical LGW1-numagrid share codes. A deterministic UTC daily challenge selects an official puzzle and applies the same digit relabeling to givens and solution, preserving regions and uniqueness, with live solver hints, a seven-day calendar, consecutive streaks, and separate daily bests.",
+      "controls": "Click or tap a cell, then press 1-9 or use the number pad to fill it. Arrow keys move, N toggles notes, Delete erases, Z undoes, R resets, H gives a solver-derived hint, P pauses, and M mutes. In the editor, place or erase clues, drag clues between cells, paint connected regions, change size and block parameters, undo/redo, test uniqueness, save to three named slots, and import or export a share code.",
+      "type": "local",
+      "path": "/games/numa-grid-workshop/index.html",
+      "thumbnail": "/games/numa-grid-workshop/thumbnail.jpg",
+      "image": "/games/numa-grid-workshop/thumbnail.jpg",
+      "aspectRatio": "16:9",
+      "tags": [
+        "sudoku",
+        "jigsaw-sudoku",
+        "logic",
+        "puzzle",
+        "level-editor",
+        "canvas",
+        "workshop",
+        "chinese",
+        "offline"
+      ],
+      "author": "LightGame",
+      "version": "1.0.0",
+      "features": [
+        "100 unique-solution official puzzles",
+        "Pure MRV constraint solver",
+        "4x4, 6x6 and 9x9",
+        "Standard and jigsaw regions",
+        "Clue drag and region painting",
+        "Three save slots",
+        "Strict share codes",
+        "Touch controls"
+      ],
+      "levelThumbnails": [
+        {
+          "id": "ngw-001",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-001.jpg"
+        },
+        {
+          "id": "ngw-002",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-002.jpg"
+        },
+        {
+          "id": "ngw-003",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-003.jpg"
+        },
+        {
+          "id": "ngw-004",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-004.jpg"
+        },
+        {
+          "id": "ngw-005",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-005.jpg"
+        },
+        {
+          "id": "ngw-006",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-006.jpg"
+        },
+        {
+          "id": "ngw-007",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-007.jpg"
+        },
+        {
+          "id": "ngw-008",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-008.jpg"
+        },
+        {
+          "id": "ngw-009",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-009.jpg"
+        },
+        {
+          "id": "ngw-010",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-010.jpg"
+        },
+        {
+          "id": "ngw-011",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-011.jpg"
+        },
+        {
+          "id": "ngw-012",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-012.jpg"
+        },
+        {
+          "id": "ngw-013",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-013.jpg"
+        },
+        {
+          "id": "ngw-014",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-014.jpg"
+        },
+        {
+          "id": "ngw-015",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-015.jpg"
+        },
+        {
+          "id": "ngw-016",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-016.jpg"
+        },
+        {
+          "id": "ngw-017",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-017.jpg"
+        },
+        {
+          "id": "ngw-018",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-018.jpg"
+        },
+        {
+          "id": "ngw-019",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-019.jpg"
+        },
+        {
+          "id": "ngw-020",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-020.jpg"
+        },
+        {
+          "id": "ngw-021",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-021.jpg"
+        },
+        {
+          "id": "ngw-022",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-022.jpg"
+        },
+        {
+          "id": "ngw-023",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-023.jpg"
+        },
+        {
+          "id": "ngw-024",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-024.jpg"
+        },
+        {
+          "id": "ngw-025",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-025.jpg"
+        },
+        {
+          "id": "ngw-026",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-026.jpg"
+        },
+        {
+          "id": "ngw-027",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-027.jpg"
+        },
+        {
+          "id": "ngw-028",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-028.jpg"
+        },
+        {
+          "id": "ngw-029",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-029.jpg"
+        },
+        {
+          "id": "ngw-030",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-030.jpg"
+        },
+        {
+          "id": "ngw-031",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-031.jpg"
+        },
+        {
+          "id": "ngw-032",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-032.jpg"
+        },
+        {
+          "id": "ngw-033",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-033.jpg"
+        },
+        {
+          "id": "ngw-034",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-034.jpg"
+        },
+        {
+          "id": "ngw-035",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-035.jpg"
+        },
+        {
+          "id": "ngw-036",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-036.jpg"
+        },
+        {
+          "id": "ngw-037",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-037.jpg"
+        },
+        {
+          "id": "ngw-038",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-038.jpg"
+        },
+        {
+          "id": "ngw-039",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-039.jpg"
+        },
+        {
+          "id": "ngw-040",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-040.jpg"
+        },
+        {
+          "id": "ngw-041",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-041.jpg"
+        },
+        {
+          "id": "ngw-042",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-042.jpg"
+        },
+        {
+          "id": "ngw-043",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-043.jpg"
+        },
+        {
+          "id": "ngw-044",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-044.jpg"
+        },
+        {
+          "id": "ngw-045",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-045.jpg"
+        },
+        {
+          "id": "ngw-046",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-046.jpg"
+        },
+        {
+          "id": "ngw-047",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-047.jpg"
+        },
+        {
+          "id": "ngw-048",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-048.jpg"
+        },
+        {
+          "id": "ngw-049",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-049.jpg"
+        },
+        {
+          "id": "ngw-050",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-050.jpg"
+        },
+        {
+          "id": "ngw-051",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-051.jpg"
+        },
+        {
+          "id": "ngw-052",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-052.jpg"
+        },
+        {
+          "id": "ngw-053",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-053.jpg"
+        },
+        {
+          "id": "ngw-054",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-054.jpg"
+        },
+        {
+          "id": "ngw-055",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-055.jpg"
+        },
+        {
+          "id": "ngw-056",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-056.jpg"
+        },
+        {
+          "id": "ngw-057",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-057.jpg"
+        },
+        {
+          "id": "ngw-058",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-058.jpg"
+        },
+        {
+          "id": "ngw-059",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-059.jpg"
+        },
+        {
+          "id": "ngw-060",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-060.jpg"
+        },
+        {
+          "id": "ngw-061",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-061.jpg"
+        },
+        {
+          "id": "ngw-062",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-062.jpg"
+        },
+        {
+          "id": "ngw-063",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-063.jpg"
+        },
+        {
+          "id": "ngw-064",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-064.jpg"
+        },
+        {
+          "id": "ngw-065",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-065.jpg"
+        },
+        {
+          "id": "ngw-066",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-066.jpg"
+        },
+        {
+          "id": "ngw-067",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-067.jpg"
+        },
+        {
+          "id": "ngw-068",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-068.jpg"
+        },
+        {
+          "id": "ngw-069",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-069.jpg"
+        },
+        {
+          "id": "ngw-070",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-070.jpg"
+        },
+        {
+          "id": "ngw-071",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-071.jpg"
+        },
+        {
+          "id": "ngw-072",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-072.jpg"
+        },
+        {
+          "id": "ngw-073",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-073.jpg"
+        },
+        {
+          "id": "ngw-074",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-074.jpg"
+        },
+        {
+          "id": "ngw-075",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-075.jpg"
+        },
+        {
+          "id": "ngw-076",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-076.jpg"
+        },
+        {
+          "id": "ngw-077",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-077.jpg"
+        },
+        {
+          "id": "ngw-078",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-078.jpg"
+        },
+        {
+          "id": "ngw-079",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-079.jpg"
+        },
+        {
+          "id": "ngw-080",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-080.jpg"
+        },
+        {
+          "id": "ngw-081",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-081.jpg"
+        },
+        {
+          "id": "ngw-082",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-082.jpg"
+        },
+        {
+          "id": "ngw-083",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-083.jpg"
+        },
+        {
+          "id": "ngw-084",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-084.jpg"
+        },
+        {
+          "id": "ngw-085",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-085.jpg"
+        },
+        {
+          "id": "ngw-086",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-086.jpg"
+        },
+        {
+          "id": "ngw-087",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-087.jpg"
+        },
+        {
+          "id": "ngw-088",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-088.jpg"
+        },
+        {
+          "id": "ngw-089",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-089.jpg"
+        },
+        {
+          "id": "ngw-090",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-090.jpg"
+        },
+        {
+          "id": "ngw-091",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-091.jpg"
+        },
+        {
+          "id": "ngw-092",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-092.jpg"
+        },
+        {
+          "id": "ngw-093",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-093.jpg"
+        },
+        {
+          "id": "ngw-094",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-094.jpg"
+        },
+        {
+          "id": "ngw-095",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-095.jpg"
+        },
+        {
+          "id": "ngw-096",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-096.jpg"
+        },
+        {
+          "id": "ngw-097",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-097.jpg"
+        },
+        {
+          "id": "ngw-098",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-098.jpg"
+        },
+        {
+          "id": "ngw-099",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-099.jpg"
+        },
+        {
+          "id": "ngw-100",
+          "thumbnail": "/games/numa-grid-workshop/thumbnails/official-100.jpg"
+        }
+      ]
+    },
+    {
       "id": "ocd-challenge-2",
       "title": "OCD Challenge 2",
       "category": "Puzzle",
@@ -1635,6 +2571,136 @@
       "type": "local"
     },
     {
+      "id": "penta-patch-workshop",
+      "title": "Penta Patch Workshop",
+      "category": "Workshop",
+      "description": "A polished Chinese pentomino creator with 24 runtime-solver-verified official puzzles, all with exactly one solution. Place, rotate, reflect, drag, and remove the 12 standard five-cell pieces across rectangle and irregular-mask boards. Includes real current-state hints, step-by-step solution demonstrations, dead-end detection, scoring, a complete quilt-mask editor with undo/redo and three local slots, strict LGW1-pentapatch share codes, touch controls, synthesized audio, and zero external assets. A deterministic UTC daily challenge selects an official puzzle, may mirror its mask while preserving uniqueness, uses live solver hints, and provides a seven-day calendar, consecutive streaks, and separate daily bests.",
+      "controls": "Select a piece and click or tap the board to place it. Drag placed pieces to move them or drop them outside the board to return them to the palette. Arrow keys move the ghost, Enter places, R rotates, F reflects, Z undoes, Shift+R restarts, P pauses, and M mutes. Touch Rotate, Flip, Undo, Reset, and Hint buttons are included. In the editor, paint or erase cells, select and drag cells, resize the mask, enable pieces, tune solver and scoring parameters, undo or redo, validate and test, save to three slots, and import or export a strict share code.",
+      "type": "local",
+      "path": "/games/penta-patch-workshop/index.html",
+      "thumbnail": "/games/penta-patch-workshop/thumbnail.jpg",
+      "image": "/games/penta-patch-workshop/thumbnail.jpg",
+      "aspectRatio": "16:9",
+      "tags": [
+        "pentomino",
+        "exact-cover",
+        "puzzle",
+        "level-editor",
+        "canvas",
+        "workshop",
+        "chinese",
+        "offline"
+      ],
+      "author": "LightGame",
+      "version": "1.0.0",
+      "features": [
+        "24 unique-solution official puzzles",
+        "Pure exact-cover solver",
+        "Mask editor",
+        "Three save slots",
+        "Strict share codes",
+        "Touch controls"
+      ],
+      "levelThumbnails": [
+        {
+          "id": "pentapatch-01",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-001.jpg"
+        },
+        {
+          "id": "pentapatch-02",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-002.jpg"
+        },
+        {
+          "id": "pentapatch-03",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-003.jpg"
+        },
+        {
+          "id": "pentapatch-04",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-004.jpg"
+        },
+        {
+          "id": "pentapatch-05",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-005.jpg"
+        },
+        {
+          "id": "pentapatch-06",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-006.jpg"
+        },
+        {
+          "id": "pentapatch-07",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-007.jpg"
+        },
+        {
+          "id": "pentapatch-08",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-008.jpg"
+        },
+        {
+          "id": "pentapatch-09",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-009.jpg"
+        },
+        {
+          "id": "pentapatch-10",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-010.jpg"
+        },
+        {
+          "id": "pentapatch-11",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-011.jpg"
+        },
+        {
+          "id": "pentapatch-12",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-012.jpg"
+        },
+        {
+          "id": "pentapatch-13",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-013.jpg"
+        },
+        {
+          "id": "pentapatch-14",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-014.jpg"
+        },
+        {
+          "id": "pentapatch-15",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-015.jpg"
+        },
+        {
+          "id": "pentapatch-16",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-016.jpg"
+        },
+        {
+          "id": "pentapatch-17",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-017.jpg"
+        },
+        {
+          "id": "pentapatch-18",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-018.jpg"
+        },
+        {
+          "id": "pentapatch-19",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-019.jpg"
+        },
+        {
+          "id": "pentapatch-20",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-020.jpg"
+        },
+        {
+          "id": "pentapatch-21",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-021.jpg"
+        },
+        {
+          "id": "pentapatch-22",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-022.jpg"
+        },
+        {
+          "id": "pentapatch-23",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-023.jpg"
+        },
+        {
+          "id": "pentapatch-24",
+          "thumbnail": "/games/penta-patch-workshop/thumbnails/official-024.jpg"
+        }
+      ]
+    },
+    {
       "id": "picture-puzzle-challenge",
       "title": "Picture Puzzle Challenge",
       "category": "Puzzle",
@@ -1682,6 +2748,114 @@
         "fortune"
       ],
       "thumbnail": "/games/pink-blue-love-match/cover.svg"
+    },
+    {
+      "id": "pinlight-workshop",
+      "title": "Pinlight Pinball Workshop",
+      "category": [
+        "Workshop",
+        "Arcade",
+        "Physics"
+      ],
+      "description": "Design polished Chinese neon pinball tables with deterministic fixed-step circle physics, moving flippers, launchers, slingshots and kickers, scoring rings, one-way gates, bumpers, targets, walls, and drains. Includes 20 physically sampled official tables, multi-ball scoring goals, a complete blueprint editor, strict share codes, and three local save slots. A deterministic UTC daily challenge adds official-table score/time targets, visual themes, a seven-day calendar, streaks, and daily bests while preserving genuine reference-input physics.",
+      "controls": "Press ArrowLeft/ArrowRight or Z/X to operate the flippers, Space to launch, P to pause, R to restart, and M to mute. Touch Left, Right, and Launch buttons are included. In the editor, place, select, drag, rotate, and delete components; tune flipper, launcher, kicker, ring, gate, bumper, target, gravity, goal, and combo parameters; undo or redo; run bounded same-physics validation; save to three slots; and import or export an LGW1-pinlight share code.",
+      "image": "/games/pinlight-workshop/thumbnail.jpg",
+      "thumbnail": "/games/pinlight-workshop/thumbnail.jpg",
+      "tags": [
+        "pinball",
+        "physics",
+        "level-editor",
+        "canvas",
+        "workshop",
+        "deterministic",
+        "neon"
+      ],
+      "author": "LightGame",
+      "version": "1.0.0",
+      "levelThumbnails": [
+        {
+          "id": "pinlight-01",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-001.jpg"
+        },
+        {
+          "id": "pinlight-02",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-002.jpg"
+        },
+        {
+          "id": "pinlight-03",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-003.jpg"
+        },
+        {
+          "id": "pinlight-04",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-004.jpg"
+        },
+        {
+          "id": "pinlight-05",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-005.jpg"
+        },
+        {
+          "id": "pinlight-06",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-006.jpg"
+        },
+        {
+          "id": "pinlight-07",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-007.jpg"
+        },
+        {
+          "id": "pinlight-08",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-008.jpg"
+        },
+        {
+          "id": "pinlight-09",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-009.jpg"
+        },
+        {
+          "id": "pinlight-10",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-010.jpg"
+        },
+        {
+          "id": "pinlight-11",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-011.jpg"
+        },
+        {
+          "id": "pinlight-12",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-012.jpg"
+        },
+        {
+          "id": "pinlight-13",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-013.jpg"
+        },
+        {
+          "id": "pinlight-14",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-014.jpg"
+        },
+        {
+          "id": "pinlight-15",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-015.jpg"
+        },
+        {
+          "id": "pinlight-16",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-016.jpg"
+        },
+        {
+          "id": "pinlight-17",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-017.jpg"
+        },
+        {
+          "id": "pinlight-18",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-018.jpg"
+        },
+        {
+          "id": "pinlight-19",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-019.jpg"
+        },
+        {
+          "id": "pinlight-20",
+          "thumbnail": "/games/pinlight-workshop/thumbnails/official-020.jpg"
+        }
+      ],
+      "path": "/games/pinlight-workshop/index.html",
+      "type": "local"
     },
     {
       "id": "pong-duel-plus",
@@ -1801,6 +2975,139 @@
       "author": "LightGame",
       "version": "1.0.0",
       "path": "/games/prison-whack/index.html",
+      "type": "local"
+    },
+    {
+      "id": "puttforge-workshop",
+      "title": "Puttforge Workshop",
+      "category": [
+        "Workshop",
+        "Sports",
+        "Puzzle"
+      ],
+      "description": "Design, test, validate, and share top-down miniature-golf garden blueprints. Includes exactly 24 official holes with deterministic production-physics shot replays, terrain painting, slopes, wind, walls, bumpers, a full editor, and a seeded UTC daily challenge with a seven-day calendar and streaks.",
+      "controls": "Drag backward from the ball and release to shoot, or use Left/Right Arrow keys to aim, Up/Down Arrow keys to adjust power, and Space to putt. Shots are accepted only at rest. Press P to pause, R to restart, and M to mute. Touch controls are included. In the editor, paint fairway, rough, sand, ice, and water; place or drag tees, cups, walls, bumpers, slope zones, and wind zones; adjust their direction and strength; undo or redo; test, sample, save, import, and export an LGW1-puttforge share code.",
+      "image": "/games/puttforge-workshop/thumbnail.jpg",
+      "thumbnail": "/games/puttforge-workshop/thumbnail.jpg",
+      "tags": [
+        "mini-golf",
+        "level-editor",
+        "physics",
+        "canvas",
+        "workshop",
+        "daily-challenge",
+        "offline"
+      ],
+      "author": "LightGame",
+      "version": "1.0.0",
+      "features": [
+        "24 official holes",
+        "Deterministic circle-ball physics",
+        "Production-engine reachability sampler",
+        "Full blueprint editor",
+        "UTC daily challenge and streak calendar",
+        "Three local save slots",
+        "Strict canonical share codes"
+      ],
+      "levelThumbnails": [
+        {
+          "id": "official-01",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-001.jpg"
+        },
+        {
+          "id": "official-02",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-002.jpg"
+        },
+        {
+          "id": "official-03",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-003.jpg"
+        },
+        {
+          "id": "official-04",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-004.jpg"
+        },
+        {
+          "id": "official-05",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-005.jpg"
+        },
+        {
+          "id": "official-06",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-006.jpg"
+        },
+        {
+          "id": "official-07",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-007.jpg"
+        },
+        {
+          "id": "official-08",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-008.jpg"
+        },
+        {
+          "id": "official-09",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-009.jpg"
+        },
+        {
+          "id": "official-10",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-010.jpg"
+        },
+        {
+          "id": "official-11",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-011.jpg"
+        },
+        {
+          "id": "official-12",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-012.jpg"
+        },
+        {
+          "id": "official-13",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-013.jpg"
+        },
+        {
+          "id": "official-14",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-014.jpg"
+        },
+        {
+          "id": "official-15",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-015.jpg"
+        },
+        {
+          "id": "official-16",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-016.jpg"
+        },
+        {
+          "id": "official-17",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-017.jpg"
+        },
+        {
+          "id": "official-18",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-018.jpg"
+        },
+        {
+          "id": "official-19",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-019.jpg"
+        },
+        {
+          "id": "official-20",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-020.jpg"
+        },
+        {
+          "id": "official-21",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-021.jpg"
+        },
+        {
+          "id": "official-22",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-022.jpg"
+        },
+        {
+          "id": "official-23",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-023.jpg"
+        },
+        {
+          "id": "official-24",
+          "thumbnail": "/games/puttforge-workshop/thumbnails/official-024.jpg"
+        }
+      ],
+      "path": "/games/puttforge-workshop/index.html",
       "type": "local"
     },
     {
@@ -2129,8 +3436,7 @@
       "players": "Multiplayer",
       "difficulty": "Medium",
       "controls": "Arrow Keys / WASD",
-      "source": "1games.io",
-      "iframe_url": "https://1games.io/game/snake-arena/",
+      "source": "LightGame",
       "width": 1280,
       "height": 720,
       "featured": true,
@@ -2140,13 +3446,11 @@
       "version": "1.0.0",
       "features": [
         "Real-time multiplayer gameplay",
-        "Competitive snake mechanics",
-        "Smooth controls and responsive gameplay",
         "Online leaderboards"
       ],
       "path": "/games/snake-arena-multiplayer/index.html",
-      "image": "/games/snake-arena-multiplayer/snake-arena.svg",
-      "type": "iframe"
+      "type": "local",
+      "image": "/games/snake-arena-multiplayer/snake-arena.svg"
     },
     {
       "id": "snake-classic",
@@ -2482,6 +3786,110 @@
       "author": "LightGame",
       "version": "1.0.0",
       "path": "/games/tile-tap-rush/index.html",
+      "type": "local"
+    },
+    {
+      "id": "tiltmaze-workshop",
+      "title": "Tiltmaze Workshop",
+      "category": "Workshop",
+      "description": "Build, test, validate, and share top-down mechanical tilt mazes. Includes exactly 20 official levels with embedded deterministic physics replays, rolling momentum, paired portals, directional gates, moving platforms, a bounded macro-tilt planner, a full editor, and a seeded UTC daily challenge with a seven-day calendar and streaks.",
+      "controls": "Hold Arrow keys or WASD to apply bounded tilt acceleration; release keys or press Space to return to neutral. Use the on-screen eight-direction touch pad on mobile. Press P to pause, R to reset, and M to mute. Choose any of 20 official levels or start the UTC daily challenge from the title screen. In the editor, paint terrain, drag objects and mover endpoints, pair portals, set gate directions and physics, undo or redo, test with real physics, and export an LGW1-tiltmaze share code.",
+      "image": "/games/tiltmaze-workshop/thumbnail.jpg",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnail.jpg",
+      "tags": [
+        "maze",
+        "physics",
+        "level-editor",
+        "puzzle",
+        "canvas",
+        "workshop",
+        "daily-challenge"
+      ],
+      "author": "LightGame",
+      "version": "1.0.0",
+      "levelThumbnails": [
+        {
+          "id": "official-01",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-001.jpg"
+        },
+        {
+          "id": "official-02",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-002.jpg"
+        },
+        {
+          "id": "official-03",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-003.jpg"
+        },
+        {
+          "id": "official-04",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-004.jpg"
+        },
+        {
+          "id": "official-05",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-005.jpg"
+        },
+        {
+          "id": "official-06",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-006.jpg"
+        },
+        {
+          "id": "official-07",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-007.jpg"
+        },
+        {
+          "id": "official-08",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-008.jpg"
+        },
+        {
+          "id": "official-09",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-009.jpg"
+        },
+        {
+          "id": "official-10",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-010.jpg"
+        },
+        {
+          "id": "official-11",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-011.jpg"
+        },
+        {
+          "id": "official-12",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-012.jpg"
+        },
+        {
+          "id": "official-13",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-013.jpg"
+        },
+        {
+          "id": "official-14",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-014.jpg"
+        },
+        {
+          "id": "official-15",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-015.jpg"
+        },
+        {
+          "id": "official-16",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-016.jpg"
+        },
+        {
+          "id": "official-17",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-017.jpg"
+        },
+        {
+          "id": "official-18",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-018.jpg"
+        },
+        {
+          "id": "official-19",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-019.jpg"
+        },
+        {
+          "id": "official-20",
+          "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-020.jpg"
+        }
+      ],
+      "path": "/games/tiltmaze-workshop/index.html",
       "type": "local"
     },
     {

@@ -1,0 +1,102 @@
+{
+  "id": "tiltmaze-workshop",
+  "title": "Tiltmaze Workshop",
+  "category": "Workshop",
+  "description": "Build, test, validate, and share top-down mechanical tilt mazes. Includes exactly 20 official levels with embedded deterministic physics replays, rolling momentum, paired portals, directional gates, moving platforms, a bounded macro-tilt planner, a full editor, and a seeded UTC daily challenge with a seven-day calendar and streaks.",
+  "controls": "Hold Arrow keys or WASD to apply bounded tilt acceleration; release keys or press Space to return to neutral. Use the on-screen eight-direction touch pad on mobile. Press P to pause, R to reset, and M to mute. Choose any of 20 official levels or start the UTC daily challenge from the title screen. In the editor, paint terrain, drag objects and mover endpoints, pair portals, set gate directions and physics, undo or redo, test with real physics, and export an LGW1-tiltmaze share code.",
+  "image": "thumbnail.jpg",
+  "thumbnail": "thumbnail.jpg",
+  "tags": [
+    "maze",
+    "physics",
+    "level-editor",
+    "puzzle",
+    "canvas",
+    "workshop",
+    "daily-challenge"
+  ],
+  "author": "LightGame",
+  "version": "1.0.0",
+  "levelThumbnails": [
+    {
+      "id": "official-01",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-001.jpg"
+    },
+    {
+      "id": "official-02",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-002.jpg"
+    },
+    {
+      "id": "official-03",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-003.jpg"
+    },
+    {
+      "id": "official-04",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-004.jpg"
+    },
+    {
+      "id": "official-05",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-005.jpg"
+    },
+    {
+      "id": "official-06",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-006.jpg"
+    },
+    {
+      "id": "official-07",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-007.jpg"
+    },
+    {
+      "id": "official-08",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-008.jpg"
+    },
+    {
+      "id": "official-09",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-009.jpg"
+    },
+    {
+      "id": "official-10",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-010.jpg"
+    },
+    {
+      "id": "official-11",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-011.jpg"
+    },
+    {
+      "id": "official-12",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-012.jpg"
+    },
+    {
+      "id": "official-13",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-013.jpg"
+    },
+    {
+      "id": "official-14",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-014.jpg"
+    },
+    {
+      "id": "official-15",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-015.jpg"
+    },
+    {
+      "id": "official-16",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-016.jpg"
+    },
+    {
+      "id": "official-17",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-017.jpg"
+    },
+    {
+      "id": "official-18",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-018.jpg"
+    },
+    {
+      "id": "official-19",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-019.jpg"
+    },
+    {
+      "id": "official-20",
+      "thumbnail": "/games/tiltmaze-workshop/thumbnails/official-020.jpg"
+    }
+  ]
+}

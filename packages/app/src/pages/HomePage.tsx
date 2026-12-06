@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, Link } from 'react-router-dom'
 import GameCard from '../components/GameCard'
 import SEO from '../components/SEO'
 import RecentlyPlayed from '../components/RecentlyPlayed'
@@ -181,6 +181,12 @@ const HomePage = () => {
                   ABOUT
                 </span>
               </a>
+              <Link to="/workshops" className="btn btn-secondary group relative overflow-hidden border-neon-blue/50">
+                <span className="relative z-10 flex items-center text-neon-blue">
+                  <i className="fas fa-hammer mr-2"></i>
+                  CREATE IN WORKSHOPS
+                </span>
+              </Link>
             </div>
 
             {/* Stats row */}

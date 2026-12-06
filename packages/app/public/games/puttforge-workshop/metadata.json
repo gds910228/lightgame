@@ -1,0 +1,131 @@
+{
+  "id": "puttforge-workshop",
+  "title": "Puttforge Workshop",
+  "category": [
+    "Workshop",
+    "Sports",
+    "Puzzle"
+  ],
+  "description": "Design, test, validate, and share top-down miniature-golf garden blueprints. Includes exactly 24 official holes with deterministic production-physics shot replays, terrain painting, slopes, wind, walls, bumpers, a full editor, and a seeded UTC daily challenge with a seven-day calendar and streaks.",
+  "controls": "Drag backward from the ball and release to shoot, or use Left/Right Arrow keys to aim, Up/Down Arrow keys to adjust power, and Space to putt. Shots are accepted only at rest. Press P to pause, R to restart, and M to mute. Touch controls are included. In the editor, paint fairway, rough, sand, ice, and water; place or drag tees, cups, walls, bumpers, slope zones, and wind zones; adjust their direction and strength; undo or redo; test, sample, save, import, and export an LGW1-puttforge share code.",
+  "image": "thumbnail.jpg",
+  "thumbnail": "thumbnail.jpg",
+  "tags": [
+    "mini-golf",
+    "level-editor",
+    "physics",
+    "canvas",
+    "workshop",
+    "daily-challenge",
+    "offline"
+  ],
+  "author": "LightGame",
+  "version": "1.0.0",
+  "features": [
+    "24 official holes",
+    "Deterministic circle-ball physics",
+    "Production-engine reachability sampler",
+    "Full blueprint editor",
+    "UTC daily challenge and streak calendar",
+    "Three local save slots",
+    "Strict canonical share codes"
+  ],
+  "levelThumbnails": [
+    {
+      "id": "official-01",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-001.jpg"
+    },
+    {
+      "id": "official-02",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-002.jpg"
+    },
+    {
+      "id": "official-03",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-003.jpg"
+    },
+    {
+      "id": "official-04",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-004.jpg"
+    },
+    {
+      "id": "official-05",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-005.jpg"
+    },
+    {
+      "id": "official-06",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-006.jpg"
+    },
+    {
+      "id": "official-07",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-007.jpg"
+    },
+    {
+      "id": "official-08",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-008.jpg"
+    },
+    {
+      "id": "official-09",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-009.jpg"
+    },
+    {
+      "id": "official-10",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-010.jpg"
+    },
+    {
+      "id": "official-11",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-011.jpg"
+    },
+    {
+      "id": "official-12",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-012.jpg"
+    },
+    {
+      "id": "official-13",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-013.jpg"
+    },
+    {
+      "id": "official-14",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-014.jpg"
+    },
+    {
+      "id": "official-15",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-015.jpg"
+    },
+    {
+      "id": "official-16",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-016.jpg"
+    },
+    {
+      "id": "official-17",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-017.jpg"
+    },
+    {
+      "id": "official-18",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-018.jpg"
+    },
+    {
+      "id": "official-19",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-019.jpg"
+    },
+    {
+      "id": "official-20",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-020.jpg"
+    },
+    {
+      "id": "official-21",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-021.jpg"
+    },
+    {
+      "id": "official-22",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-022.jpg"
+    },
+    {
+      "id": "official-23",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-023.jpg"
+    },
+    {
+      "id": "official-24",
+      "thumbnail": "/games/puttforge-workshop/thumbnails/official-024.jpg"
+    }
+  ]
+}

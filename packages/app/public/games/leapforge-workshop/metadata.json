@@ -1,0 +1,266 @@
+{
+  "id": "leapforge-workshop",
+  "title": "Leapforge Workshop",
+  "category": [
+    "Workshop",
+    "Platformer",
+    "Puzzle"
+  ],
+  "description": "Build, test, validate, and share precision platformer blueprints. Includes 60 official levels with embedded deterministic solutions, a seeded UTC daily challenge, a seven-day check-in calendar and streaks, varied physics, and a full level editor.",
+  "controls": "Move with Arrow keys or WASD. Jump with Space, W, or Up Arrow. Use P to pause, R to restart, and M to mute. Touch controls are included. Choose any of 60 official levels or start the UTC daily challenge from the title screen. In the editor, paint tiles, drag entities, adjust physics, undo or redo, and export an LGW1 share code.",
+  "image": "thumbnail.jpg",
+  "thumbnail": "thumbnail.jpg",
+  "tags": [
+    "platformer",
+    "level-editor",
+    "puzzle",
+    "canvas",
+    "workshop",
+    "physics",
+    "daily-challenge"
+  ],
+  "author": "LightGame",
+  "version": "1.1.0",
+  "levelThumbnails": [
+    {
+      "id": "official-01",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-001.jpg"
+    },
+    {
+      "id": "official-02",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-002.jpg"
+    },
+    {
+      "id": "official-03",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-003.jpg"
+    },
+    {
+      "id": "official-04",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-004.jpg"
+    },
+    {
+      "id": "official-05",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-005.jpg"
+    },
+    {
+      "id": "official-06",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-006.jpg"
+    },
+    {
+      "id": "official-07",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-007.jpg"
+    },
+    {
+      "id": "official-08",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-008.jpg"
+    },
+    {
+      "id": "official-09",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-009.jpg"
+    },
+    {
+      "id": "official-10",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-010.jpg"
+    },
+    {
+      "id": "official-11",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-011.jpg"
+    },
+    {
+      "id": "official-12",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-012.jpg"
+    },
+    {
+      "id": "official-13",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-013.jpg"
+    },
+    {
+      "id": "official-14",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-014.jpg"
+    },
+    {
+      "id": "official-15",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-015.jpg"
+    },
+    {
+      "id": "official-16",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-016.jpg"
+    },
+    {
+      "id": "official-17",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-017.jpg"
+    },
+    {
+      "id": "official-18",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-018.jpg"
+    },
+    {
+      "id": "official-19",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-019.jpg"
+    },
+    {
+      "id": "official-20",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-020.jpg"
+    },
+    {
+      "id": "official-21",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-021.jpg"
+    },
+    {
+      "id": "official-22",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-022.jpg"
+    },
+    {
+      "id": "official-23",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-023.jpg"
+    },
+    {
+      "id": "official-24",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-024.jpg"
+    },
+    {
+      "id": "official-25",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-025.jpg"
+    },
+    {
+      "id": "official-26",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-026.jpg"
+    },
+    {
+      "id": "official-27",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-027.jpg"
+    },
+    {
+      "id": "official-28",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-028.jpg"
+    },
+    {
+      "id": "official-29",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-029.jpg"
+    },
+    {
+      "id": "official-30",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-030.jpg"
+    },
+    {
+      "id": "official-31",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-031.jpg"
+    },
+    {
+      "id": "official-32",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-032.jpg"
+    },
+    {
+      "id": "official-33",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-033.jpg"
+    },
+    {
+      "id": "official-34",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-034.jpg"
+    },
+    {
+      "id": "official-35",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-035.jpg"
+    },
+    {
+      "id": "official-36",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-036.jpg"
+    },
+    {
+      "id": "official-37",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-037.jpg"
+    },
+    {
+      "id": "official-38",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-038.jpg"
+    },
+    {
+      "id": "official-39",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-039.jpg"
+    },
+    {
+      "id": "official-40",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-040.jpg"
+    },
+    {
+      "id": "official-41",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-041.jpg"
+    },
+    {
+      "id": "official-42",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-042.jpg"
+    },
+    {
+      "id": "official-43",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-043.jpg"
+    },
+    {
+      "id": "official-44",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-044.jpg"
+    },
+    {
+      "id": "official-45",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-045.jpg"
+    },
+    {
+      "id": "official-46",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-046.jpg"
+    },
+    {
+      "id": "official-47",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-047.jpg"
+    },
+    {
+      "id": "official-48",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-048.jpg"
+    },
+    {
+      "id": "official-49",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-049.jpg"
+    },
+    {
+      "id": "official-50",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-050.jpg"
+    },
+    {
+      "id": "official-51",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-051.jpg"
+    },
+    {
+      "id": "official-52",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-052.jpg"
+    },
+    {
+      "id": "official-53",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-053.jpg"
+    },
+    {
+      "id": "official-54",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-054.jpg"
+    },
+    {
+      "id": "official-55",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-055.jpg"
+    },
+    {
+      "id": "official-56",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-056.jpg"
+    },
+    {
+      "id": "official-57",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-057.jpg"
+    },
+    {
+      "id": "official-58",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-058.jpg"
+    },
+    {
+      "id": "official-59",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-059.jpg"
+    },
+    {
+      "id": "official-60",
+      "thumbnail": "/games/leapforge-workshop/thumbnails/official-060.jpg"
+    }
+  ]
+}

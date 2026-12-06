@@ -1,0 +1,437 @@
+{
+  "id": "numa-grid-workshop",
+  "title": "Numa Grid Workshop",
+  "category": "Workshop",
+  "description": "A polished Chinese parameterized Sudoku creator with exactly 100 static, author-selected puzzles across 4x4, 6x6, and 9x9 boards, standard blocks, and connected jigsaw regions. Every official puzzle is runtime-verified as exhaustively unique by a pure MRV constraint solver. Play with candidates, real solver hints, scoring and mistake limits, or build puzzles with clue dragging, region painting, undo/redo, test play, three slots, and strict canonical LGW1-numagrid share codes. A deterministic UTC daily challenge selects an official puzzle and applies the same digit relabeling to givens and solution, preserving regions and uniqueness, with live solver hints, a seven-day calendar, consecutive streaks, and separate daily bests.",
+  "controls": "Click or tap a cell, then press 1-9 or use the number pad to fill it. Arrow keys move, N toggles notes, Delete erases, Z undoes, R resets, H gives a solver-derived hint, P pauses, and M mutes. In the editor, place or erase clues, drag clues between cells, paint connected regions, change size and block parameters, undo/redo, test uniqueness, save to three named slots, and import or export a share code.",
+  "type": "local",
+  "path": "/games/numa-grid-workshop/index.html",
+  "thumbnail": "./thumbnail.jpg",
+  "image": "./thumbnail.jpg",
+  "aspectRatio": "16:9",
+  "tags": [
+    "sudoku",
+    "jigsaw-sudoku",
+    "logic",
+    "puzzle",
+    "level-editor",
+    "canvas",
+    "workshop",
+    "chinese",
+    "offline"
+  ],
+  "author": "LightGame",
+  "version": "1.0.0",
+  "features": [
+    "100 unique-solution official puzzles",
+    "Pure MRV constraint solver",
+    "4x4, 6x6 and 9x9",
+    "Standard and jigsaw regions",
+    "Clue drag and region painting",
+    "Three save slots",
+    "Strict share codes",
+    "Touch controls"
+  ],
+  "levelThumbnails": [
+    {
+      "id": "ngw-001",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-001.jpg"
+    },
+    {
+      "id": "ngw-002",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-002.jpg"
+    },
+    {
+      "id": "ngw-003",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-003.jpg"
+    },
+    {
+      "id": "ngw-004",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-004.jpg"
+    },
+    {
+      "id": "ngw-005",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-005.jpg"
+    },
+    {
+      "id": "ngw-006",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-006.jpg"
+    },
+    {
+      "id": "ngw-007",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-007.jpg"
+    },
+    {
+      "id": "ngw-008",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-008.jpg"
+    },
+    {
+      "id": "ngw-009",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-009.jpg"
+    },
+    {
+      "id": "ngw-010",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-010.jpg"
+    },
+    {
+      "id": "ngw-011",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-011.jpg"
+    },
+    {
+      "id": "ngw-012",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-012.jpg"
+    },
+    {
+      "id": "ngw-013",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-013.jpg"
+    },
+    {
+      "id": "ngw-014",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-014.jpg"
+    },
+    {
+      "id": "ngw-015",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-015.jpg"
+    },
+    {
+      "id": "ngw-016",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-016.jpg"
+    },
+    {
+      "id": "ngw-017",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-017.jpg"
+    },
+    {
+      "id": "ngw-018",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-018.jpg"
+    },
+    {
+      "id": "ngw-019",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-019.jpg"
+    },
+    {
+      "id": "ngw-020",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-020.jpg"
+    },
+    {
+      "id": "ngw-021",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-021.jpg"
+    },
+    {
+      "id": "ngw-022",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-022.jpg"
+    },
+    {
+      "id": "ngw-023",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-023.jpg"
+    },
+    {
+      "id": "ngw-024",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-024.jpg"
+    },
+    {
+      "id": "ngw-025",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-025.jpg"
+    },
+    {
+      "id": "ngw-026",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-026.jpg"
+    },
+    {
+      "id": "ngw-027",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-027.jpg"
+    },
+    {
+      "id": "ngw-028",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-028.jpg"
+    },
+    {
+      "id": "ngw-029",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-029.jpg"
+    },
+    {
+      "id": "ngw-030",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-030.jpg"
+    },
+    {
+      "id": "ngw-031",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-031.jpg"
+    },
+    {
+      "id": "ngw-032",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-032.jpg"
+    },
+    {
+      "id": "ngw-033",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-033.jpg"
+    },
+    {
+      "id": "ngw-034",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-034.jpg"
+    },
+    {
+      "id": "ngw-035",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-035.jpg"
+    },
+    {
+      "id": "ngw-036",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-036.jpg"
+    },
+    {
+      "id": "ngw-037",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-037.jpg"
+    },
+    {
+      "id": "ngw-038",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-038.jpg"
+    },
+    {
+      "id": "ngw-039",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-039.jpg"
+    },
+    {
+      "id": "ngw-040",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-040.jpg"
+    },
+    {
+      "id": "ngw-041",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-041.jpg"
+    },
+    {
+      "id": "ngw-042",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-042.jpg"
+    },
+    {
+      "id": "ngw-043",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-043.jpg"
+    },
+    {
+      "id": "ngw-044",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-044.jpg"
+    },
+    {
+      "id": "ngw-045",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-045.jpg"
+    },
+    {
+      "id": "ngw-046",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-046.jpg"
+    },
+    {
+      "id": "ngw-047",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-047.jpg"
+    },
+    {
+      "id": "ngw-048",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-048.jpg"
+    },
+    {
+      "id": "ngw-049",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-049.jpg"
+    },
+    {
+      "id": "ngw-050",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-050.jpg"
+    },
+    {
+      "id": "ngw-051",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-051.jpg"
+    },
+    {
+      "id": "ngw-052",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-052.jpg"
+    },
+    {
+      "id": "ngw-053",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-053.jpg"
+    },
+    {
+      "id": "ngw-054",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-054.jpg"
+    },
+    {
+      "id": "ngw-055",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-055.jpg"
+    },
+    {
+      "id": "ngw-056",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-056.jpg"
+    },
+    {
+      "id": "ngw-057",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-057.jpg"
+    },
+    {
+      "id": "ngw-058",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-058.jpg"
+    },
+    {
+      "id": "ngw-059",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-059.jpg"
+    },
+    {
+      "id": "ngw-060",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-060.jpg"
+    },
+    {
+      "id": "ngw-061",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-061.jpg"
+    },
+    {
+      "id": "ngw-062",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-062.jpg"
+    },
+    {
+      "id": "ngw-063",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-063.jpg"
+    },
+    {
+      "id": "ngw-064",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-064.jpg"
+    },
+    {
+      "id": "ngw-065",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-065.jpg"
+    },
+    {
+      "id": "ngw-066",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-066.jpg"
+    },
+    {
+      "id": "ngw-067",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-067.jpg"
+    },
+    {
+      "id": "ngw-068",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-068.jpg"
+    },
+    {
+      "id": "ngw-069",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-069.jpg"
+    },
+    {
+      "id": "ngw-070",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-070.jpg"
+    },
+    {
+      "id": "ngw-071",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-071.jpg"
+    },
+    {
+      "id": "ngw-072",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-072.jpg"
+    },
+    {
+      "id": "ngw-073",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-073.jpg"
+    },
+    {
+      "id": "ngw-074",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-074.jpg"
+    },
+    {
+      "id": "ngw-075",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-075.jpg"
+    },
+    {
+      "id": "ngw-076",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-076.jpg"
+    },
+    {
+      "id": "ngw-077",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-077.jpg"
+    },
+    {
+      "id": "ngw-078",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-078.jpg"
+    },
+    {
+      "id": "ngw-079",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-079.jpg"
+    },
+    {
+      "id": "ngw-080",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-080.jpg"
+    },
+    {
+      "id": "ngw-081",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-081.jpg"
+    },
+    {
+      "id": "ngw-082",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-082.jpg"
+    },
+    {
+      "id": "ngw-083",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-083.jpg"
+    },
+    {
+      "id": "ngw-084",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-084.jpg"
+    },
+    {
+      "id": "ngw-085",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-085.jpg"
+    },
+    {
+      "id": "ngw-086",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-086.jpg"
+    },
+    {
+      "id": "ngw-087",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-087.jpg"
+    },
+    {
+      "id": "ngw-088",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-088.jpg"
+    },
+    {
+      "id": "ngw-089",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-089.jpg"
+    },
+    {
+      "id": "ngw-090",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-090.jpg"
+    },
+    {
+      "id": "ngw-091",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-091.jpg"
+    },
+    {
+      "id": "ngw-092",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-092.jpg"
+    },
+    {
+      "id": "ngw-093",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-093.jpg"
+    },
+    {
+      "id": "ngw-094",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-094.jpg"
+    },
+    {
+      "id": "ngw-095",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-095.jpg"
+    },
+    {
+      "id": "ngw-096",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-096.jpg"
+    },
+    {
+      "id": "ngw-097",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-097.jpg"
+    },
+    {
+      "id": "ngw-098",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-098.jpg"
+    },
+    {
+      "id": "ngw-099",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-099.jpg"
+    },
+    {
+      "id": "ngw-100",
+      "thumbnail": "/games/numa-grid-workshop/thumbnails/official-100.jpg"
+    }
+  ]
+}
