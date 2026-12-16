@@ -5,8 +5,51 @@ import CategoryFilter from './CategoryFilter'
 import MobileMenu from './MobileMenu'
 import { useFavorites } from '../contexts/FavoritesContext'
 import { useAchievements } from '../contexts/AchievementsContext'
+import { buildSearchHref } from '../services/searchService'
+import { useI18n } from '../contexts/I18nContext'
+
+interface TopNavLinkProps {
+  to: string
+  icon: string
+  color: string
+  label: string
+  title: string
+  // Labeled links show their text from xl up; the rest stay icon-only at every
+  // width so the row always fits the 1280px container (labels + badges for all
+  // nine entries need ~1430px and pushed Settings off-screen).
+  labeled?: boolean
+  badge?: number
+  badgeClass?: string
+  active: boolean
+}
+
+const TopNavLink = ({ to, icon, color, label, title, labeled = false, badge, badgeClass = '', active }: TopNavLinkProps) => (
+  <Link
+    to={to}
+    aria-label={badge ? `${label} (${badge})` : label}
+    aria-current={active ? 'page' : undefined}
+    title={title}
+    className="group inline-flex h-10 flex-shrink-0 items-center gap-1.5 rounded-lg border border-dark-border bg-dark-card px-3 transition-colors hover:border-white/30 hover:bg-dark-border focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-blue aria-[current=page]:border-neon-blue/70 aria-[current=page]:bg-neon-blue/10"
+  >
+    <i className={`fas ${icon} ${color} group-hover:animate-pulse`} aria-hidden="true"></i>
+    {labeled && <span className="hidden font-medium text-gray-300 xl:inline">{label}</span>}
+    {badge ? (
+      <span
+        aria-hidden="true"
+        className={`min-w-[20px] rounded-full px-1 text-center text-xs font-bold leading-5 ${badgeClass}`}
+      >
+        {badge}
+      </span>
+    ) : null}
+  </Link>
+)
+
+const NavDivider = () => (
+  <span className="hidden h-6 w-px flex-shrink-0 bg-dark-border xl:block" aria-hidden="true"></span>
+)
 
 const Header = () => {
+  const { t } = useI18n()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const navigate = useNavigate()
@@ -28,17 +71,9 @@ const Header = () => {
     }
   }, [])
 
-  // Handle search submit
+  // Handle search submit — the dedicated /search page owns result rendering.
   const handleSearch = (query: string) => {
-    if (isHomePage) {
-      // Use URL parameters for search on home page
-      const searchParams = new URLSearchParams(location.search)
-      searchParams.set('search', query)
-      navigate(`/?${searchParams.toString()}`)
-    } else {
-      // Navigate to home page with search query
-      navigate(`/?search=${encodeURIComponent(query)}`)
-    }
+    navigate(buildSearchHref(query))
   }
 
   return (
@@ -52,8 +87,8 @@ const Header = () => {
         <div className="md:hidden container-custom py-3">
           <div className="flex items-center justify-between gap-2">
             {/* Logo */}
-            <Link to="/" className="flex items-center group flex-shrink-0">
-              <div className="relative w-10 h-10">
+            <Link to="/" className="flex items-center group flex-shrink-0" aria-label={t('nav.lightgameHome')}>
+              <div className="relative w-10 h-10" aria-hidden="true">
                 <div className="absolute inset-0 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg rotate-45"></div>
                 <div className="absolute inset-1 bg-dark-bg rounded-md flex items-center justify-center">
                   <i className="fas fa-gamepad text-neon-blue text-base"></i>
@@ -68,7 +103,9 @@ const Header = () => {
             <button
               onClick={() => navigate('/achievements')}
               className="relative p-2 rounded-lg hover:bg-dark-card flex-shrink-0 transition-colors"
-              title="View achievements"
+              title={t('nav.viewAchievements')}
+              aria-label={t('nav.viewAchievements')}
+              aria-current={location.pathname === '/achievements' ? 'page' : undefined}
             >
               <i className="fas fa-trophy text-neon-yellow text-lg"></i>
               {unlockedCount > 0 && (
@@ -80,9 +117,11 @@ const Header = () => {
 
             {/* Favorites */}
             <button
-              onClick={() => navigate('/?favorites=true')}
+              onClick={() => navigate('/favorites')}
               className="relative p-2 rounded-lg hover:bg-dark-card flex-shrink-0 transition-colors"
-              title="View favorites"
+              title={t('nav.viewFavorites')}
+              aria-label={t('nav.viewFavorites')}
+              aria-current={location.pathname === '/favorites' ? 'page' : undefined}
             >
               <i className="fas fa-heart text-neon-pink text-lg"></i>
               {favoritesCount > 0 && (
@@ -96,7 +135,9 @@ const Header = () => {
             <button
               onClick={() => setIsMobileMenuOpen(true)}
               className="p-2 rounded-lg hover:bg-dark-card flex-shrink-0 transition-colors"
-              aria-label="Open menu"
+              aria-label={t('nav.openMenu')}
+              aria-haspopup="dialog"
+              aria-expanded={isMobileMenuOpen}
             >
               <i className="fas fa-bars text-xl text-gray-300"></i>
             </button>
@@ -105,70 +146,105 @@ const Header = () => {
 
         {/* Desktop Header */}
         <div className="hidden md:block container-custom py-4">
-          <div className="flex items-center justify-between gap-4">
-            {/* Logo */}
-            <Link to="/" className="flex items-center group flex-shrink-0">
-              <div className="relative w-12 h-12">
+          <div className="flex items-center gap-4">
+            {/* Logo — wordmark appears from lg up; at md the icon alone keeps
+                the nav row inside the 768px container. */}
+            <Link to="/" className="flex items-center group flex-shrink-0" aria-label={t('nav.lightgameHome')}>
+              <div className="relative w-12 h-12" aria-hidden="true">
                 <div className="absolute inset-0 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg rotate-45 transition-transform group-hover:rotate-90 group-hover:scale-110"></div>
                 <div className="absolute inset-1.5 bg-dark-bg rounded-md flex items-center justify-center">
                   <i className="fas fa-gamepad text-neon-blue text-xl"></i>
                 </div>
               </div>
-              <div className="ml-3">
-                <h1 className="text-2xl font-bold text-white">
+              <div className="ml-3 hidden lg:block">
+                <span className="block font-heading text-2xl font-bold text-white">
                   <span className="text-neon-blue">LIGHT</span>
                   <span className="text-neon-pink">GAME</span>
-                </h1>
-                <div className="text-xs text-gray-400 -mt-1">Instant fun, anytime</div>
+                </span>
+                <div className="text-xs text-gray-400 -mt-1">{t('header.tagline')}</div>
               </div>
             </Link>
 
-            {/* Search, Categories and Favorites */}
-            <div className="flex items-center gap-4 flex-1 justify-end">
+            {/* Three groups: Discover (search, browse, for you) · Zones
+                (workshops, duels, achievements) · Me (favorites, hub, settings).
+                The weekly report and game compare live inside the Player Hub. */}
+            <nav aria-label={t('nav.primary')} className="flex min-w-0 flex-1 items-center justify-end gap-1.5">
               <SearchBar onSearch={handleSearch} />
-              <Link
+              <TopNavLink
+                to="/browse"
+                icon="fa-compass"
+                color="text-neon-purple"
+                label={t('nav.browse')}
+                title={t('nav.browseByFilters')}
+                labeled
+                active={location.pathname === '/browse'}
+              />
+              <TopNavLink
+                to="/recommend"
+                icon="fa-wand-magic-sparkles"
+                color="text-neon-purple"
+                label={t('nav.forYou')}
+                title={t('nav.forYouRecommendations')}
+                labeled
+                active={location.pathname === '/recommend'}
+              />
+              <NavDivider />
+              <TopNavLink
                 to="/workshops"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-dark-card border border-neon-blue/30 hover:bg-dark-border hover:border-neon-blue/60 transition-all flex-shrink-0 group"
-                title="Creation Workshops - build, verify and share levels"
-              >
-                <i className="fas fa-hammer text-neon-blue group-hover:animate-pulse"></i>
-                <span className="hidden xl:inline font-medium text-gray-300">Workshops</span>
-              </Link>
-              <Link
+                icon="fa-hammer"
+                color="text-neon-blue"
+                label={t('nav.workshops')}
+                title={t('nav.workshopsTitle')}
+                labeled
+                active={location.pathname === '/workshops'}
+              />
+              <TopNavLink
                 to="/duels"
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-dark-card border border-neon-green/30 hover:bg-dark-border hover:border-neon-green/60 transition-all flex-shrink-0 group"
-                title="Duel Arena - local and AI battles"
-              >
-                <i className="fas fa-bolt text-neon-green group-hover:animate-pulse"></i>
-                <span className="hidden xl:inline font-medium text-gray-300">Duels</span>
-              </Link>
-              <button
-                onClick={() => navigate('/achievements')}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-dark-card border border-neon-yellow/30 hover:bg-dark-border hover:border-neon-yellow/50 transition-all flex-shrink-0 group"
-                title="View achievements"
-              >
-                <i className="fas fa-trophy text-neon-yellow group-hover:animate-heart-beat"></i>
-                <span className="hidden xl:inline font-medium text-gray-300">Achievements</span>
-                {unlockedCount > 0 && (
-                  <span className="bg-neon-yellow text-black text-xs px-2 py-1 rounded-full min-w-[20px] text-center font-bold">
-                    {unlockedCount}
-                  </span>
-                )}
-              </button>
-              <button
-                onClick={() => navigate('/?favorites=true')}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-dark-card border border-neon-pink/30 hover:bg-dark-border hover:border-neon-pink/50 transition-all flex-shrink-0 group"
-                title="View favorites"
-              >
-                <i className="fas fa-heart text-neon-pink group-hover:animate-heart-beat"></i>
-                <span className="hidden xl:inline font-medium text-gray-300">Favorites</span>
-                {favoritesCount > 0 && (
-                  <span className="bg-neon-pink text-white text-xs px-2 py-1 rounded-full min-w-[20px] text-center font-bold">
-                    {favoritesCount}
-                  </span>
-                )}
-              </button>
-            </div>
+                icon="fa-bolt"
+                color="text-neon-green"
+                label={t('nav.duels')}
+                title={t('nav.duelsTitle')}
+                labeled
+                active={location.pathname === '/duels' || location.pathname.startsWith('/duels/')}
+              />
+              <TopNavLink
+                to="/achievements"
+                icon="fa-trophy"
+                color="text-neon-yellow"
+                label={t('nav.viewAchievements')}
+                title={t('nav.viewAchievements')}
+                badge={unlockedCount}
+                badgeClass="bg-neon-yellow text-black"
+                active={location.pathname === '/achievements'}
+              />
+              <NavDivider />
+              <TopNavLink
+                to="/favorites"
+                icon="fa-heart"
+                color="text-neon-pink"
+                label={t('nav.viewFavorites')}
+                title={t('nav.viewFavorites')}
+                badge={favoritesCount}
+                badgeClass="bg-neon-pink text-white"
+                active={location.pathname === '/favorites'}
+              />
+              <TopNavLink
+                to="/profile"
+                icon="fa-user-astronaut"
+                color="text-neon-blue"
+                label={t('nav.profile')}
+                title={t('nav.profileTitle')}
+                active={location.pathname === '/profile'}
+              />
+              <TopNavLink
+                to="/settings"
+                icon="fa-gear"
+                color="text-gray-400"
+                label={t('nav.settings')}
+                title={t('nav.settingsTitle')}
+                active={location.pathname === '/settings'}
+              />
+            </nav>
           </div>
 
           {/* Desktop: Category filter below header (only on home page) - auto wrap */}

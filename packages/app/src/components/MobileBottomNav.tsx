@@ -1,32 +1,35 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useFavorites } from '../contexts/FavoritesContext'
+import { useI18n } from '../contexts/I18nContext'
+import type { TranslationKey } from '../i18n'
 
 interface NavItem {
   path: string
   icon: string
-  label: string
+  labelKey: TranslationKey
 }
 
 const MobileBottomNav = () => {
+  const { t } = useI18n()
   const location = useLocation()
   const { getFavoritesCount } = useFavorites()
   const favoritesCount = getFavoritesCount()
 
   const navItems: NavItem[] = [
-    { path: '/', icon: 'fa-home', label: 'Home' },
-    { path: '/workshops', icon: 'fa-hammer', label: 'Create' },
-    { path: '/duels', icon: 'fa-bolt', label: 'Duels' },
-    { path: '/?favorites=true', icon: 'fa-heart', label: 'Favorites' },
-    { path: '#', icon: 'fa-search', label: 'Search' }, // Search button triggers Header's search
-    { path: '/about', icon: 'fa-info-circle', label: 'About' },
+    { path: '/', icon: 'fa-home', labelKey: 'nav.home' },
+    { path: '/workshops', icon: 'fa-hammer', labelKey: 'nav.create' },
+    { path: '/duels', icon: 'fa-bolt', labelKey: 'nav.duels' },
+    { path: '/favorites', icon: 'fa-heart', labelKey: 'nav.favorites' },
+    { path: '#', icon: 'fa-search', labelKey: 'nav.search' }, // Search button triggers Header's search
+    { path: '/profile', icon: 'fa-user-astronaut', labelKey: 'nav.player' },
   ]
 
   const isActive = (path: string) => {
     if (path === '/') {
       return location.pathname === '/' && !location.search.includes('favorites')
     }
-    if (path.includes('favorites')) {
-      return location.search.includes('favorites')
+    if (path === '/favorites') {
+      return location.pathname === '/favorites'
     }
     if (path === '/duels') {
       return location.pathname.startsWith('/duels')
@@ -36,12 +39,12 @@ const MobileBottomNav = () => {
 
   const handleSearchClick = () => {
     // Find and click the compact search button in Header
-    const searchButton = document.querySelector('button[aria-label="Search"]') as HTMLButtonElement
+    const searchButton = document.querySelector('button[data-search-toggle]') as HTMLButtonElement
     if (searchButton) {
       searchButton.click()
       // Focus on the input after a short delay to allow the search to expand
       setTimeout(() => {
-        const searchInput = document.querySelector('input[placeholder="Search games..."]') as HTMLInputElement
+        const searchInput = document.querySelector('input#mobile-header-search') as HTMLInputElement
         if (searchInput) {
           searchInput.focus()
         }
@@ -50,7 +53,7 @@ const MobileBottomNav = () => {
   }
 
   return (
-    <nav className="sm:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-40">
+    <nav className="sm:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-40" aria-label={t('nav.mobilePrimary')}>
       <div className="flex items-center justify-around py-2">
         {navItems.map((item) => {
           const active = isActive(item.path)
@@ -69,9 +72,10 @@ const MobileBottomNav = () => {
                   text-gray-500 hover:text-gray-700
                 `}
                 style={{ minHeight: '56px' }}
+                aria-label={t('nav.searchGames')}
               >
                 <i className={`fas ${item.icon} text-lg mb-1`}></i>
-                <span className="text-[10px] font-medium leading-tight truncate max-w-full">{item.label}</span>
+                <span className="text-[10px] font-medium leading-tight truncate max-w-full">{t(item.labelKey)}</span>
               </button>
             )
           }
@@ -80,6 +84,7 @@ const MobileBottomNav = () => {
             <Link
               key={item.path}
               to={item.path}
+              aria-current={active ? 'page' : undefined}
               className={`
                 flex flex-1 min-w-0 flex-col items-center justify-center
                 py-2 px-1 rounded-lg
@@ -99,7 +104,7 @@ const MobileBottomNav = () => {
                   </span>
                 )}
               </div>
-              <span className="text-[10px] font-medium leading-tight truncate max-w-full">{item.label}</span>
+              <span className="text-[10px] font-medium leading-tight truncate max-w-full">{t(item.labelKey)}</span>
             </Link>
           )
         })}

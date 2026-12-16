@@ -1,6 +1,10 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback, useMemo, ReactNode } from 'react';
 import type { ProgressState, GameProgress, TotalStats, RecordScoreResult, PlaySession } from '../types';
 import {
+  recordWeeklyDuration,
+  recordWeeklyPlay,
+} from '../services/weeklyActivity';
+import {
   loadProgress,
   saveProgress,
   startPlay as startPlayReducer,
@@ -56,13 +60,16 @@ export const ProgressProvider: React.FC<{ children: ReactNode }> = ({ children }
     const now = Date.now();
     // End previous session if any
     if (sessionRef.current) {
-      const elapsed = now - sessionRef.current.lastFlushAt;
+      const previous = sessionRef.current;
+      const elapsed = now - previous.lastFlushAt;
       if (elapsed > 0) {
-        setProgress((prev) => addDurationReducer(prev, sessionRef.current!.gameId, elapsed));
+        setProgress((prev) => addDurationReducer(prev, previous.gameId, elapsed));
+        recordWeeklyDuration(previous.gameId, elapsed, now);
       }
     }
     sessionRef.current = { gameId, startAt: now, lastFlushAt: now };
     setProgress((prev) => startPlayReducer(prev, gameId, now));
+    recordWeeklyPlay(gameId, now);
 
     clearFlushInterval();
     intervalRef.current = setInterval(() => {
@@ -77,6 +84,7 @@ export const ProgressProvider: React.FC<{ children: ReactNode }> = ({ children }
       const elapsed = tick - session.lastFlushAt;
       if (elapsed > 0) {
         setProgress((prev) => addDurationReducer(prev, session.gameId, elapsed));
+        recordWeeklyDuration(session.gameId, elapsed, tick);
         sessionRef.current = { ...session, lastFlushAt: tick };
       }
     }, FLUSH_INTERVAL_MS);
@@ -89,6 +97,7 @@ export const ProgressProvider: React.FC<{ children: ReactNode }> = ({ children }
     const elapsed = now - session.lastFlushAt;
     if (elapsed > 0) {
       setProgress((prev) => addDurationReducer(prev, session.gameId, elapsed));
+      recordWeeklyDuration(session.gameId, elapsed, now);
       sessionRef.current = { ...session, lastFlushAt: now };
     }
   }, []);
@@ -100,6 +109,7 @@ export const ProgressProvider: React.FC<{ children: ReactNode }> = ({ children }
     const elapsed = now - session.lastFlushAt;
     if (elapsed > 0) {
       setProgress((prev) => addDurationReducer(prev, session.gameId, elapsed));
+      recordWeeklyDuration(session.gameId, elapsed, now);
     }
     sessionRef.current = null;
     clearFlushInterval();
@@ -149,6 +159,7 @@ export const ProgressProvider: React.FC<{ children: ReactNode }> = ({ children }
     const elapsed = now - session.lastFlushAt;
     if (elapsed > 0) {
       saveProgress(addDurationReducer(progressRef.current, session.gameId, elapsed));
+      recordWeeklyDuration(session.gameId, elapsed, now);
       sessionRef.current = { ...session, lastFlushAt: now };
     }
   }, []);
@@ -178,9 +189,11 @@ export const ProgressProvider: React.FC<{ children: ReactNode }> = ({ children }
     return () => {
       const session = sessionRef.current;
       if (session) {
-        const elapsed = Date.now() - session.lastFlushAt;
+        const now = Date.now();
+        const elapsed = now - session.lastFlushAt;
         if (elapsed > 0) {
           saveProgress(addDurationReducer(progressRef.current, session.gameId, elapsed));
+          recordWeeklyDuration(session.gameId, elapsed, now);
         }
       }
       clearFlushInterval();

@@ -15,10 +15,10 @@ export function formatScore(score: number | null): string {
   if (score === null || !Number.isFinite(score)) return '—';
   return formatNumber(score);
 }
-export function formatDate(ts: number): string {
+export function formatDate(ts: number, locale = 'en-US'): string {
   if (!ts) return '—';
   try {
-    return new Date(ts).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    return new Date(ts).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' });
   } catch {
     return '—';
   }

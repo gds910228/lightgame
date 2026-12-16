@@ -11,7 +11,7 @@ const StatCard: React.FC<{ icon: string; label: string; value: string; color: st
   <div className="bg-dark-card rounded-xl p-4 border border-dark-border text-center">
     <i className={`${icon} ${color} text-2xl mb-2`}></i>
     <p className="text-white text-2xl font-bold">{value}</p>
-    <p className="text-gray-500 text-sm">{label}</p>
+    <p className="text-gray-400 text-sm">{label}</p>
   </div>
 );
 
@@ -84,7 +84,7 @@ const AchievementsPage: React.FC = () => {
                 <AchievementIcon icon={def.icon} unlocked={isDefUnlocked} size="lg" />
                 <div className="flex-1 min-w-0">
                   <p className={`font-bold ${isDefUnlocked ? 'text-white' : 'text-gray-400'}`}>{def.title}</p>
-                  <p className="text-sm text-gray-500">{def.description}</p>
+                  <p className="text-sm text-gray-400">{def.description}</p>
                   {isDefUnlocked && (
                     <p className="text-xs text-neon-yellow mt-1">
                       <i className="fas fa-check-circle mr-1"></i>

@@ -42,3 +42,8 @@ build
 
 # cloudflare deploy token (never commit)
 .env.cloudflare
+
+# extracted task input / scratch evidence / synced game payload
+.autocase/
+.scratch/
+packages/app/public/games/

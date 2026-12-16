@@ -1445,7 +1445,7 @@ function finishGame() {
   const won = battle.winner === 'p1';
   const local = mode === 'local';
   let newBest = false;
-  if (mode === 'ai') {
+  if (mode === 'ai' || mode === 'local') {
     if (won) {
       records.wins += 1;
       if (scoreInt() > records.best) { records.best = scoreInt(); newBest = true; }
@@ -1476,8 +1476,9 @@ function finishGame() {
   lines.push(`胜者：${winnerName} · ${battle.turn} 回合 · ${battle.reason === 'burn' ? '灼烧终结' : battle.reason === 'timeout' ? '回合上限判定' : '生命归零'}`);
   lines.push(`生命 ${Math.max(0, Math.round(battle.p1.hp))} : ${Math.max(0, Math.round(battle.p2.hp))} · 造成伤害 ${Math.round(battle.p1.damageDealt)}`);
   lines.push(`本局得分 ${sc}${newBest ? ' · ★ 新最佳' : ''}`);
-  if (local) lines.push('本地双人对局不计入单人战绩。');
-  else lines.push(`单人战绩 ${records.wins} 胜 ${records.losses} 负 · 最佳 ${records.best}`);
+  lines.push(local
+    ? `战绩合计（含本地双人） ${records.wins} 胜 ${records.losses} 负 · 最佳 ${records.best}`
+    : `单人战绩 ${records.wins} 胜 ${records.losses} 负 · 最佳 ${records.best}`);
   endd.textContent = lines.join('\n');
   endEl.classList.remove('hide');
   titleEl.classList.add('hide');

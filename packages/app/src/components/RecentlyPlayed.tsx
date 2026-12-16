@@ -47,7 +47,7 @@ const RecentlyPlayed: React.FC = () => {
                 <p className="text-white text-sm font-medium truncate group-hover:text-neon-blue transition-colors">
                   {game?.title || p.gameId}
                 </p>
-                <p className="text-gray-500 text-xs">
+                <p className="text-gray-400 text-xs">
                   {p.playCount} plays · {formatDuration(p.totalPlayDurationMs)}
                 </p>
               </div>

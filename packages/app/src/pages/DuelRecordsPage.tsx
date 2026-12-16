@@ -46,15 +46,15 @@ const RecordCard = ({ record, image }: { record: DuelRecordView; image?: string 
           <div className={`text-center rounded-lg py-2 border ${aLeads ? 'border-neon-green/40 bg-neon-green/10' : 'border-transparent bg-dark-bg/60'}`}>
             <p className="text-[11px] text-gray-400 mb-1">{record.sideAName}</p>
             <p className={`text-3xl font-bold ${aLeads ? 'text-neon-green' : 'text-white'}`}>{record.sideAWins}</p>
-            <p className="text-[10px] text-gray-500 mt-0.5">{formatPercent(record.sideAWins, record.matches)}</p>
+            <p className="text-[10px] text-gray-400 mt-0.5">{formatPercent(record.sideAWins, record.matches)}</p>
           </div>
           <div className="text-center px-1">
-            <p className="text-[10px] tracking-[0.3em] text-gray-600 font-bold">VS</p>
+            <p className="text-[10px] tracking-[0.3em] text-gray-400 font-bold">VS</p>
           </div>
           <div className={`text-center rounded-lg py-2 border ${bLeads ? 'border-neon-pink/40 bg-neon-pink/10' : 'border-transparent bg-dark-bg/60'}`}>
             <p className="text-[11px] text-gray-400 mb-1">{record.sideBName}</p>
             <p className={`text-3xl font-bold ${bLeads ? 'text-neon-pink' : 'text-white'}`}>{record.sideBWins}</p>
-            <p className="text-[10px] text-gray-500 mt-0.5">{formatPercent(record.sideBWins, record.matches)}</p>
+            <p className="text-[10px] text-gray-400 mt-0.5">{formatPercent(record.sideBWins, record.matches)}</p>
           </div>
         </div>
 
@@ -64,7 +64,7 @@ const RecordCard = ({ record, image }: { record: DuelRecordView; image?: string 
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-3 text-xs">
-          <span className="text-gray-500">
+          <span className="text-gray-400">
             {record.metricLabel || 'Record'}:
             <b className="text-gray-300 font-semibold"> {record.metricValue}</b>
           </span>
@@ -166,7 +166,7 @@ const DuelRecordsPage = () => {
           <p className="text-xs sm:text-sm text-gray-400 mt-1">Side B Wins</p>
         </div>
         <div className="rounded-xl border border-dark-border bg-dark-card p-4">
-          <p className="text-2xl sm:text-3xl font-bold text-neon-blue">{summary.activeGames}<span className="text-base text-gray-500 font-medium"> / 5</span></p>
+          <p className="text-2xl sm:text-3xl font-bold text-neon-blue">{summary.activeGames}<span className="text-base text-gray-400 font-medium"> / 5</span></p>
           <p className="text-xs sm:text-sm text-gray-400 mt-1">Games With Records</p>
         </div>
       </div>
@@ -190,9 +190,9 @@ const DuelRecordsPage = () => {
             <i className="fas fa-book-open text-neon-green" aria-hidden="true"></i>
             Per-Game Records
           </h2>
-          <p className="text-xs sm:text-sm text-gray-500 mt-1">Side A / Side B follow each game's characters or turn order; matches = wins on both sides combined.</p>
+          <p className="text-xs sm:text-sm text-gray-400 mt-1">Side A / Side B follow each game's characters or turn order; matches = wins on both sides combined.</p>
         </div>
-        <span className="hidden sm:inline text-xs text-gray-600">localStorage · on-device</span>
+        <span className="hidden sm:inline text-xs text-gray-400">localStorage · on-device</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mb-10">

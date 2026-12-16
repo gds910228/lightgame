@@ -18,7 +18,7 @@ const ToastNotification: React.FC<ToastNotificationProps> = ({ message, onClose 
   }, [onClose]);
 
   return (
-    <div className={styles.toast}>
+    <div className={styles.toast} role="status" aria-live="polite">
       <svg
         className={styles.icon}
         xmlns="http://www.w3.org/2000/svg"

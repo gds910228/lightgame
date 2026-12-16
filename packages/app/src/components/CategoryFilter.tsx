@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { getAllGames } from '../services/gameService'
+import { useI18n } from '../contexts/I18nContext'
 
 interface CategoryFilterProps {
   onItemClick?: (category: string) => void
@@ -30,6 +31,7 @@ const splitCategory = (cat: unknown): string[] =>
     : []
 
 const CategoryFilter = ({ onItemClick }: CategoryFilterProps) => {
+  const { t } = useI18n()
   const navigate = useNavigate()
   const location = useLocation()
   const [activeCategory, setActiveCategory] = useState('All')
@@ -159,10 +161,11 @@ const CategoryFilter = ({ onItemClick }: CategoryFilterProps) => {
         key={category}
         onClick={() => handleCategoryClick(category)}
         className={chipClass(category)}
+        aria-pressed={activeCategory === category}
         style={{ minHeight: '44px' }}
       >
         {icon && <i className={`fas ${icon} text-xs`}></i>}
-        <span>{category}</span>
+        <span>{category === 'All' ? t('category.all') : category}</span>
       </button>
     )
   }
@@ -170,15 +173,15 @@ const CategoryFilter = ({ onItemClick }: CategoryFilterProps) => {
   return (
     <div className="relative">
       {/* Mobile: Horizontal scroll */}
-      <div className="flex md:hidden gap-2 overflow-x-auto scrollbar-hide pb-2 -mx-4 px-4 snap-x snap-mandatory">
+      <div className="flex md:hidden gap-2 overflow-x-auto scrollbar-hide pb-2 -mx-4 px-4 snap-x snap-mandatory" role="group" aria-label={t('category.groupAria')}>
         {categories.map(renderChip)}
       </div>
 
       {/* Mobile scroll indicator */}
       <div className="flex justify-end mt-0 md:hidden">
-        <span className="text-xs text-gray-500 flex items-center gap-1">
+        <span className="text-xs text-gray-400 flex items-center gap-1">
           <i className="fas fa-arrows-alt-h"></i>
-          Swipe for more
+          {t('category.swipeMore')}
         </span>
       </div>
 
@@ -203,15 +206,15 @@ const CategoryFilter = ({ onItemClick }: CategoryFilterProps) => {
               style={{ minHeight: '44px' }}
             >
               <i className="fas fa-layer-group text-xs"></i>
-              <span>More</span>
+              <span>{t('category.more')}</span>
               <i className={`fas fa-chevron-down text-[10px] transition-transform duration-300 ${moreOpen ? 'rotate-180' : ''}`}></i>
             </button>
 
             {moreOpen && (
               <div className="absolute right-0 top-full mt-2 z-30 w-[min(620px,85vw)] rounded-xl border border-dark-border bg-dark-card/95 backdrop-blur-md shadow-2xl shadow-black/50 p-4">
-                <p className="text-xs text-gray-500 mb-3 flex items-center gap-2">
+                <p className="text-xs text-gray-400 mb-3 flex items-center gap-2">
                   <i className="fas fa-tags"></i>
-                  All categories
+                  {t('category.allCategories')}
                 </p>
                 <div className="flex flex-wrap gap-2 max-h-[56vh] overflow-y-auto pr-1">
                   {moreCategories.map(category => {
@@ -220,6 +223,7 @@ const CategoryFilter = ({ onItemClick }: CategoryFilterProps) => {
                       <button
                         key={category}
                         onClick={() => handleCategoryClick(category)}
+                        aria-pressed={activeCategory === category}
                         className={`
                           inline-flex items-center gap-1.5
                           px-3 py-1.5 rounded-full text-sm

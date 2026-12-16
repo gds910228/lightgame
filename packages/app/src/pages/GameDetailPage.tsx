@@ -8,12 +8,14 @@ import FavoriteButton from '../components/FavoriteButton'
 import ShareButton from '../components/ShareButton'
 import ToastNotification from '../components/ToastNotification'
 import GameProgressCard from '../components/GameProgressCard'
+import GameReviewsSection from '../components/GameReviewsSection'
 import { usePerformance } from '../contexts/PerformanceContext'
 import { useProgress } from '../contexts/ProgressContext'
 import { useAchievements } from '../contexts/AchievementsContext'
 import { getAchievementById } from '../services/achievementEngine'
 import AchievementIcon from '../components/AchievementIcon'
 import { isLightGameReportMessage, parseReportMessage, buildReadyMessage } from '../services/gameMessageProtocol'
+import { useI18n } from '../contexts/I18nContext'
 
 // Typed Fullscreen API helpers (avoid `as any` for vendor prefixes)
 interface FullscreenElement extends HTMLElement {
@@ -71,6 +73,7 @@ function parseAspectRatio(ratio: string | undefined): number | null {
 }
 
 const GameDetailPage = () => {
+  const { t } = useI18n()
   const { gameId } = useParams<{ gameId: string }>()
   const { recordGameLoad, recordGamePlay, recordLoadError } = usePerformance()
   const { recordPlayStart, recordPlayEnd, recordScore, recordProgress, recordEvent } = useProgress()
@@ -92,7 +95,7 @@ const GameDetailPage = () => {
   useEffect(() => {
     const fetchGameDetails = async () => {
       if (!gameId) {
-        setError('Game ID is missing')
+        setError(t('gameDetail.gameIdMissing'))
         setLoading(false)
         return
       }
@@ -101,20 +104,20 @@ const GameDetailPage = () => {
         const gameData = await getGameById(gameId)
 
         if (!gameData) {
-          setError('Game not found')
+          setError(t('gameDetail.gameNotFound'))
         } else {
           setGame(gameData)
         }
       } catch (err) {
         console.error('Error fetching game details:', err)
-        setError('Failed to load game details. Please try again later.')
+        setError(t('gameDetail.failedDetails'))
       } finally {
         setLoading(false)
       }
     }
 
     fetchGameDetails()
-  }, [gameId])
+  }, [gameId, t])
 
   // Record game play event (performance page-view metric)
   useEffect(() => {
@@ -383,13 +386,13 @@ const GameDetailPage = () => {
   const handleIframeError = () => {
     recordLoadError()
     console.error('iframe failed to load:', game?.path);
-    setError('游戏加载失败，请刷新页面重试');
+    setError(t('gameDetail.loadFailed'));
   };
 
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-neon-blue"></div>
       </div>
     )
   }
@@ -398,7 +401,7 @@ const GameDetailPage = () => {
     return (
       <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
         <p>{error || 'Game not found'}</p>
-        <Link to="/" className="mt-4 inline-block text-primary-600 hover:underline">
+        <Link to="/" className="mt-4 inline-block text-blue-600 hover:underline">
           &larr; Back to all games
         </Link>
       </div>
@@ -408,8 +411,8 @@ const GameDetailPage = () => {
   return (
     <>
       <SEO
-        title={`${game.title} - Play Free Online | LightGame`}
-        description={`${game.description} Play this ${Array.isArray(game.category) ? game.category.join(', ') : game.category} game online for free. No downloads, no registration required.`}
+        title={t('gameDetail.seoTitle', { title: game.title })}
+        description={t('gameDetail.seoDesc', { description: game.description, category: Array.isArray(game.category) ? game.category.join(', ') : game.category })}
         image={game.image}
         url={`https://games.misitebo.win/game/${game.id}`}
         type="game"
@@ -432,9 +435,9 @@ const GameDetailPage = () => {
         <Breadcrumb />
 
         {/* Back button */}
-        <Link to="/" className="inline-flex items-center text-primary-600 hover:text-primary-700 mb-6 group">
+        <Link to="/" className="inline-flex items-center text-neon-blue hover:text-white mb-6 group">
           <i className="fas fa-arrow-left mr-2 transition-transform group-hover:-translate-x-1"></i>
-          Back to all games
+          {t('gameDetail.backToAll')}
         </Link>
 
         {/* Game details */}
@@ -443,8 +446,8 @@ const GameDetailPage = () => {
             {/* Game image */}
             <div className="lg:flex-shrink-0 lg:w-2/5 h-64 lg:h-auto relative">
               {/* Fallback image */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary-100 to-primary-300 flex items-center justify-center">
-                <i className="fas fa-gamepad text-primary-600 text-5xl animate-pulse-slow"></i>
+              <div className="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-300 flex items-center justify-center">
+                <i className="fas fa-gamepad text-blue-600 text-5xl animate-pulse-slow"></i>
               </div>
 
               {/* Actual game image */}
@@ -479,12 +482,12 @@ const GameDetailPage = () => {
               </div>
 
               <div className="mb-6">
-                <h2 className="text-xl font-semibold mb-2">Description</h2>
+                <h2 className="text-xl font-semibold mb-2">{t('gameDetail.description')}</h2>
                 <p className="text-gray-700">{game.description}</p>
               </div>
 
               <div className="mb-8">
-                <h2 className="text-xl font-semibold mb-2">Controls</h2>
+                <h2 className="text-xl font-semibold mb-2">{t('gameDetail.controls')}</h2>
                 <p className="text-gray-700 bg-gray-50 p-4 rounded-lg border border-gray-200 font-mono text-sm">
                   {game.controls}
                 </p>
@@ -499,19 +502,24 @@ const GameDetailPage = () => {
                 className="btn btn-primary w-full flex items-center justify-center group mt-6"
               >
                 <i className="fas fa-play mr-2 group-hover:animate-pulse"></i>
-                Play Game
+                {t('gameDetail.playGame')}
               </button>
             </div>
           </div>
         </div>
       </div>
 
+      {/* Ratings & Reviews */}
+      <div className="max-w-6xl mx-auto">
+        <GameReviewsSection game={game} />
+      </div>
+
       {/* Related Games Section */}
       {relatedGames.length > 0 && (
         <div className="mt-12 max-w-6xl mx-auto">
-          <h2 className="text-2xl font-bold mb-6 text-gray-900">
-            <i className="fas fa-gamepad text-primary-500 mr-2"></i>
-            You May Also Like
+          <h2 className="text-2xl font-bold mb-6 text-white">
+            <i className="fas fa-gamepad text-neon-blue mr-2" aria-hidden="true"></i>
+            {t('gameDetail.youMayAlsoLike')}
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {relatedGames.map((relatedGame) => (
@@ -532,7 +540,7 @@ const GameDetailPage = () => {
                   </span>
                 </div>
                 <div className="p-4">
-                  <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-primary-600 transition-colors">
+                  <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">
                     {relatedGame.title}
                   </h3>
                   <p className="text-xs text-gray-600 line-clamp-2">
@@ -557,7 +565,7 @@ const GameDetailPage = () => {
           <>
             {/* 添加一个预加载指示器 - 修改为在iframe加载完成后隐藏 */}
             <div className={`absolute inset-0 flex items-center justify-center bg-black transition-opacity duration-300 ${iframeLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
-              <div className="text-white text-lg">游戏加载中...</div>
+              <div className="text-white text-lg" role="status" aria-live="polite">{t('gameDetail.loadingGame')}</div>
             </div>
 
             <iframe
@@ -579,13 +587,14 @@ const GameDetailPage = () => {
               ref={exitButtonRef}
               onClick={exitFullScreen}
               className="absolute top-4 right-4 bg-red-600 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-red-700 transition-colors z-[9999]"
+              aria-label={t('a11y.exitFullscreen')}
               style={{
                 cursor: 'pointer',
                 pointerEvents: 'auto',
                 boxShadow: '0 0 10px rgba(0,0,0,0.5)'
               }}
             >
-              <i className="fas fa-times text-xl"></i>
+              <i className="fas fa-times text-xl" aria-hidden="true"></i>
             </button>
 
             {/* Achievement toast rendered inside fullscreen so it isn't covered by the browser fullscreen layer */}
@@ -604,6 +613,7 @@ export default GameDetailPage
 // Achievement toast rendered inside the fullscreen container so it remains visible
 // above the browser fullscreen layer (which would otherwise cover z-indexed elements).
 const FullscreenAchievementToast: React.FC = () => {
+  const { t } = useI18n();
   const { queue, dismissUnlock } = useAchievements();
   const current = queue[0];
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -624,14 +634,14 @@ const FullscreenAchievementToast: React.FC = () => {
     <div className="animate-slide-in bg-dark-card/95 backdrop-blur-md border-2 border-neon-yellow/50 rounded-xl px-5 py-4 shadow-2xl shadow-neon-yellow/20 flex items-center gap-4 min-w-[280px] max-w-[90vw]">
       <AchievementIcon icon={def.icon} unlocked size="md" />
       <div className="flex-1 min-w-0">
-        <p className="text-neon-yellow text-xs font-semibold uppercase tracking-wider">Achievement Unlocked!</p>
+        <p className="text-neon-yellow text-xs font-semibold uppercase tracking-wider">{t('gameDetail.achievementUnlocked')}</p>
         <p className="text-white font-bold text-base truncate">{def.title}</p>
         <p className="text-gray-300 text-sm truncate">{def.description}</p>
       </div>
       <button
         onClick={() => dismissUnlock(current.id)}
         className="text-gray-300 hover:text-white transition-colors pointer-events-auto p-1"
-        aria-label="Dismiss"
+        aria-label={t('a11y.dismiss')}
       >
         <i className="fas fa-times text-lg"></i>
       </button>

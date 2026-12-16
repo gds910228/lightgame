@@ -1,13 +1,15 @@
 import React from 'react';
 import styles from './ShareButton.module.css';
+import { useI18n } from '../contexts/I18nContext';
 
 interface ShareButtonProps {
   onClick: () => void;
 }
 
 const ShareButton: React.FC<ShareButtonProps> = ({ onClick }) => {
+  const { t } = useI18n();
   return (
-    <button className={styles.shareButton} onClick={onClick}>
+    <button type="button" className={styles.shareButton} onClick={onClick} aria-label={t('a11y.shareGame')}>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="24"

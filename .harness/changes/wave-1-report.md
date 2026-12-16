@@ -1,78 +1,97 @@
-# 创造工坊 · 波次一自检报告
+# 玩家中心专项 · 波次一自检报告
 
-日期：2026-12-04。范围：F `leapforge-workshop` + L1 `cratecraft-workshop`。两款均按独立闭环完成，未 push。
+日期：2026-12-11
+范围：M1 `global-search` + M2 `facet-browse` + M3 `player-hub`
+基线：`7b4599b`（原始仓库），运行时资产自托管：`5e783a0`
 
-## 1. 结论与交付
+## 1. 结论
 
-| 游戏 | 独立提交 | 页面 autotest 连续两轮 | 官办关可解性 | 控制台 | 外网 | 结束状态 |
-|---|---|---:|---|---|---|---|
-| 跃铸工坊 / Leapforge | `6e5d3d5 feat(game): leapforge-workshop Leapforge Workshop` | **82/82 ×2** | 30/30 真实物理参考路线 + 聚合 `official-all` | error/warning 0，BOOTERR 0 | CDP 0，`__NET.external=0` | title |
-| 箱造工坊 / Cratecraft | 本款提交 `feat(game): cratecraft-workshop Cratecraft Workshop` | **90/90 ×2** | 24/24 运行时求解器 + 生产 reducer 回放 + 聚合 `official-all` | error/warning 0，BOOTERR 0 | CDP 0，`__NET.external=0` | title |
+| 模块 | 独立提交 | 测试（连续两轮） | lint | build | 浏览器冒烟 | 控制台 | 外网 |
+|---|---|---|---|---:|---|---:|---:|
+| M1 global-search | `e25f51f feat(app): global-search Global search page with fuzzy matching and hotkey` | 18 files/用例 ×2 全过 | 0 error / 0 warning | ✅ | `/search` 搜索/无结果/`/` 热键 | 0 | 0 |
+| M2 facet-browse | `ee9b390 feat(app): facet-browse Shareable multi-facet catalog filtering` | 24 用例 ×2 全过 | 0 error / 0 warning | ✅ | 122→5→5→tag→清空/深链 | 0 | 0 |
+| M3 player-hub | `f7fa3e9 feat(app): player-hub Aggregated local player profile and records` | 9+9 用例 ×2 全过 | 0 error / 0 warning | ✅ | 统计/收藏/置顶/跨专区一致 | 0 | 0 |
 
-两款的强制前 8 项、输入模拟、分享合法往返、payload/checksum 篡改拒绝、namespace/canonical 拒绝、best 恢复、两条上报帧序均在套件内。每款测试结束恢复全部 localStorage 原值并回标题。
+全量测试：**111 tests / 9 files**，连续两轮全过。`npm run lint`、`npm run test`、`npm run build` 三绿。
+`npm run validate:games`：**122 games passed**。数量保持 **games.json 122 / metadata 122 / 目录 123**（123 = 122 游戏目录 + README.md）。
 
-证据目录：
-- `.scratch/autotest/leapforge-workshop/round-{1,2}.json`、同名 PNG、`editor.png`、`play.png`、`flow.json`、`flow-win.png`、`mobile-play.png`。
-- `.scratch/autotest/cratecraft-workshop/round-{1,2}.json`、同名 PNG、`editor.png`、`play.png`、`flow.json`、`flow-win.png`、`mobile-play.png`。
+## 2. 模块交付摘要
 
-## 2. 可解性与真实全流程
+### M1 global-search
 
-### F · Leapforge
+- `/search?q=...`，Header 搜索框与 `/` 全局热键；标题/描述/标签/分类模糊搜索。
+- 归一化 + 分词 AND + 字段权重 + 子序列/编辑距离容错；关键词 `<mark>` 高亮。
+- 空态热门词/搜索建议；无结果建议来自真实 tags/categories/titles。
+- 最近搜索 `srch.recent`（最多 8 条，可清空）；旧 `?search=` 兼容读取（回归断言）。
+- 冒烟：`neon` 4 条结果、`sokoban` 命中 Cratecraft、`zzzzzz` 出现建议与 Browse 链接、
+  `/` 聚焦 `#desktop-header-search`。
 
-- 30 张官办关都有静态嵌入的输入 RLE；每关逐帧调用生产 `PlatformWorld`，相同碰撞/弹簧/敌人/传送门逻辑真正到 `complete`，不是布尔标记。
-- 自定义搜索有节点与帧数上限；6 帧粗搜索失败后以 2 帧量子重试，候选解必须重新从出生点完整回放。第 13 关去掉 ref 后实测找到 293 帧路线。
-- **完整实测闭环**：真实画布放块和重命名 → 导出 1659 字符分享码 → UI 导入后编码逐字段一致 → 搜索 262 帧路线 → 试玩到终点，1557 分；未使用 `forceWin`。
-- CDP 真实 `ArrowRight` 与 430×820 移动 touchStart 分别打通第 1 关，均 270 帧、1855 分。
+### M2 facet-browse
 
-### L1 · Cratecraft
+- `/browse`；品类/专区、标签、单人/双人/多人多维组合；URL 参数 `q/category/tag/players/sort`。
+- 维度内 OR，跨维度 AND；Players 维度内 AND。玩家模式由 metadata 推断（Duel = single+two-player）。
+- Active chips、Clear all、Share view（剪贴板）、Saved filters `brws.saved`（最多 12）。
+- 0 结果空态；移动端结果优先 + Filters 锚点；标签默认 18 个，可展开全部 320 个。
+- 冒烟：初始 122 → Duel 5 → +Two Player 5 → +tag duel 5 → 深链 5 → Clear all 122。
 
-- 24 关每关现场调用推动 BFS 求解器，返回完整 UDLR，再由生产 reducer 逐步重放到 `won`；par 等于 BFS 最少推动数，24 条返回路线均可获三星。
-- 最终独立 Node 复核约 0.81 s；第 24 关已重写为综合终稿，42 步、11 推、34728 状态，低于默认 50000 上限。
-- 24/24 官办关分享码完整逐字段往返。
-- **完整实测闭环**：真实画布加墙和重命名 → 导出 355 字符分享码 → UI 导入一致 → 求解 4 步/3 推 → 真实排队移动到 `won`，1340 分、三星。
-- CDP 真实方向键与 430×820 移动 touchStart 分别完成第 1 关，均 1 步/1 推。
+### M3 player-hub
+
+- `/profile`；Header 头像 / 移动菜单 / 底部 Player 入口。
+- 统计卡：11 plays / 4 games / 18m / 3 favorites / 3/12 achievements / 16 duel matches（seed 数据）。
+- Recent（4 张）、Favorites（3 款）、Achievements 进度与最近解锁、Duel 5 款明细、Workshop 8 款明细。
+- 置顶 `prof.pinned`：1 → 2（点击后持久化，刷新仍在）。
+- 跨专区一致性：`/duels/records` 同为 16 场；`/achievements` 同为 3/12。
+- 顺带修复既有 `FavoritesContext` 在 StrictMode 下先用 `[]` 覆盖旧收藏的竞态；旧收藏刷新后保留。
 
 ## 3. 控制台与外网审计摘录
 
-```json
-{"leapforge-round-1":{"pass":82,"fail":0,"console":[],"boot":[],"external":[],"netExternal":0,"mode":"title"}}
-{"leapforge-round-2":{"pass":82,"fail":0,"console":[],"boot":[],"external":[],"netExternal":0,"mode":"title"}}
-{"cratecraft-round-1":{"pass":90,"fail":0,"console":[],"boot":[],"external":[],"netExternal":0,"mode":"title"}}
-{"cratecraft-round-2":{"pass":90,"fail":0,"console":[],"boot":[],"external":[],"netExternal":0,"mode":"title"}}
-```
-
-所有贴图为 Canvas 程序化绘制，音效为 WebAudio 合成；未询问或调用任何外部素材生成服务。两张 640×360 JPEG 均为实机游玩画面，另保留编辑器实机截图；无纯色占位图。
-
-## 4. 评审与修复记录
-
-- F 独立复审确认 3 个 Important 全部修复：去 ref 的第 13 关搜索粒度、空操作清空 redo、画布外释放残留笔画。另有左升坡 HTML 属性、调试失败事件重复、base64url 测试错误切分等均已修复并回归。
-- L1 独立复审确认 2 个 Important 全部修复：六关三星移动预算不可达、可变对象陈旧 modelCache。第 24 关难度倒退的 Minor 也已重写。修复后 24/24 求解见证三星，最大 moves/par=6.25。
-- 首轮失败均如实保留在开发过程记录中；本报告只将最终连续两轮全绿记为达标。
-
-## 5. 集成管线与数量
-
-每款均执行：
+逐路由 CDP 审计（每路由独立新标签、独立加载）：
 
 ```text
-npm run sync-games && npm run build:games:list   # 第一遍
-npm run sync-games && npm run build:games:list   # 第二遍，归一化缩略图
-npm run validate:games
-从 games.json 拼接再生 packages/app/public/sitemap.xml
+ok   /                                      errors=0 external=0
+ok   /workshops                             errors=0 external=0
+ok   /game/duel-tank-arena                  errors=0 external=0
+ok   /duels                                 errors=0 external=0
+ok   /duels/records                         errors=0 external=0
+ok   /achievements                          errors=0 external=0
+ok   /about                                 errors=0 external=0
+ok   /privacy-policy                        errors=0 external=0
+ok   /terms-of-service                      errors=0 external=0
+ok   /contact                               errors=0 external=0
+ok   /search?q=neon                         errors=0 external=0
+ok   /browse                                errors=0 external=0
+ok   /profile                               errors=0 external=0
+ok   /this-route-does-not-exist             errors=0 external=0
+ALL_OK
 ```
 
-- 波次一结束：`games.json=116`，sitemap=117（首页+116）。
-- 两款 id、metadata、Workshop 分类、英文 description/controls、games.json 条目、sitemap 条目和 public 副本均核验。
-- 两款源码目录与 public 对应目录 `diff -qr` 一致；单款资产均约 0.2 MB，远低于 15 MB。
-- 未改主应用业务代码，未 push。
+证据：`.scratch/audit/wave1-1.json` … `wave1-14.json`、`wave1-regression.jsonl`。
+截图：`.scratch/shots/m1-search.png`、`m1-search-mobile.png`、`m2-browse.png`、
+`m2-browse-mobile.png`、`m3-profile.png`、`m3-profile-mobile.png`。
 
-### 基线决策记录
+## 4. 全站既有页面回归
 
-上传基线的 `snake-arena/` 缺少 metadata，未改动代码时 validate 已失败；现有 games.json 又有 `snake-arena-multiplayer` 条目。为保持既有 114 款规模和路由，在独立基线提交 `3f68c66` 恢复该元数据。原 1games.io 预检在本环境返回 403，因此按源码现状使用本地接入元数据，不新增任何外域。该修复不属于六款 Workshop，也没有增加游戏目录数。
+- `/` 首页、`/workshops`、`/game/duel-tank-arena`、`/duels`、`/duels/records`、
+  `/achievements`、`/about`、`/privacy-policy`、`/terms-of-service`、`/contact`、404 全部可达。
+- 每页控制台 0 error、外网 0；首页分类栏、收藏入口、成就入口、反馈入口仍在。
+- 修复 `GameCard` 在图片被导航中断时的 `console.error`（非功能错误），避免全站列表刷错误日志。
+- 既有 `/?favorites=true`、`/?category=`、`/?search=` 均保留；Header 搜索改为直达 `/search`。
+
+## 5. 运行时零外网治理
+
+原 `index.html` 依赖 Google Fonts / FontAwesome CDN / Google Analytics。已：
+- 自托管 FontAwesome CSS + 4 个 woff2；
+- 自托管 Press Start 2P / Space Grotesk 的 8 个 woff2；
+- 移除 GA 与外部 preconnect/dns-prefetch。
+
+自托管资产位于 `packages/app/public/vendor/`，不是 npm 运行时依赖；`dependencies` 未新增。
 
 ## 6. 遗留问题（非阻断）
 
-- F 的连续物理搜索、L1 的节点截断都不是“不可解”数学证明；UI 和 DESIGN 均明确说明。L1 死锁剪枝只覆盖安全角落与简单 2×2 freeze，不声称覆盖所有模式。
-- Safari/Firefox、实体 iOS/Android、真实系统剪贴板/Web Share 权限及扬声器主观听感未实测；双端结论来自本机 Chromium 的真实键鼠/触摸事件与响应式截图。
-- 未做低端手机长时间性能 profiler；当前场景规模小且固定实体池，无已知 NaN 或控制台问题。
+- 搜索为启发式模糊匹配，不覆盖游戏内关卡名/拼音。
+- 玩家模式由 metadata 推断，非运行时能力探测。
+- 工坊记录只覆盖 8 款 `Workshop` 分类游戏。
+- `index.html` 仍保留 OG 图片等绝对 URL 元数据（不产生请求）。
+- React Router v6 的 Future Flag 警告仍在控制台输出（warning，不是 error）。
 
-**波次一无阻断遗留，直接进入波次二。**
+**波次一无阻断遗留，直接进入波次二（M4 + M5 + M6）。**

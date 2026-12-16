@@ -10,6 +10,7 @@
     "dev:watch": "npm run watch-games & npm run dev --workspace=packages/app",
     "build": "npm run sync-games && npm run build --workspace=packages/app",
     "lint": "npm run lint --workspace=packages/app",
+    "test": "npm run test --workspace=packages/app",
     "preview": "npm run preview --workspace=packages/app",
     "optimize-games": "npm run optimize-games --workspace=packages/app",
     "sync-games": "node scripts/sync-games.js",

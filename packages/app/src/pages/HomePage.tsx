@@ -112,6 +112,7 @@ const HomePage = () => {
         description={seoMetadata.description}
         url={`https://games.misitebo.win/${location.search}`}
       />
+      {location.search && <h1 className="sr-only">{getPageTitle()}</h1>}
       {/* Hero section (only on main page without filters) */}
       {!location.search && (
         <div className="relative -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-12 md:py-20 mb-12 overflow-hidden">
@@ -185,6 +186,12 @@ const HomePage = () => {
                 <span className="relative z-10 flex items-center text-neon-blue">
                   <i className="fas fa-hammer mr-2"></i>
                   CREATE IN WORKSHOPS
+                </span>
+              </Link>
+              <Link to="/recommend" className="btn btn-secondary group relative overflow-hidden border-neon-purple/50">
+                <span className="relative z-10 flex items-center text-neon-purple">
+                  <i className="fas fa-wand-magic-sparkles mr-2"></i>
+                  FOR YOU
                 </span>
               </Link>
             </div>

@@ -66,6 +66,7 @@ const FavoriteButton: React.FC<FavoriteButtonProps> = ({
         `}
         title={isGameFavorite ? 'Remove from favorites' : 'Add to favorites'}
         aria-label={isGameFavorite ? 'Remove from favorites' : 'Add to favorites'}
+        aria-pressed={isGameFavorite}
       >
         <svg
           className="w-full h-full"
@@ -89,7 +90,7 @@ const FavoriteButton: React.FC<FavoriteButtonProps> = ({
 
       {/* Toast notification */}
       {showToast && (
-        <div className="fixed top-4 right-4 z-50 animate-bounce-in">
+        <div className="fixed top-4 right-4 z-50 animate-bounce-in" role="status" aria-live="polite">
           <div className={`
             px-4 py-2 rounded-lg shadow-lg text-white text-sm font-medium
             ${isGameFavorite

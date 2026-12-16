@@ -41,8 +41,8 @@ const ContactUs = () => {
       />
 
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold mb-4 text-gray-900">Contact Us</h1>
-        <p className="text-gray-600 text-lg">
+        <h1 className="text-4xl font-bold mb-4 text-white">Contact Us</h1>
+        <p className="text-gray-300 text-lg">
           Have a question, suggestion, or feedback? We'd love to hear from you!
         </p>
       </div>
@@ -54,24 +54,24 @@ const ContactUs = () => {
 
           <div className="space-y-6">
             <div className="flex items-start">
-              <div className="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mr-4">
-                <i className="fa-solid fa-envelope text-primary-600 text-xl"></i>
+              <div className="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                <i className="fa-solid fa-envelope text-blue-600 text-xl"></i>
               </div>
               <div>
                 <h3 className="font-semibold text-gray-800 mb-1">Email</h3>
-                <a href="mailto:1479333689@qq.com" className="text-primary-600 hover:underline">
+                <a href="mailto:1479333689@qq.com" className="text-blue-600 hover:underline">
                   1479333689@qq.com
                 </a>
               </div>
             </div>
 
             <div className="flex items-start">
-              <div className="flex-shrink-0 w-12 h-12 bg-secondary-100 rounded-lg flex items-center justify-center mr-4">
-                <i className="fa-brands fa-github text-secondary-600 text-xl"></i>
+              <div className="flex-shrink-0 w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mr-4">
+                <i className="fa-brands fa-github text-gray-700 text-xl"></i>
               </div>
               <div>
                 <h3 className="font-semibold text-gray-800 mb-1">GitHub</h3>
-                <a href="https://github.com/gds910228" target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">
+                <a href="https://github.com/gds910228" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
                   gds910228
                 </a>
               </div>
@@ -91,12 +91,12 @@ const ContactUs = () => {
           <div className="mt-8 pt-6 border-t border-gray-200">
             <h3 className="font-semibold text-gray-800 mb-3">Follow Us</h3>
             <div className="flex space-x-4">
-              <a href="https://x.com/ArcherRealAI" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-primary-100 transition-colors" aria-label="X (Twitter)">
+              <a href="https://x.com/ArcherRealAI" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-blue-100 transition-colors" aria-label="X (Twitter)">
                 <svg className="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                 </svg>
               </a>
-              <a href="https://github.com/gds910228" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-primary-100 transition-colors" aria-label="GitHub">
+              <a href="https://github.com/gds910228" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-blue-100 transition-colors" aria-label="GitHub">
                 <i className="fa-brands fa-github text-gray-600 text-xl"></i>
               </a>
             </div>

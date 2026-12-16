@@ -1,88 +1,94 @@
-# 创造工坊 · 波次二与原六款终检报告
+# 玩家中心专项 · 波次二自检报告
 
-日期：2026-12-04。范围：L2/L3/L4/L5 独立交付，以及原六款 public 全量重跑、validate/lint/build。原六款完成后才进入追加需求。
+日期：2026-12-11
+范围：M4 `favorite-collections` + M5 `ratings-reviews` + M6 `recommendation-engine`
 
-## 1. 最终六款结果
+## 1. 结论
 
-| 款 | 独立提交 | 官办规模与验证 | public autotest 连续两轮 | 控制台 / 外网 |
-|---|---|---|---:|---|
-| Leapforge | `6e5d3d5` | 30/30 真实物理参考路线 | **82/82 ×2** | 0 / 0 |
-| Cratecraft | `8820d1d` | 24/24 运行时 BFS 求解+回放 | **90/90 ×2** | 0 / 0 |
-| Marble Relay | `96e50fb` | 20/20 生产物理仿真+requiredEvents | **85/85 ×2** | 0 / 0 |
-| Pinlight | `f3408ca` | 20/20 真实发射/挡板输入物理 | **89/89 ×2** | 0 / 0 |
-| Penta Patch | `7d5785c` | 24/24 精确覆盖且穷尽唯一 | **85/85 ×2** | 0 / 0 |
-| Numa Grid | `db1ab39` | 100/100 穷尽唯一、答案一致 | **165/165 ×2** | 0 / 0 |
+| 模块 | 独立提交 | 测试（连续两轮） | lint | build | 浏览器冒烟 | 控制台 | 外网 |
+|---|---|---|---|---:|---|---:|---:|
+| M4 favorite-collections | `6dba951 feat(app): favorite-collections Multi-list favorites with legacy migration` | 20 用例 ×2 全过 | 0 error / 0 warning | ✅ | 迁移/建/改/排序/删/扁平视图 | 0 | 0 |
+| M5 ratings-reviews | `c2224b0 feat(app): ratings-reviews Local star ratings and text reviews` | 16 用例 ×2 全过 | 0 error / 0 warning | ✅ | 增/改/删/均分/列表徽标/排序 | 0 | 0 |
+| M6 recommendation-engine | `f111d1a feat(app): recommendation-engine Explainable For You picks` | 13 用例 ×2 全过 | 0 error / 0 warning | ✅ | 理由/信号/忽略/恢复/冷启动 | 0 | 0 |
 
-每款均有 `official-all` 聚合断言、逐官办关断言、强制前 8 项、输入模拟、分享合法往返、payload/checksum 篡改拒绝、两条上报序列、存储恢复和最终标题。最终重跑直接访问 `packages/app/public/games/...`，不是只测源码。
+全量测试：**160 tests / 12 files**，连续两轮全过。lint/build 三绿。
+游戏数量保持 **games.json 122 / metadata 122 / 目录 123**。`validate:games` 122 passed。
+构建产物 `packages/app/dist/index.html` 存在；仅有 Vite >500KB chunk 的体积警告（非错误）。
 
-实际汇总输出：
+## 2. M4 favorite-collections
 
-```text
-leapforge-workshop round1/2: 82/82, fail=0, console=[], external=[]
-cratecraft-workshop round1/2: 90/90, fail=0, console=[], external=[]
-marble-relay-workshop round1/2: 85/85, fail=0, console=[], external=[]
-pinlight-workshop round1/2: 89/89, fail=0, console=[], external=[]
-penta-patch-workshop round1/2: 85/85, fail=0, console=[], external=[]
-numa-grid-workshop round1/2: 165/165, fail=0, console=[], external=[]
-```
+- `favs.lists` 多收藏夹；旧 `lightgame-favorites` 自动迁移到 default，写新键成功后才删旧键。
+- 建/删/重命名/拖拽 + ↑↓ 排序；游戏在收藏夹间移动、夹内排序；删除收藏夹游戏并回 default。
+- default 与最后一个收藏夹受保护；名称重复自动 `(2)(3)…`；最多 20 个。
+- 冒烟：legacy 3 → default 3；创建 Co-op night → 移动 1 → 重命名 Co-op Crew →
+  上移 → 删除后 default 回到 3；default 删除被拒；`/?favorites=true` 仍显示 3 张卡。
+- `FavoritesContext` 同时保留旧 API（`favorites/add/remove/toggle/isFavorite/count`），
+  首页、Header、成就系统不受影响。
 
-证据分别位于 `.scratch/autotest/<id>/round-{1,2}.json` 与 PNG；`latest-summary.json` 保存六款十二轮汇总。
+## 3. M5 ratings-reviews
 
-## 2. 本波四款要点与实测
+- `rate.reviews`；1–5 星 + 可选文字（≤500 字），增/改/删；均分保留 1 位小数。
+- 详情页区块：均分、条数、5→1 分布、评分表单、本机评论列表（Edit/Delete）。
+- GameCard 显示 `★ 均分 (条数)` 或 “No ratings yet”；`/browse` 新增 `Top rated` 排序。
+- `lightgame:reviews-changed` + `storage` 事件同步；`ReviewsProvider` 统一订阅。
+- 冒烟：0 条 → 未选星报错 → 4★ 4.0(1) → 2★ 3.0(2) → 编辑 5★ 3.5(2)
+  → 删除 2★ 5.0(1)；首页徽标 5.0(1)；Top rated 首位 aqua-conduit。
 
-### Marble Relay
+## 4. M6 recommendation-engine
 
-- 齿轮/皮带/斜坡/弹珠/触发器/闸门均为真实碰撞与频道事件；灯、靶、运输目标没有计时成功旁路。
-- 20/20 全事件顺序、目标帧、分数确定；完成帧 341–532。丢失后剩余弹珠可续试，频道皮带和 UI 恢复有回归。
-- 桌面 Space 与移动触摸均第 366 帧完成第一机关，3878 分。`verify.mjs` 保存 20/20、确定性和 20 次分享往返。
+- `recm.dismissed`；加权规则引擎（品类/标签亲和、收藏、评分、探索、复玩）。
+- 每条推荐 1–3 条理由；`New pick` / `Welcome back`；1–2★ 游戏永不推荐。
+- 冷启动返回热门品类推荐；`Not interested` 持久化，`Restore n dismissed` 恢复。
+- 首页 hero `FOR YOU` + Header 魔杖图标 + 移动菜单入口。
+- 规则完整写入 `.harness/changes/DESIGN.md`；页面底部展示规则摘要。
+- 冒烟：8 条个性化推荐、首卡理由 3 条、Air Strike（2★）被排除；
+  忽略后首卡替换且 `recm.dismissed` 写入；恢复后回到原首卡；冷启动 8 条；
+  首页 2 个 /recommend 入口（hero + header）。
 
-### Pinlight
+## 5. 控制台与外网审计摘录
 
-- 180 Hz 子步，运动挡板、弹弓/kicker、扫掠弹环、单向门、缓冲柱、靶、排水口均为真实物理。
-- 20/20 官办参考只含发射和左右挡板输入；requiredEvents 包含挡板碰撞，完成帧 341–1153。无得分构件夹具保持 0 分，证明采样器不会直接发分。
-- 弹弓软接触吞冷却已修；挡板扫掠检查中间角度。残余 4° 采样理论最大约 0.104 px 的亚像素近似已如实写入 DESIGN。
-
-### Penta Patch
-
-- 标准 12 片、63 个去重方向；24/24 求解器穷尽唯一、内置摆法有效，最大 1610 节点。
-- 未启用 piece 的假完成已修为集合成员校验；多解/无解/节点 cap 语义独立验证。
-- 第三个完整分享抽测：编辑/撤销→512 字符码→UI 导入一致→唯一解 HUD→两片真实演示完成、690 分。该流程发现并修复验证按钮漏接 HUD，新增 `editor-validation-button`。
-
-### Numa Grid
-
-- 100 静态题：20 个 4×4、30 个 6×6、50 个 9×9，五档难度，标准宫/连通拼图区域各半；最终最大 562 搜索节点。
-- 100/100 穷尽唯一、内置解答一致、分享往返；多解/无解/节点 cap/非法尺寸/非连通区域均独立复核。
-- 难度为提示数、节点及作者算法筛选分档，不宣称人类评审。最后的区域笔刷、满盘拒绝、拖移合并、存档名称和自定义完成身份等修正已重新两轮 165/165，并修正提交使源码/public 一致。
-
-## 3. 全流程与双端证据
-
-- 旗舰完整编辑→1659 字符分享码→导入→262 帧路线→通关；L1 完整编辑→355 字符码→4 步/3 推→三星；L4 为第三个抽测款。
-- F/L1 另以真实桌面键盘和 430×820 touchStart 通关；L2 有真实 Space/触摸完成；L3/L4/L5 有真实 CDP 键盘、鼠标或触屏冒烟。
-- 六款都有实机 editor/play 图，640×360 JPEG 均来自真实运行画面，无外部素材、无纯色占位。
-
-## 4. 全站门禁与数量
+逐路由 CDP 审计（独立标签、独立加载）：
 
 ```text
-$ npm run validate:games
-✅ All games passed validation. Total: 120
-
-$ npm run lint
-eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0
-(exit 0; no warnings)
-
-$ npm run build
-(exit 0; packages/app/dist/index.html exists; six dist game entries exist)
+ok   /                                      errors=0 external=0
+ok   /workshops                             errors=0 external=0
+ok   /game/aqua-conduit                     errors=0 external=0
+ok   /game/duel-tank-arena                  errors=0 external=0
+ok   /duels                                 errors=0 external=0
+ok   /duels/records                         errors=0 external=0
+ok   /achievements                          errors=0 external=0
+ok   /about                                 errors=0 external=0
+ok   /privacy-policy                        errors=0 external=0
+ok   /terms-of-service                      errors=0 external=0
+ok   /contact                               errors=0 external=0
+ok   /search?q=neon                         errors=0 external=0
+ok   /browse                                errors=0 external=0
+ok   /browse?sort=rating                    errors=0 external=0
+ok   /favorites                             errors=0 external=0
+ok   /profile                               errors=0 external=0
+ok   /recommend                             errors=0 external=0
+ok   /this-route-does-not-exist             errors=0 external=0
+ALL_OK
 ```
 
-- `games.json=120`；`sitemap.xml=121`（首页+120）。
-- 六款源码目录与 public 目录逐文件 `diff -qr` 一致。
-- 六款 metadata id=目录名、category 含 Workshop、英文 description/controls；缩略图路径归一化。
-- 每款资产约 0.2–0.3 MB，远低于 15 MB；UTF-8 无 BOM；运行时零外网。
-- 全程只 commit，未 push。
+证据：`.scratch/audit/wave2-1.json` … `wave2-18.json`、`wave2-regression.jsonl`。
+截图：`.scratch/shots/m4-favorites.png`、`m4-favorites-mobile.png`、
+`m5-reviews.png`、`m5-reviews-mobile.png`、`m6-recommend.png`。
 
-## 5. 已知限制 / 非阻断遗留
+## 6. 全站既有页面回归
 
-- 各自的有界搜索、采样、离散物理都不是所有自定义内容的数学不可解证明；UI 与 DESIGN 均明示。
-- Safari/Firefox 与实体移动设备、真实系统剪贴板/Web Share 权限和扬声器主观听感未实测；双端结论来自 Chromium 真实输入事件及响应式截图。
-- 未做低端手机长时性能 profiler。
-- 原六款无阻断遗留。后续两批追加需求在独立扩展阶段处理，不回填伪称本报告已覆盖。
+- 首页、Workshops、游戏详情（两个样本）、Duels、Duel Records、Achievements、
+  About、Privacy、Terms、Contact、404 全部可达。
+- 每页控制台 0 error、外网 0；首页分类栏、收藏入口、成就入口、反馈入口仍在。
+- 既有 `/?favorites=true` 扁平视图保留并验证 3 张卡。
+- 既有 `/?category=`、`/?search=` 仍可用；新增页面不劫持首页参数。
+- 未修改 `packages/games/` 内容，游戏计数不变。
+
+## 7. 遗留问题（非阻断）
+
+- M5 的均分只来自本机评论；M6 的 “Popular” 是目录品类频次，不是真实热度。
+- M4 触摸端使用 ↑↓ 按钮替代 HTML5 拖拽。
+- 构建 chunk 537KB > 500KB 警告；项目规则禁止 `manualChunks`，未做代码分割。
+- React Router v6 Future Flag warning 仍在控制台（warning，不是 error）。
+
+**波次二无阻断遗留，直接进入波次三（M7 + M8 + 全站终检）。**

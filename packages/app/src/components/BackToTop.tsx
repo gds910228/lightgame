@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
+import { useI18n } from '../contexts/I18nContext'
 
 const BackToTop = () => {
+  const { t } = useI18n()
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -42,7 +44,7 @@ const BackToTop = () => {
         hover:shadow-neon-blue hover:scale-110
         active:scale-95
       `}
-      aria-label="Back to top"
+      aria-label={t('a11y.backToTop')}
     >
       <i className="fas fa-arrow-up text-lg"></i>
     </button>
