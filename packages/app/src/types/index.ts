@@ -9,6 +9,8 @@ export interface Game {
   tags: string[];
   /** 设计宽高比(如 "2:3"),全屏层据此等比内接,避免竖屏游戏在横屏视口被裁切 */
   aspectRatio?: string;
+  storyPrefix?: string;
+  endingCount?: number;
 }
 export interface GamesData { games: Game[]; }
 export interface GameProgress {
@@ -25,10 +27,11 @@ export interface ProgressState { version: 1; games: Record<string, GameProgress>
 export interface TotalStats { totalPlays: number; distinctGamesPlayed: number; totalPlayDurationMs: number; }
 export interface RecordScoreResult { isNewHighScore: boolean; highScore: number; }
 export interface PlaySession { gameId: string; startAt: number; lastFlushAt: number; }
-export type AchievementCategory = 'play' | 'duration' | 'collection' | 'score' | 'meta';
+export type AchievementCategory = 'play' | 'duration' | 'collection' | 'score' | 'story' | 'meta';
 export interface AchievementEvaluationContext {
   totalPlays: number; distinctGamesPlayed: number; totalPlayDurationMs: number;
   maxPlayCount: number; hasHighScore: boolean; favoritesCount: number;
+  storyCleared?: boolean; storyAllEndings?: boolean; storyCollectionRate?: number;
   unlockedCount: number; totalAchievements: number;
 }
 export interface AchievementDefinition {

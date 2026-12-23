@@ -103,6 +103,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://games.misitebo.win/game/cat-multiverse</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://games.misitebo.win/game/ceo-fortune-quiz</loc>
     <lastmod>2026-11-19T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
@@ -141,6 +147,12 @@
   <url>
     <loc>https://games.misitebo.win/game/danmaku-shrine</loc>
     <lastmod>2026-11-17T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://games.misitebo.win/game/dark-fairytales</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -265,6 +277,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://games.misitebo.win/game/glass-orchard</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://games.misitebo.win/game/glyphbeast-trail</loc>
     <lastmod>2026-11-20T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
@@ -375,6 +393,12 @@
   <url>
     <loc>https://games.misitebo.win/game/moon-rabbit-jump</loc>
     <lastmod>2026-11-19T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://games.misitebo.win/game/mountain-whispers</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -553,6 +577,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://games.misitebo.win/game/sect-of-blades</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://games.misitebo.win/game/shadowspire-ninja</loc>
     <lastmod>2026-11-19T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
@@ -597,6 +627,12 @@
   <url>
     <loc>https://games.misitebo.win/game/snake-classic</loc>
     <lastmod>2026-11-19T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://games.misitebo.win/game/snowbound-manor</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -667,6 +703,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://games.misitebo.win/game/last-bus</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://games.misitebo.win/game/day-loop</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://games.misitebo.win/game/thirty-day-startup</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://games.misitebo.win/game/tickle-frenzy</loc>
     <lastmod>2026-11-19T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
@@ -717,6 +771,12 @@
   <url>
     <loc>https://games.misitebo.win/game/twins-match-up</loc>
     <lastmod>2026-11-19T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://games.misitebo.win/game/vanta-nine</loc>
+    <lastmod>2026-12-22T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -11,6 +11,8 @@ interface RawGameMeta {
   path?: unknown;
   image?: unknown;
   aspectRatio?: unknown;
+  storyPrefix?: unknown;
+  endingCount?: unknown;
 }
 
 function isString(v: unknown): v is string {
@@ -76,6 +78,8 @@ export async function getAllGames(): Promise<Game[]> {
         path: isString(raw.path) ? `${baseUrl}${raw.path}` : `${baseUrl}/games/${id}/index.html`,
         image: isString(raw.image) ? `${baseUrl}${raw.image}` : `${baseUrl}/images/thumbnails/${id}.svg`,
         ...(isString(raw.aspectRatio) ? { aspectRatio: raw.aspectRatio } : {}),
+        ...(isString(raw.storyPrefix) ? { storyPrefix: raw.storyPrefix } : {}),
+        ...(typeof raw.endingCount === 'number' && Number.isFinite(raw.endingCount) ? { endingCount: raw.endingCount } : {}),
       };
     });
     

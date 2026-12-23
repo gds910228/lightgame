@@ -11,6 +11,7 @@ import ComparePage from './pages/ComparePage'
 import WeeklyPage from './pages/WeeklyPage'
 import SettingsPage from './pages/SettingsPage'
 import WorkshopsPage from './pages/WorkshopsPage'
+import StoriesPage from './pages/StoriesPage'
 import GameDetailPage from './pages/GameDetailPage'
 import AchievementsPage from './pages/AchievementsPage'
 import DuelsPage from './pages/DuelsPage'
@@ -56,6 +57,7 @@ function App() {
                   <Route path="weekly" element={<WeeklyPage />} />
                   <Route path="settings" element={<SettingsPage />} />
                   <Route path="workshops" element={<WorkshopsPage />} />
+                  <Route path="stories" element={<StoriesPage />} />
                   <Route path="game/:gameId" element={<GameDetailPage />} />
                   <Route path="duels" element={<DuelsPage />} />
                   <Route path="duels/records" element={<DuelRecordsPage />} />

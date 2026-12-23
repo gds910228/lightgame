@@ -211,6 +211,14 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
                 <span className="ml-3 font-medium text-gray-300">{t('nav.creationWorkshops')}</span>
               </Link>
               <Link
+                to="/stories"
+                onClick={onClose}
+                className="flex items-center px-4 py-3 rounded-lg hover:bg-dark-border transition-colors"
+              >
+                <i className="fas fa-book-open text-neon-yellow w-6"></i>
+                <span className="ml-3 font-medium text-gray-300">{t('nav.stories')}</span>
+              </Link>
+              <Link
                 to="/favorites"
                 onClick={onClose}
                 className="flex items-center px-4 py-3 rounded-lg hover:bg-dark-border transition-colors"

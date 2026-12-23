@@ -73,7 +73,7 @@ function parseAspectRatio(ratio: string | undefined): number | null {
 }
 
 const GameDetailPage = () => {
-  const { t } = useI18n()
+  const { t, language } = useI18n()
   const { gameId } = useParams<{ gameId: string }>()
   const { recordGameLoad, recordGamePlay, recordLoadError } = usePerformance()
   const { recordPlayStart, recordPlayEnd, recordScore, recordProgress, recordEvent } = useProgress()
@@ -570,7 +570,12 @@ const GameDetailPage = () => {
 
             <iframe
               ref={iframeRef}
-              src={game.path}
+              src={(() => {
+                const categories = Array.isArray(game.category) ? game.category : [game.category]
+                if (!categories.includes('Story')) return game.path
+                const sep = game.path.includes('?') ? '&' : '?'
+                return `${game.path}${sep}lang=${language}`
+              })()}
               className="w-full h-full border-0"
               title={game.title}
               sandbox="allow-scripts allow-same-origin allow-downloads allow-forms allow-popups allow-modals"

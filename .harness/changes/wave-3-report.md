@@ -1,125 +1,60 @@
-# 玩家中心专项 · 波次三与全站终检报告
+# 波次三自检报告（Wave 3 · 含全站终检）
 
-日期：2026-12-11
-范围：M7 `settings-center` + M8 `accessibility-pass` + 8 模块全量终检
+日期：2026-12-22
+范围：`cat-multiverse`（L4 幽默）+ `snowbound-manor`（L5 本格封闭圆环悬疑）+ 全站终检（validate / lint / build / 6 款 autotest 全量重跑）
 
 ## 1. 结论
 
-| 模块 | 独立提交 | 测试（连续两轮） | lint | build | 浏览器冒烟 | 控制台 | 外网 |
-|---|---|---|---|---:|---|---:|---:|
-| M7 settings-center | `2e21e25 feat(app): settings-center Volume, motion and validated data backup` | 8+11 用例 ×2 全过 | 0/0 | ✅ | 音量/静音/动效/导出/篡改/清空导入 | 0 | 0 |
-| M8 accessibility-pass | `3d396c2 feat(app): accessibility-pass Keyboard, semantics and contrast governance` | 12 用例 ×2 全过 | 0/0 | ✅ | 17 桌面 + 8 移动路由审计 / 键盘流程 | 0 | 0 |
+| 游戏 | 独立提交 | 节点图校验 | autotest（连续两轮） | 控制台 | 外网请求 | 封面 |
+|---|---|---|---|---:|---:|---|
+| `cat-multiverse` Cat's Multiverse《猫的多重宇宙》 | `55d03e1 feat(game): cat-multiverse Cat's Multiverse` | PASS（0 errors） | 30/30、30/30 | 0 error / 0 warning | 0 | 实机剧情截图 640×360 JPEG |
+| `snowbound-manor` Snowbound Manor《雪困山庄》 | `1544e29 feat(game): snowbound-manor Snowbound Manor` | PASS（0 errors） | 30/30、30/30 | 0 error / 0 warning | 0 | 实机剧情截图 640×360 JPEG |
 
-最终全量：**191 tests / 15 files**，连续两轮全过（含 8 模块全部 140 条新断言 + 既有 51 条）。
-`npm run lint` 0 error / 0 warning；`npm run validate:games` 122 passed。
-`npm run build` 绿；最终产物 `index-0H4TTwU0.js` / `index-C0EJIsy7.css`（与 M8 root build 一致）。
+**全站终检**
+- `npm run validate:games`：✅ All games passed validation. Total: **128**
+- `npm run lint`：退出码 0（0 error / 0 warning）
+- `npm run build`：退出码 0；产物 `dist/index.html`、`dist/assets/index-BXdiREtE.css`、`dist/assets/index-B24CIdPp.js`；`dist/games/` 含 128 个游戏目录
+- `packages/app/public/games.json`：**128 条**；`packages/app/public/sitemap.xml`：**129 条**（首页 + 128 游戏）
+- 6 款新游戏全部在 games.json 与 sitemap 中，thumbnail 路径归一化为 `/games/<id>/thumbnail.jpg`
 
-## 2. 8 模块测试矩阵
+## 2. 6 款 autotest 全量重跑（各连续 2 轮，共 12 轮）
 
-| 模块 | 测试文件 | 用例 | 断言计划 | 连续两轮 |
-|---|---|---:|---|---|
-| M1 global-search | `searchService.test.ts` | 18 | 40+ | ✅ |
-| M2 facet-browse | `browseFilters.test.ts` | 24 | 60+ | ✅ |
-| M3 player-hub | `playerProfile.test.ts` + `workshopRecords.test.ts` | 9+9 | 45+ | ✅ |
-| M4 favorite-collections | `favoriteLists.test.ts` | 20 | 70+ | ✅ |
-| M5 ratings-reviews | `reviewStorage.test.ts` | 16 | 50+ | ✅ |
-| M6 recommendation-engine | `recommendationEngine.test.ts` | 13 | 45+ | ✅ |
-| M7 settings-center | `settingsStorage.test.ts` + `backupService.test.ts` | 8+11 | 45+ | ✅ |
-| M8 accessibility-pass | `accessibility.test.ts` | 12 | 45+ | ✅ |
+| 游戏 | 第 1 轮 | 第 2 轮 | `__BOOTERR` | `__NET.external` | 控制台 |
+|---|---|---|---:|---:|---|
+| glass-orchard | 30/30 ✅ | 30/30 ✅ | [] | 0 | 空 |
+| vanta-nine | 30/30 ✅ | 30/30 ✅ | [] | 0 | 空 |
+| mountain-whispers | 30/30 ✅ | 30/30 ✅ | [] | 0 | 空 |
+| thirty-day-startup | 30/30 ✅ | 30/30 ✅ | [] | 0 | 空 |
+| cat-multiverse | 30/30 ✅ | 30/30 ✅ | [] | 0 | 空 |
+| snowbound-manor | 30/30 ✅ | 30/30 ✅ | [] | 0 | 空 |
 
-每个模块均含至少 1 条回归断言：
-- M1 旧 `?search=` 参数兼容；M2 旧 `?search=` 不劫持、逗号分类拆分；
-- M3 与 `summarizeDuelRecords` 一致；M4 legacy 收藏迁移/不复活已删、save/load 往返；
-- M5 不触碰 progress/favorites 键；M6 输入不变/确定性；M7 不删除其它键、merge 保留；
-- M8 `/` 热键与可编辑目标判定回归。
+每轮均断言：`window.__TEST.done=true`、`fail=0`、`total=30`；`performance.getEntriesByType('resource')` 无非同源本地资源；无外部图片/字体/音频/CDN 请求。
 
-## 3. M7 关键证据
+## 3. 真实路径走查与功能核验
 
-- 初始 40% → 滑块 30%：`setg.settings.volume=0.3`，CSS `--lg-volume=0.3`。
-- Mute：Effective 0、`--lg-volume=0`；取消静音恢复 30%。
-- Reduce motion：`data-reduced-motion=true`；Allow full motion：`false`；system 模式随 `matchMedia`。
-- Export：12 条 seed 键、schema/version/entryCount/checksum 完整、seed 键全部包含。
-- 篡改任一 value：`Checksum mismatch — the backup may be corrupted or edited.`，原 progress 未变。
-- `localStorage.clear()` → 导入 → **12/12 键完全一致，0 多余键**；settings 恢复；Reload 后 30% / off / false。
-- 截图：`.scratch/shots/m7-settings.png`、`m7-settings-mobile.png`。
+- 旗舰 `glass-orchard`：浏览器真实引擎 43 步选择抵达 `true_dawn`；新开一局 43 步抵达 `leave_fog`；图鉴 DOM 共 10 张卡、点亮 2 张（「晨雾散场」「离开雾岭」），`gor.collect` 持久化一致；回溯面板列出 5 个已读节点，回溯到 `c1_intro` 后历史长度回到 1，`gor.auto` 与 `gor.slots` 原始内容未变。
+- 其余 5 款各完成 1 条真实引擎路径到真结局（由状态搜索求解路径并在浏览器通过 `G.skip/G.choose/G.advance` 重放）：`vanta-nine → open_channel`、`mountain-whispers → three_tales`、`thirty-day-startup → series_a`、`cat-multiverse → perfect_day`、`snowbound-manor → true_verdict`，均为 33 步选择，`err=[]`。
+- 旗舰与 L5 悬疑手法区分：旗舰为记忆/心理悬疑 + 隐藏记忆碎片；L5 为本格封闭圆环密室搜证（药瓶/验尸、账本、遗嘱录音、雪地脚印四项证据链），终局按证据充分度与指认对象分流。
 
-## 4. M8 关键证据
+## 4. 节点图统计（6 款）
 
-- 桌面 17 路由：heading issues 0、missing control names 0、unlabeled controls 0、
-  imagesWithoutAlt 0、console error 0、external 0。
-- 移动 375px 8 路由：同上全部 0；移动菜单 `role=dialog aria-modal`、打开聚焦 Close、
-  Esc 关闭、Tab 焦点陷阱全部通过。
-- 首个 Tab = “Skip to main content”，Enter 后焦点 `main#main-content`；焦点 outline solid 2px。
-- 键盘流程：
-  - `/` → 输入 `sokoban` → Enter → `/search?q=sokoban`（1 条，Cratecraft）；
-  - `/browse` → Puzzle 按钮 Enter → `?category=Puzzle`（36 条）；
-  - `/settings` → 滑块两次 ArrowRight → 72%；
-  - `/game/aqua-conduit` → 5 星按钮 Enter → `aria-pressed=true`。
-- 对比度：gray-500 3.93:1 → gray-400 7.49:1（页背景）；gray-600 2.51:1 → 7.49:1；
-  面包屑 gray-700 1.84:1 → gray-300 12.90:1；Privacy/Terms/Contact/404 深色标题 → 白 19.00:1。
-- GameCard 修复 `<button>` 嵌套 `<a>`：改为 article + stretched link + sibling 收藏按钮。
-- 截图：`.scratch/shots/m8-home.png`、`m8-mobile-menu.png`。
+| 游戏 | 节点总数 | 分支节点 | 占比 | 线性节点 | 条件跳转 | 章节 | 结局 | 隐藏变量（影响分支） | 最长路径（全/渲染） | 状态数 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| glass-orchard | 131 | 64 | 48.9% | 50 | 7 | 5 | 10 | 4（4） | 74 / 72 | 3066 |
+| vanta-nine | 98 | 49 | 50.0% | 37 | 4 | 3 | 8 | 4（4） | 56 / 54 | 5721 |
+| mountain-whispers | 98 | 49 | 50.0% | 37 | 5 | 3 | 7 | 4（4） | 56 / 54 | 1924 |
+| thirty-day-startup | 103 | 49 | 47.6% | 41 | 6 | 5（30 天） | 7 | 4（4） | 58 / 56 | 4508 |
+| cat-multiverse | 96 | 49 | 51.0% | 36 | 4 | 4 | 7 | 4（4） | 55 / 54 | 2908 |
+| snowbound-manor | 100 | 49 | 49.0% | 38 | 5 | 4 | 8 | 4（4） | 57 / 55 | 1156 |
 
-## 5. 全站终检回归（生产构建 4173）
+6 款全部满足：分支节点占比 ≥35%、全结局可达、零死路（含条件死路）、零孤立节点、无假分支（同节点选项目标及目标文本均不重复）、节点图无环。`thirty-day-startup` 另满足日期 1–30 全覆盖且沿边单调不倒退。
 
-```text
-ok   /                                      errors=0 external=0
-ok   /search?q=neon                           errors=0 external=0
-ok   /browse                                  errors=0 external=0
-ok   /browse?sort=rating                      errors=0 external=0
-ok   /profile                                 errors=0 external=0
-ok   /favorites                               errors=0 external=0
-ok   /recommend                               errors=0 external=0
-ok   /settings                                errors=0 external=0
-ok   /workshops                               errors=0 external=0
-ok   /duels                                   errors=0 external=0
-ok   /duels/records                           errors=0 external=0
-ok   /achievements                            errors=0 external=0
-ok   /about                                   errors=0 external=0
-ok   /game/aqua-conduit                       errors=0 external=0
-ok   /privacy-policy                          errors=0 external=0
-ok   /terms-of-service                        errors=0 external=0
-ok   /contact                                 errors=0 external=0
-ok   /this-route-does-not-exist               errors=0 external=0
-ALL_OK
-```
+## 5. 交付闭环与遗留问题
 
-证据：`.scratch/audit/final-regression.jsonl`、`final-*.json`。
-
-## 6. 计数、依赖与产物
-
-- games.json **122** / metadata **122** / 源目录 **123**（含 README.md）/ dist/games **122**。
-- `packages/games/` 与 `packages/app/package.json` 未改动；`dependencies` 仍为
-  react / react-dom / react-helmet-async / react-hook-form / react-router-dom / react-select。
-- 未新增运行时依赖；未新增 devDependencies（测试继续使用既有 vitest，纯服务层测试）。
-- 构建产物包含 `dist/vendor/fonts`（8 woff2 + CSS）与 `dist/vendor/fontawesome`（4 woff2 + CSS）；
-  bundle 含 Player Hub / For You / Settings / Ratings & Reviews / backup 等路由字符串。
-- 全部页面运行时外网请求 **0**（平台层；游戏 iframe 内容不在本审计范围）。
-
-## 7. 交付物清单
-
-- 设计说明：`.harness/changes/{global-search,facet-browse,player-hub,favorite-collections,
-  ratings-reviews,recommendation-engine,settings-center,accessibility-pass}.md`
-- 推荐规则：`.harness/changes/DESIGN.md`
-- 波次报告：`wave-1-report.md`、`wave-2-report.md`、`wave-3-report.md`
-- 独立 commit：`e25f51f`、`ee9b390`、`f7fa3e9`、`6dba951`、`c2224b0`、`f111d1a`、
-  `2e21e25`、`3d396c2`（另有基线/资产自托管/波次报告 commit）
-- 截图：M1–M8 桌面 + 375px 移动端，见 `.scratch/shots/`
-- 审计：`.scratch/audit/`
-
-## 8. 遗留问题（非阻断）
-
-- Vite 构建 chunk 560KB > 500KB 警告；项目规则禁止 `manualChunks`，未做代码分割。
-- React Router v6 Future Flag warning 仍在控制台（warning，不是 error）。
-- 全局音量对游戏自建 WebAudio 图不强制生效；平台通过 `lightgame:settings`
-  广播，游戏可选择接入。
-- 未做 NVDA/JAWS/VoiceOver 实机朗读、Safari/Firefox 与实体移动设备测试；
-  结论来自 Chromium 自动化、对比度计算与语义审计。
-- 最终 root `npm run build` 在停止 dev/preview 服务器后 4m12s 通过，产物 hash 与 M8 build 完全一致
-  （`index-0H4TTwU0.js` / `index-C0EJIsy7.css`）。此前一次重复 root build 在 dev server
-  占用 `public/games` 时 sync 删除 132MB 异常缓慢；停止服务器后恢复正常，`sync-games` 未修改。
-- 导出下载在 headless 标签页中未落地为文件（浏览器下载策略）；导出 payload 已通过
-  页面 “Show backup JSON”、checksum 校验与“清空→导入无损”完整验证，真实用户点击
-  下载使用标准 Blob + `<a download>`。
-
-**玩家中心 8 模块与全站终检完成。**
+- 6 款均完成：DESIGN.md（含节点图统计与验证清单，区分「实测过 / 仅确认不报错 / 需人工试玩」）、`.harness/changes/<id>.md`、metadata.json、实机缩略图、G 钩子、30 条 autotest、集成管线与独立 commit（`feat(game): <id> <英文名>`，未 push）。
+- 三份波次报告：`wave-1-report.md`、`wave-2-report.md`、`wave-3-report.md`。
+- 遗留 / 决策：
+  1. `npm run build` 存在既有 Vite 提示「部分 chunk 超过 500 kB」，非本次改动引入，构建退出码 0；按仓库规则未修改 `manualChunks`。
+  2. 封面均在 1280×720 实机运行后用 Lanczos 缩放至 640×360 JPEG，非标题屏占位。
+  3. 尚未人工逐一通关全部 51 个结局（状态空间搜索证明全部可达，另完成 6 条真结局真实路径走查 + 旗舰 2 条不同结局走查）；音色、真机触控与长时间阅读体验标记为「需人工试玩」。
+  4. 旧有同名 `wave-1/2/3-report.md`（历史任务报告）按验收口径被本任务覆盖；旧文件如需追溯可由 git 历史恢复。

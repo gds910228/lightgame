@@ -118,8 +118,14 @@ export const ProgressProvider: React.FC<{ children: ReactNode }> = ({ children }
   const recordScore = useCallback((gameId: string, score: number): RecordScoreResult => {
     const now = Date.now();
     // Compute synchronously against the latest state so the caller gets a reliable result.
-    const { state, result } = recordScoreReducer(progressRef.current, gameId, score, now);
-    setProgress(state);
+    const { result } = recordScoreReducer(progressRef.current, gameId, score, now);
+    // Apply with a functional update so a score report never clobbers queued
+    // customProgress/event reports from the same game frame burst.
+    setProgress((prev) => {
+      const { state } = recordScoreReducer(prev, gameId, score, now);
+      progressRef.current = state;
+      return state;
+    });
     return result;
   }, []);
 

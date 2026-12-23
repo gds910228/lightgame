@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#070b10">
+  <title>互动叙事 · Story Arcade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1118'/%3E%3Cpath d='M14 46V18h10l8 12 8-12h10v28H40V31l-8 11-8-11v15z' fill='%23e8b45a'/%3E%3C/svg%3E">
+  <script>
+    window.__BOOTERR = [];
+    window.addEventListener('error', function (e) { window.__BOOTERR.push(String(e.message || e.error || '脚本错误')); });
+    window.addEventListener('unhandledrejection', function (e) { window.__BOOTERR.push(String(e.reason && e.reason.message || e.reason || '未处理的异步错误')); });
+    window.__NET = { fetch: 0, xhr: 0, websocket: 0, beacon: 0, external: 0, requests: [] };
+    (function () {
+      function audit(kind, raw) {
+        var url = typeof raw === 'string' ? raw : (raw && raw.url) || '';
+        try {
+          var parsed = new URL(url, location.href);
+          var external = (parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.origin !== location.origin;
+          window.__NET[kind]++;
+          window.__NET.requests.push({ kind: kind, url: parsed.href, external: external });
+          if (external) window.__NET.external++;
+        } catch (_) {
+          window.__NET[kind]++;
+          window.__NET.requests.push({ kind: kind, url: String(url), external: false });
+        }
+      }
+      if (window.fetch) {
+        var originalFetch = window.fetch;
+        window.fetch = function () { audit('fetch', arguments[0]); return originalFetch.apply(this, arguments); };
+      }
+      if (window.XMLHttpRequest) {
+        var open = window.XMLHttpRequest.prototype.open;
+        window.XMLHttpRequest.prototype.open = function (method, url) { audit('xhr', url); return open.apply(this, arguments); };
+      }
+      if (window.WebSocket) {
+        var NativeSocket = window.WebSocket;
+        window.WebSocket = new Proxy(NativeSocket, { construct: function (target, args) { audit('websocket', args[0]); return Reflect.construct(target, args); } });
+      }
+      if (navigator.sendBeacon) {
+        var beacon = navigator.sendBeacon.bind(navigator);
+        navigator.sendBeacon = function (url, data) { audit('beacon', url); return beacon(url, data); };
+      }
+    }());
+  </script>
+  <style>
+    :root{color-scheme:dark;--ink:#070b10;--panel:#0e151d;--line:rgba(232,180,90,.3);--accent:#e8b45a;--accent2:#8fd9cf;--text:#f3eee4;--muted:#a7b0b8;--bad:#ff7b85;--good:#87e0bd}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--text);font-family:"Noto Serif SC","Songti SC","STSong","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif}
+    body{background-image:radial-gradient(circle at 50% 0,rgba(232,180,90,.08),transparent 55%)}
+    button{font:inherit;color:var(--text);background:rgba(18,27,36,.88);border:1px solid rgba(232,180,90,.26);border-radius:8px;padding:9px 13px;cursor:pointer;transition:background .16s,border-color .16s,transform .08s;min-height:42px}
+    button:hover{border-color:var(--accent);background:rgba(35,45,52,.94)}
+    button:active{transform:translateY(1px)}
+    button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    button.primary{background:linear-gradient(135deg,var(--accent),#c98e38);color:#1b1307;border-color:transparent;font-weight:800;letter-spacing:.08em}
+    button.primary:hover{filter:brightness(1.08)}
+    button.active{background:rgba(232,180,90,.22);border-color:var(--accent);color:#ffe7bc}
+    button.ghost{background:transparent;border-color:rgba(255,255,255,.14);color:var(--muted)}
+    button.small{padding:6px 9px;min-height:34px;font-size:12px}
+    .hidden{display:none!important}
+    #app{position:fixed;inset:0}
+    #stage-wrap{position:relative;width:100%;height:100%;overflow:hidden;background:#05080c}
+    #stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+    #hud{position:absolute;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(180deg,rgba(4,8,12,.82),rgba(4,8,12,.12));pointer-events:none}
+    #hud>*{pointer-events:auto}
+    .hud-chapter{font-size:13px;letter-spacing:.08em;color:#f1dfc0;text-shadow:0 2px 10px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+    .hud-day{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent2);border:1px solid rgba(143,217,207,.4);padding:4px 8px;border-radius:999px;white-space:nowrap}
+    .hud-count{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);white-space:nowrap}
+    .hud-spacer{flex:1}
+    .hud-buttons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+    .hud-buttons button{padding:7px 10px;font-size:12px;background:rgba(10,17,24,.72);min-height:36px}
+    #chapter-banner{position:absolute;z-index:25;left:0;right:0;top:16%;text-align:center;pointer-events:none;text-shadow:0 4px 24px #000}
+    #chapter-banner.animate{animation:bannerIn 2.1s ease both}
+    .chapter-kicker{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.42em;color:var(--accent);margin-bottom:10px}
+    .chapter-title{font-size:clamp(28px,4.6vw,50px);letter-spacing:.16em;color:#fff7e6;font-weight:700}
+    .chapter-sub{font-size:14px;color:#c9d0d6;margin-top:10px;letter-spacing:.14em}
+    @keyframes bannerIn{0%{opacity:0;transform:translateY(14px)}16%{opacity:1;transform:none}74%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+    #dialogue{position:absolute;z-index:22;left:50%;bottom:18px;transform:translateX(-50%);width:min(1040px,94vw);padding:16px 22px 14px;border-radius:14px;border:1px solid rgba(232,180,90,.32);background:linear-gradient(180deg,rgba(8,13,19,.86),rgba(6,10,15,.94));box-shadow:0 18px 60px rgba(0,0,0,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+    .dlg-top{display:flex;align-items:center;gap:10px;min-height:26px;margin-bottom:6px}
+    .speaker{font-size:15px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-shadow:0 0 18px rgba(232,180,90,.35)}
+    .node-tag{margin-left:auto;font:11px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);letter-spacing:.08em}
+    .dlg-text{font-size:clamp(16px,1.75vw,21px);line-height:1.82;min-height:4.4em;letter-spacing:.03em;color:#f5f0e6;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:pre-wrap}
+    .choices{display:grid;gap:8px;margin-top:10px}
+    .choice-btn{display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;padding:11px 14px;font-size:clamp(15px,1.5vw,18px);line-height:1.5;background:rgba(24,34,44,.86);border-color:rgba(232,180,90,.3)}
+    .choice-btn:hover{background:rgba(46,57,62,.95);border-color:var(--accent)}
+    .choice-num{flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font:12px ui-monospace,monospace;margin-top:1px}
+    .continue-hint{margin-top:8px;font-size:12px;color:var(--muted);letter-spacing:.08em;text-align:right;animation:hintPulse 1.7s ease-in-out infinite}
+    @keyframes hintPulse{0%,100%{opacity:.45}50%{opacity:.95}}
+    .screen{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 30%,rgba(8,14,20,.5),rgba(4,7,11,.9) 72%);overflow:auto}
+    .title-card{width:min(900px,96vw);padding:clamp(20px,4vw,42px);border:1px solid rgba(232,180,90,.32);border-radius:18px;background:linear-gradient(160deg,rgba(12,20,28,.9),rgba(6,10,15,.94));box-shadow:0 28px 90px rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+    .title-eyebrow{font:11px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.34em;color:var(--accent);margin-bottom:12px}
+    .title-card h1{font-size:clamp(36px,6vw,68px);line-height:1.08;margin:0;letter-spacing:.12em;color:#fff8ea;text-shadow:0 4px 30px rgba(232,180,90,.2)}
+    .title-en{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.38em;color:var(--accent2);margin:10px 0 4px}
+    .title-sub{font-size:16px;color:#dccfbb;letter-spacing:.1em;margin:8px 0 14px}
+    .title-intro{color:#b9c1c8;font-size:14px;line-height:1.85;max-width:640px;margin:0 0 16px}
+    .title-stats{display:flex;flex-wrap:wrap;gap:8px 16px;font:12px ui-monospace,"Microsoft YaHei",monospace;color:var(--muted);margin-bottom:18px}
+    .title-stats b{color:var(--accent)}
+    .title-buttons{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 14px}
+    .title-buttons button{padding:11px 16px;font-size:14px}
+    .title-meta{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:12px;color:var(--muted);font-size:12px}
+    .ending-card{width:min(720px,94vw);padding:clamp(22px,4vw,40px);border:1px solid rgba(232,180,90,.4);border-radius:18px;background:linear-gradient(165deg,rgba(15,22,30,.95),rgba(6,10,15,.97));box-shadow:0 28px 90px rgba(0,0,0,.65);text-align:center}
+    .ending-rank{font:12px ui-monospace,monospace;letter-spacing:.34em;color:var(--accent);margin-bottom:12px}
+    .ending-title{font-size:clamp(28px,4.4vw,46px);letter-spacing:.14em;margin:0 0 6px;color:#fff7e8}
+    .ending-sub{font-size:13px;color:var(--accent2);letter-spacing:.18em;margin-bottom:18px}
+    .ending-text{font-size:16px;line-height:1.9;color:#e9e3d7;text-align:left;border-left:2px solid rgba(232,180,90,.5);padding-left:16px;margin:0 0 14px;white-space:pre-wrap}
+    .ending-desc{font-size:13px;line-height:1.75;color:var(--muted);margin-bottom:14px}
+    .ending-stats{font:12px ui-monospace,"Microsoft YaHei",monospace;color:var(--accent);margin-bottom:18px}
+    .ending-buttons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+    #panel-backdrop{position:absolute;inset:0;z-index:60;background:rgba(2,5,9,.76);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
+    #panel{width:min(980px,96vw);max-height:88vh;overflow:auto;border:1px solid rgba(232,180,90,.34);border-radius:16px;background:linear-gradient(165deg,#101923,#080d13);box-shadow:0 24px 80px rgba(0,0,0,.7);padding:18px 20px 20px}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.09);padding-bottom:10px;margin-bottom:14px}
+    .panel-head h2{margin:0;font-size:19px;letter-spacing:.12em;color:#f6ead4}
+    .panel-note{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 12px}
+    .gallery-summary{font-size:12px;color:var(--accent);margin-bottom:12px;letter-spacing:.05em}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+    .ending-card-mini,.ending-card{position:relative}
+    .gallery-grid .ending-card{width:auto;padding:13px;border-radius:10px;text-align:left;border:1px solid rgba(255,255,255,.12);background:rgba(15,24,32,.88);box-shadow:none}
+    .gallery-grid .ending-card.unlocked{border-color:rgba(232,180,90,.5);background:linear-gradient(160deg,rgba(32,38,38,.9),rgba(14,20,26,.95))}
+    .gallery-grid .ending-card.locked{opacity:.7}
+    .ending-index{font:10px ui-monospace,monospace;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
+    .ending-name{font-size:16px;font-weight:700;letter-spacing:.08em;margin-bottom:6px;color:#f8eedb}
+    .gallery-grid .ending-card.locked .ending-name{color:#7d8790}
+    .gallery-grid .ending-desc{font-size:12px;line-height:1.65;color:#b8c0c7;margin:0}
+    .ending-badge{position:absolute;right:10px;top:10px;font-size:10px;color:#1b1307;background:var(--accent);padding:2px 7px;border-radius:999px;font-weight:700}
+    .slots-wrap{display:grid;gap:9px}
+    .slot-card{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 13px;background:rgba(15,24,32,.75);display:grid;gap:7px}
+    .slot-head{font-size:13px;color:var(--accent);letter-spacing:.1em}
+    .slot-info{font-size:12px;line-height:1.6;color:#b8c0c7;word-break:break-word}
+    .slot-actions{display:flex;gap:7px;flex-wrap:wrap}
+    .backlog-wrap{display:grid;gap:6px}
+    .backlog-item{display:grid;gap:3px;text-align:left;width:100%;padding:9px 11px;background:rgba(17,26,34,.82);border-color:rgba(255,255,255,.1)}
+    .backlog-meta{font:10px ui-monospace,"Microsoft YaHei",monospace;color:var(--accent2)}
+    .backlog-text{font-size:13px;color:#d9dee2;line-height:1.5}
+    .menu-wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .menu-wrap button{padding:13px;font-size:14px}
+    #toast{position:absolute;z-index:80;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;pointer-events:none;padding:9px 16px;border-radius:999px;background:rgba(8,13,18,.94);border:1px solid rgba(232,180,90,.45);color:#f4ead9;font-size:13px;transition:opacity .2s,transform .2s;max-width:92vw;text-align:center}
+    #toast.show{opacity:1;transform:translate(-50%,0)}
+    #toast.error{border-color:var(--bad);color:#ffc4c9}
+    #test-report{position:absolute;z-index:90;left:10px;top:10px;max-width:min(720px,92vw);max-height:60vh;overflow:auto;background:rgba(4,8,12,.92);border:1px solid rgba(143,217,207,.4);padding:10px;font:11px ui-monospace,monospace;color:#c8e9e3;white-space:pre-wrap;margin:0}
+    .no-auto *{animation:none!important;transition:none!important}
+    @media (max-width:760px){
+      .hud-chapter{max-width:38vw;font-size:11px}
+      .hud-buttons button{padding:6px 8px;font-size:11px;min-height:32px}
+      #dialogue{left:0;right:0;bottom:0;transform:none;width:100%;border-radius:14px 14px 0 0;padding:12px 14px 10px;max-height:62vh;overflow:auto}
+      .dlg-text{font-size:16px;line-height:1.7;min-height:4em}
+      .title-card{padding:20px}
+      .title-buttons button{flex:1 1 40%;padding:11px 10px;font-size:13px}
+      .menu-wrap{grid-template-columns:1fr}
+      .ending-card{padding:20px 16px}
+    }
+    .title-daily{margin:0 0 12px;font-size:13px;color:var(--accent2);letter-spacing:.06em}
+    .graph-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-bottom:10px}
+    .legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+    .legend-dot.unlocked{background:var(--accent)}
+    .legend-dot.locked{background:#46515c}
+    .legend-dot.ending{background:#d86a78}
+    .legend-dot.choice{background:var(--accent2)}
+    .graph-scroll{overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(5,9,14,.75);max-height:66vh}
+    .graph-svg{display:block;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+    .graph-chapter{fill:var(--accent);font-size:12px;letter-spacing:.08em}
+    .graph-edge{stroke:rgba(160,180,195,.16);stroke-width:1}
+    .graph-edge.unlocked{stroke:rgba(143,217,207,.42)}
+    .graph-node .graph-shape{fill:#3b4650;stroke:#586571;stroke-width:1.2}
+    .graph-node.type-choice .graph-shape{fill:#2c5b62;stroke:#5ca9b0}
+    .graph-node.unlocked .graph-shape{fill:var(--accent);stroke:#fff7e8}
+    .graph-node.type-choice.unlocked .graph-shape{fill:var(--accent2);stroke:#f2fffd}
+    .graph-node.type-ending .graph-shape{fill:#d86a78;stroke:#ffdfe3}
+    .graph-node.locked{opacity:.6}
+    .graph-node.locked .graph-shape{fill:#252d34;stroke:#3a444d}
+    .graph-node.unlocked{cursor:pointer}
+    .graph-node.unlocked:hover .graph-shape{filter:brightness(1.25)}
+    .graph-node.in-history .graph-shape{stroke:#fff;stroke-width:2.2}
+    .graph-node:focus{outline:none}
+    .graph-node:focus .graph-shape{stroke:#fff;stroke-width:2.4}
+    .graph-label{fill:#c9d4dc;font-size:9px;pointer-events:none}
+    .graph-node.locked .graph-label{display:none}
+    .notes-wrap{display:grid;gap:10px}
+    .notes-head{font-size:20px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin-bottom:2px}
+    .note-card{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;background:rgba(15,24,32,.75)}
+    .note-card h3{margin:0 0 6px;font-size:15px;color:#f6ead4;letter-spacing:.08em}
+    .note-card p{margin:0;font-size:13px;line-height:1.8;color:#c3ccd3;white-space:pre-wrap}
+    .share-wrap{display:grid;gap:12px}
+    .share-canvas-frame{max-height:62vh;overflow:auto;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#070b10;display:flex;justify-content:center}
+    .share-canvas{max-width:100%;height:auto;display:block}
+
+    .lang-switch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+    .lang-switch .lang-label{font-size:12px;color:var(--muted);letter-spacing:.08em;margin-right:2px}
+    .lang-btn{padding:6px 11px;font-size:12px;min-height:34px;background:rgba(10,17,24,.72);letter-spacing:.04em}
+    .lang-btn.active{background:rgba(232,180,90,.22);border-color:var(--accent);color:#ffe7bc}
+    .menu-lang{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(12,20,28,.7)}
+    .menu-lang .lang-label{font-size:12px;color:var(--muted);letter-spacing:.08em}
+    .compare-wrap{display:grid;gap:10px}
+    .compare-scroll{overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:10px;max-height:66vh}
+    .compare-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.55}
+    .compare-table th,.compare-table td{padding:8px 9px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top}
+    .compare-table th{position:sticky;top:0;background:#101923;color:var(--accent);letter-spacing:.04em;z-index:1}
+    .compare-table td:first-child{color:var(--muted);font-family:ui-monospace,monospace;white-space:nowrap}
+    .compare-zh{color:#f4ead9}
+    .compare-en{color:#b9dcd7}
+    .char-wrap,.review-wrap,.chapter-wrap,.ach-wrap{display:grid;gap:12px}
+    .char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+    .char-card{border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(15,24,32,.82);overflow:hidden;display:grid}
+    .char-card.unlocked{border-color:rgba(232,180,90,.5)}
+    .char-card.locked{opacity:.78}
+    .char-canvas{width:100%;height:auto;display:block;background:#070b10}
+    .char-info{padding:10px 12px 12px;display:grid;gap:4px}
+    .char-name{font-size:16px;font-weight:700;color:#f8eedb;letter-spacing:.05em}
+    .char-role{font-size:12px;line-height:1.55;color:#b9c4cb}
+    .char-chapters{font-size:11px;line-height:1.5;color:var(--accent2)}
+    .char-badge{justify-self:start;margin-top:2px;font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(232,180,90,.2);color:var(--accent);border:1px solid rgba(232,180,90,.35)}
+    .char-card.locked .char-badge{background:rgba(120,132,144,.15);color:#9aa6b0;border-color:rgba(120,132,144,.3)}
+    .review-section{border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px;background:rgba(9,15,22,.68);display:grid;gap:8px}
+    .review-timeline-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+    .review-timeline-title{font-size:14px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+    .review-timeline-meta{font-size:11px;color:var(--muted)}
+    .review-timeline{list-style:none;margin:0;padding:0;display:grid;gap:5px;max-height:220px;overflow:auto}
+    .timeline-node{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:baseline;padding:5px 8px;border:1px solid rgba(255,255,255,.07);border-radius:7px;background:rgba(18,27,36,.65);font-size:11px}
+    .timeline-index{font:10px ui-monospace,monospace;color:var(--accent)}
+    .timeline-meta{font:10px ui-monospace,monospace;color:var(--accent2);white-space:nowrap}
+    .timeline-text{color:#cfd7dd;line-height:1.45}
+    .review-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+    .review-card{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px;background:rgba(15,24,32,.8);display:grid;gap:6px}
+    .review-card.unlocked{border-color:rgba(232,180,90,.45);background:linear-gradient(160deg,rgba(30,38,40,.9),rgba(14,20,26,.92))}
+    .review-card.locked{opacity:.72}
+    .review-card-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+    .review-card-index{font:10px ui-monospace,monospace;color:var(--muted);letter-spacing:.08em}
+    .review-status{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(232,180,90,.18);color:var(--accent);border:1px solid rgba(232,180,90,.32)}
+    .review-card.locked .review-status{background:rgba(120,132,144,.15);color:#9aa6b0;border-color:rgba(120,132,144,.3)}
+    .review-card-title{font-size:15px;font-weight:700;color:#f8eedb;letter-spacing:.05em}
+    .review-card-summary,.review-card-condition{font-size:12px;line-height:1.65;color:#b9c4cb}
+    .review-card-condition{color:#a8b6bf;border-top:1px dashed rgba(255,255,255,.1);padding-top:6px}
+    .chapter-list{display:grid;gap:9px}
+    .chapter-card{display:grid;gap:5px;width:100%;text-align:left;padding:12px 14px;border-radius:10px;background:rgba(17,26,34,.86);border:1px solid rgba(255,255,255,.12);min-height:0}
+    .chapter-card.unlocked{border-color:rgba(232,180,90,.48);background:linear-gradient(160deg,rgba(32,38,38,.9),rgba(14,20,26,.94))}
+    .chapter-card.unlocked:hover{border-color:var(--accent)}
+    .chapter-card.locked{opacity:.58;cursor:not-allowed;filter:grayscale(.7)}
+    .chapter-card-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+    .chapter-card .chapter-kicker{font:11px ui-monospace,monospace;letter-spacing:.16em;color:var(--accent);margin:0}
+    .chapter-card .chapter-badge{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(232,180,90,.18);color:var(--accent);border:1px solid rgba(232,180,90,.32)}
+    .chapter-card.locked .chapter-badge{background:rgba(120,132,144,.15);color:#9aa6b0;border-color:rgba(120,132,144,.3)}
+    .chapter-card .chapter-title{font-size:16px;letter-spacing:.06em;color:#f8eedb}
+    .chapter-card .chapter-sub{font-size:12px;color:#b9c4cb;letter-spacing:.03em}
+    .chapter-card .chapter-hint{font-size:11px;color:var(--muted)}
+    .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+    .achievement-card{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px;background:rgba(15,24,32,.82);display:grid;gap:7px;justify-items:center;text-align:center}
+    .achievement-card.unlocked{border-color:rgba(232,180,90,.5);background:linear-gradient(165deg,rgba(32,40,42,.92),rgba(14,20,26,.95))}
+    .achievement-card.locked{opacity:.78}
+    .achievement-badge-canvas{width:150px;height:150px;max-width:100%;display:block;border-radius:10px}
+    .ach-title{margin:0;font-size:16px;color:#f8eedb;letter-spacing:.06em}
+    .ach-desc{margin:0;font-size:12px;line-height:1.6;color:#b9c4cb}
+    .ach-progress{margin:0;font:11px ui-monospace,monospace;color:var(--accent2)}
+    .ach-status{font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(232,180,90,.18);color:var(--accent);border:1px solid rgba(232,180,90,.32)}
+    .achievement-card.locked .ach-status{background:rgba(120,132,144,.15);color:#9aa6b0;border-color:rgba(120,132,144,.3)}
+  </style>
+</head>
+<body>
+<div id="app">
+  <div id="stage-wrap">
+    <canvas id="stage" aria-label="故事场景" data-i18n-aria="sceneAria"></canvas>
+    <div id="hud" class="hidden">
+      <span id="hud-chapter" class="hud-chapter"></span>
+      <span id="hud-day" class="hud-day hidden"></span>
+      <span id="hud-daily" class="hud-day hidden"></span>
+      <span class="hud-spacer"></span>
+      <span class="hud-count"><span data-i18n="hudGallery">图鉴</span> <strong id="hud-progress">0/0</strong></span>
+      <div class="hud-buttons">
+        <button id="btn-backlog" type="button" title="回溯已读节点 (B)" data-i18n="hudBacklog" data-i18n-title="hudBacklogTitle">回溯</button>
+        <button id="btn-save" type="button" title="手动存档 (S)" data-i18n="hudSave" data-i18n-title="hudSaveTitle">存档</button>
+        <button id="btn-load-hud" type="button" title="读取存档" data-i18n="hudLoad" data-i18n-title="hudLoadTitle">读档</button>
+        <button id="btn-gallery-hud" type="button" title="结局图鉴 (H)" data-i18n="hudGallery" data-i18n-title="hudGalleryTitle">图鉴</button>
+        <button id="btn-graph" type="button" title="分支图谱 (G)" data-i18n="hudGraph" data-i18n-title="hudGraphTitle">图谱</button>
+        <button id="btn-notes" type="button" title="作者手记 (N)" data-i18n="hudNotes" data-i18n-title="hudNotesTitle">手记</button>
+        <button id="btn-auto" type="button" title="已读文本快进 (F)" data-i18n-title="hudAutoTitle">快进已读：关</button>
+        <button id="btn-mute" type="button" title="静音 (M)" data-i18n-title="hudMuteTitle">音效：开</button>
+        <button id="btn-menu" type="button" title="菜单 (Esc)" data-i18n="hudMenu" data-i18n-title="hudMenuTitle">菜单</button>
+      </div>
+    </div>
+    <div id="chapter-banner" class="hidden"></div>
+    <div id="dialogue" class="hidden">
+      <div class="dlg-top" id="speaker-row">
+        <span id="speaker" class="speaker"></span>
+        <span id="node-tag" class="node-tag"></span>
+      </div>
+      <div id="text" class="dlg-text"></div>
+      <div id="choices" class="choices hidden"></div>
+      <div id="continue-hint" class="continue-hint"></div>
+    </div>
+    <div id="title-screen" class="screen">
+      <div class="title-card">
+        <div class="title-eyebrow" data-i18n="titleEyebrow">STORY ARCADE · 互动叙事</div>
+        <h1 id="title-h">加载中</h1>
+        <div id="title-en" class="title-en"></div>
+        <div id="title-sub" class="title-sub"></div>
+        <p id="title-intro" class="title-intro"></p>
+        <div class="title-stats">
+          <span id="title-stats"></span>
+          <span id="title-best"></span>
+        </div>
+        <div id="title-daily" class="title-daily"></div>
+        <div class="title-buttons">
+          <button id="btn-start" class="primary" type="button" data-i18n="titleStart">开始新故事</button>
+          <button id="btn-daily" type="button">每日挑战</button>
+          <button id="btn-continue" class="hidden" type="button">继续故事</button>
+          <button id="btn-load" type="button" data-i18n="titleLoad">读取存档</button>
+          <button id="btn-gallery" type="button"><span data-i18n="titleGallery">结局图鉴</span> <span id="title-collect"></span></button>
+          <button id="btn-graph-title" type="button" data-i18n="titleGraph">分支图谱</button>
+          <button id="btn-notes-title" type="button" data-i18n="titleNotes">作者手记</button>
+          <button id="btn-compare-title" type="button" data-i18n="titleCompare">结局对照表</button>
+          <button id="btn-characters-title" type="button" data-i18n="titleCharacters">角色图鉴</button>
+          <button id="btn-review-title" type="button" data-i18n="titleEndingReview">结局回顾</button>
+          <button id="btn-chapters-title" type="button" data-i18n="titleChapters">章节直达</button>
+          <button id="btn-achievements-title" type="button" data-i18n="titleAchievements">成就墙</button>
+          <button id="btn-mute-title" type="button">音效：开</button>
+          <button id="btn-share-title" type="button" data-i18n="titleShare">分享进度</button>
+          <button id="btn-home-title" type="button" data-i18n="titleHome">返回首页</button>
+        </div>
+        <div class="lang-switch" id="title-lang-switch" role="group" aria-label="语言" data-i18n-aria="langLabel">
+          <span class="lang-label" data-i18n="langLabel">语言</span>
+          <button id="title-lang-zh" class="lang-btn active" type="button" data-lang="zh" aria-pressed="true">中文</button>
+          <button id="title-lang-en" class="lang-btn" type="button" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <div class="title-meta">
+          <span data-i18n="titleMeta1">纯前端 · 零外部请求 · 断网可玩</span>
+          <span data-i18n="titleMeta2">点击 / 空格推进 · 数字键选择 · 触屏与键鼠双支持</span>
+        </div>
+      </div>
+    </div>
+    <div id="ending-screen" class="screen hidden">
+      <div class="ending-card">
+        <div id="end-rank" class="ending-rank"></div>
+        <h2 id="end-title" class="ending-title"></h2>
+        <div id="end-sub" class="ending-sub"></div>
+        <div id="end-text" class="ending-text"></div>
+        <div id="end-desc" class="ending-desc"></div>
+        <div id="end-stats" class="ending-stats"></div>
+        <div class="ending-buttons">
+          <button id="end-gallery" type="button" data-i18n="endingGallery">结局图鉴</button>
+          <button id="end-review" type="button" data-i18n="titleEndingReview">结局回顾</button>
+          <button id="end-share" type="button" data-i18n="endingShare">分享卡片</button>
+          <button id="end-backlog" type="button" data-i18n="endingBacklog">回溯已读</button>
+          <button id="end-restart" class="primary" type="button" data-i18n="endingRestart">重新开始</button>
+          <button id="end-title-btn" type="button" data-i18n="endingTitleBtn">返回标题</button>
+        </div>
+      </div>
+    </div>
+    <div id="panel-backdrop" class="hidden">
+      <section id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <div class="panel-head">
+          <h2 id="panel-title">面板</h2>
+          <button id="panel-close" class="small" type="button" data-i18n="panelClose">关闭</button>
+        </div>
+        <div id="panel-body"></div>
+      </section>
+    </div>
+    <div id="toast"></div>
+    <pre id="test-report" class="hidden"></pre>
+  </div>
+</div>
+<script src="static/play68.js" defer></script>
+<script src="static/play68bar.js" defer></script>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

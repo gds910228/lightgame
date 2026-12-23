@@ -4,6 +4,7 @@ import { loadAchievements, saveAchievements } from '../services/achievementStora
 import { ACHIEVEMENTS } from '../services/achievementDefinitions';
 import { evaluateAchievements } from '../services/achievementEngine';
 import { hasAnyHighScore } from '../services/progressStorage';
+import { summarizeStoryProgress } from '../services/storyProgress';
 import { useProgress } from './ProgressContext';
 import { useFavorites } from './FavoritesContext';
 
@@ -36,6 +37,7 @@ export const AchievementsProvider: React.FC<{ children: ReactNode }> = ({ childr
 
   // Evaluate achievements whenever progress or favorites change
   useEffect(() => {
+    const storyStats = summarizeStoryProgress(progress);
     const ctx = {
       totalPlays: totalStats.totalPlays,
       distinctGamesPlayed: totalStats.distinctGamesPlayed,
@@ -43,6 +45,9 @@ export const AchievementsProvider: React.FC<{ children: ReactNode }> = ({ childr
       maxPlayCount,
       hasHighScore: hasAnyHighScore(progress),
       favoritesCount: favorites.length,
+      storyCleared: storyStats.storyCleared,
+      storyAllEndings: storyStats.storyAllEndings,
+      storyCollectionRate: storyStats.storyCollectionRate,
     };
     const result = evaluateAchievements(ctx, unlockedRef.current, Date.now());
     if (result.newlyUnlocked.length > 0) {

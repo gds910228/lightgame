@@ -1,97 +1,51 @@
-# 玩家中心专项 · 波次一自检报告
+# 波次一自检报告（Wave 1）
 
-日期：2026-12-11
-范围：M1 `global-search` + M2 `facet-browse` + M3 `player-hub`
-基线：`7b4599b`（原始仓库），运行时资产自托管：`5e783a0`
+日期：2026-12-22
+范围：`glass-orchard`（F 旗舰 + 叙事引擎）+ `vanta-nine`（L1 科幻）
 
 ## 1. 结论
 
-| 模块 | 独立提交 | 测试（连续两轮） | lint | build | 浏览器冒烟 | 控制台 | 外网 |
-|---|---|---|---|---:|---|---:|---:|
-| M1 global-search | `e25f51f feat(app): global-search Global search page with fuzzy matching and hotkey` | 18 files/用例 ×2 全过 | 0 error / 0 warning | ✅ | `/search` 搜索/无结果/`/` 热键 | 0 | 0 |
-| M2 facet-browse | `ee9b390 feat(app): facet-browse Shareable multi-facet catalog filtering` | 24 用例 ×2 全过 | 0 error / 0 warning | ✅ | 122→5→5→tag→清空/深链 | 0 | 0 |
-| M3 player-hub | `f7fa3e9 feat(app): player-hub Aggregated local player profile and records` | 9+9 用例 ×2 全过 | 0 error / 0 warning | ✅ | 统计/收藏/置顶/跨专区一致 | 0 | 0 |
+| 游戏 | 独立提交 | 节点图校验 | autotest（连续两轮） | 控制台 | 外网请求 | 封面 |
+|---|---|---|---|---:|---:|---|
+| `glass-orchard` Glass Orchard《玻璃果园》 | `5a805a9 feat(game): glass-orchard Glass Orchard` | PASS（0 errors） | 30/30、30/30 | 0 error / 0 warning | 0（本地资源 8 个） | 实机剧情截图 640×360 JPEG |
+| `vanta-nine` Vanta Nine《万塔九号》 | `326748c feat(game): vanta-nine Vanta Nine` | PASS（0 errors） | 30/30、30/30 | 0 error / 0 warning | 0 | 实机剧情截图 640×360 JPEG |
 
-全量测试：**111 tests / 9 files**，连续两轮全过。`npm run lint`、`npm run test`、`npm run build` 三绿。
-`npm run validate:games`：**122 games passed**。数量保持 **games.json 122 / metadata 122 / 目录 123**（123 = 122 游戏目录 + README.md）。
+集成状态：`npm run sync-games`、`npm run build:games:list`（跑两遍）、`npm run validate:games` 全绿；`games.json` 124 条、`sitemap.xml` 125 条（首页 + 124 游戏），两款均在列表中且 thumbnail 路径归一化为 `/games/<id>/thumbnail.jpg`。
 
-## 2. 模块交付摘要
+## 2. autotest 结果摘录
 
-### M1 global-search
+### glass-orchard（30 条，两轮全过）
+- 第一轮：`pass:30, fail:0, total:30, done:true`，`__BOOTERR:[]`，`__NET.external:0`，`requests:[]`。
+- 第二轮：`pass:30, fail:0, total:30, done:true`，`__BOOTERR:[]`，`__NET.external:0`。
+- 强制项：01 启动零报错、02 数值有限、03 核心机制数学、04 完成度计分、05 坏结局可达、06 通关结局可达、07 上报帧序 ready→progress→event→gameOver→complete、08 best localStorage 读写还原。
+- 叙事特化：09 输入模拟（Space 跳字 + Digit1 选中后节点/深度/变量变化）、10 分支覆盖（全结局可达 + 零死路 + 零孤立 + 无假分支）、11–15 分支占比/数量/章节/结局/隐藏变量、17 只读 `G.graph()`、18 三槽存档、19 自动存档、20 回溯不覆盖存档、21 结局图鉴持久化、25 整局自动推进无 NaN。
+- 真实路径走查：浏览器中以真实引擎游玩 43 步选择抵达 `true_dawn`，新开一局 43 步抵达 `leave_fog`，`gor.collect` 依次记录 `["true_dawn","leave_fog"]`，图鉴面板开合正常。
 
-- `/search?q=...`，Header 搜索框与 `/` 全局热键；标题/描述/标签/分类模糊搜索。
-- 归一化 + 分词 AND + 字段权重 + 子序列/编辑距离容错；关键词 `<mark>` 高亮。
-- 空态热门词/搜索建议；无结果建议来自真实 tags/categories/titles。
-- 最近搜索 `srch.recent`（最多 8 条，可清空）；旧 `?search=` 兼容读取（回归断言）。
-- 冒烟：`neon` 4 条结果、`sokoban` 命中 Cratecraft、`zzzzzz` 出现建议与 Browse 链接、
-  `/` 聚焦 `#desktop-header-search`。
-
-### M2 facet-browse
-
-- `/browse`；品类/专区、标签、单人/双人/多人多维组合；URL 参数 `q/category/tag/players/sort`。
-- 维度内 OR，跨维度 AND；Players 维度内 AND。玩家模式由 metadata 推断（Duel = single+two-player）。
-- Active chips、Clear all、Share view（剪贴板）、Saved filters `brws.saved`（最多 12）。
-- 0 结果空态；移动端结果优先 + Filters 锚点；标签默认 18 个，可展开全部 320 个。
-- 冒烟：初始 122 → Duel 5 → +Two Player 5 → +tag duel 5 → 深链 5 → Clear all 122。
-
-### M3 player-hub
-
-- `/profile`；Header 头像 / 移动菜单 / 底部 Player 入口。
-- 统计卡：11 plays / 4 games / 18m / 3 favorites / 3/12 achievements / 16 duel matches（seed 数据）。
-- Recent（4 张）、Favorites（3 款）、Achievements 进度与最近解锁、Duel 5 款明细、Workshop 8 款明细。
-- 置顶 `prof.pinned`：1 → 2（点击后持久化，刷新仍在）。
-- 跨专区一致性：`/duels/records` 同为 16 场；`/achievements` 同为 3/12。
-- 顺带修复既有 `FavoritesContext` 在 StrictMode 下先用 `[]` 覆盖旧收藏的竞态；旧收藏刷新后保留。
+### vanta-nine（30 条，两轮全过）
+- 第一轮：`pass:30, fail:0, total:30, done:true`，`__BOOTERR:[]`，`__NET.external:0`。
+- 第二轮：`pass:30, fail:0, total:30, done:true`，`__BOOTERR:[]`，`__NET.external:0`。
+- 含氧气条件分支（`c2_air_route`）与 8 结局状态搜索；输入模拟、分支覆盖、图鉴持久化、存档/回溯、网络审计均通过。
 
 ## 3. 控制台与外网审计摘录
 
-逐路由 CDP 审计（每路由独立新标签、独立加载）：
+- `agent-browser console`：两轮均无 error / warning 输出。
+- `agent-browser errors`：无页面异常。
+- 页面内审计：`window.__NET = {fetch:0,xhr:0,websocket:0,beacon:0,external:0,requests:[]}`。
+- `performance.getEntriesByType('resource')`：仅同源本地 `static/play68*.js` 与 `js/{game,engine,data,art,audio,autotest}.js`。
+- 无外部图片、字体、CDN、WebAudio 素材请求。
 
-```text
-ok   /                                      errors=0 external=0
-ok   /workshops                             errors=0 external=0
-ok   /game/duel-tank-arena                  errors=0 external=0
-ok   /duels                                 errors=0 external=0
-ok   /duels/records                         errors=0 external=0
-ok   /achievements                          errors=0 external=0
-ok   /about                                 errors=0 external=0
-ok   /privacy-policy                        errors=0 external=0
-ok   /terms-of-service                      errors=0 external=0
-ok   /contact                               errors=0 external=0
-ok   /search?q=neon                         errors=0 external=0
-ok   /browse                                errors=0 external=0
-ok   /profile                               errors=0 external=0
-ok   /this-route-does-not-exist             errors=0 external=0
-ALL_OK
-```
+## 4. 节点图统计
 
-证据：`.scratch/audit/wave1-1.json` … `wave1-14.json`、`wave1-regression.jsonl`。
-截图：`.scratch/shots/m1-search.png`、`m1-search-mobile.png`、`m2-browse.png`、
-`m2-browse-mobile.png`、`m3-profile.png`、`m3-profile-mobile.png`。
+| 游戏 | 节点总数 | 分支节点 | 占比 | 线性节点 | 条件跳转 | 章节 | 结局 | 隐藏变量（影响分支） | 最长路径（全/渲染） | 状态数 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| glass-orchard | 131 | 64 | 48.9% | 50 | 7 | 5 | 10 | 4（4） | 74 / 72 | 3066 |
+| vanta-nine | 98 | 49 | 50.0% | 37 | 4 | 3 | 8 | 4（4） | 56 / 54 | 5721 |
 
-## 4. 全站既有页面回归
+两款均满足：全结局可达、零死路（含条件死路）、零孤立节点、无假分支（同节点选项目标及目标文本均不重复）、无环。
 
-- `/` 首页、`/workshops`、`/game/duel-tank-arena`、`/duels`、`/duels/records`、
-  `/achievements`、`/about`、`/privacy-policy`、`/terms-of-service`、`/contact`、404 全部可达。
-- 每页控制台 0 error、外网 0；首页分类栏、收藏入口、成就入口、反馈入口仍在。
-- 修复 `GameCard` 在图片被导航中断时的 `console.error`（非功能错误），避免全站列表刷错误日志。
-- 既有 `/?favorites=true`、`/?category=`、`/?search=` 均保留；Header 搜索改为直达 `/search`。
+## 5. 遗留问题与决策记录
 
-## 5. 运行时零外网治理
-
-原 `index.html` 依赖 Google Fonts / FontAwesome CDN / Google Analytics。已：
-- 自托管 FontAwesome CSS + 4 个 woff2；
-- 自托管 Press Start 2P / Space Grotesk 的 8 个 woff2；
-- 移除 GA 与外部 preconnect/dns-prefetch。
-
-自托管资产位于 `packages/app/public/vendor/`，不是 npm 运行时依赖；`dependencies` 未新增。
-
-## 6. 遗留问题（非阻断）
-
-- 搜索为启发式模糊匹配，不覆盖游戏内关卡名/拼音。
-- 玩家模式由 metadata 推断，非运行时能力探测。
-- 工坊记录只覆盖 8 款 `Workshop` 分类游戏。
-- `index.html` 仍保留 OG 图片等绝对 URL 元数据（不产生请求）。
-- React Router v6 的 Future Flag 警告仍在控制台输出（warning，不是 error）。
-
-**波次一无阻断遗留，直接进入波次二（M4 + M5 + M6）。**
+- **sitemap 再生**：仓库无生成器脚本，新增 `.scratch/regen-sitemap.mjs`（不入库）从 `games.json` 拼接生成 1 首页 + N 游戏条目，已有条目保留原 lastmod，新条目使用 2026-12-22。
+- **旧波次报告同名**：仓库原 `.harness/changes/wave-1/2/3/4-report.md` 属于玩家中心等历史任务，本任务按验收口径覆盖写入 `wave-1/2/3-report.md`。
+- **封面**：环境具备 Chromium 自动化能力，均使用 1280×720 实机剧情分支画面截图后 Lanczos 缩放 640×360 JPEG，未使用纯色占位。
+- **人工体验**：尚未逐一人工通关全部结局（状态空间搜索已证明可达，旗舰另做两条真实路径走查）；音色与真机触控仅做机制/绑定验证。

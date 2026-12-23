@@ -199,6 +199,15 @@ const Header = () => {
                 active={location.pathname === '/workshops'}
               />
               <TopNavLink
+                to="/stories"
+                icon="fa-book-open"
+                color="text-neon-yellow"
+                label={t('nav.stories')}
+                title={t('nav.storiesTitle')}
+                labeled
+                active={location.pathname === '/stories'}
+              />
+              <TopNavLink
                 to="/duels"
                 icon="fa-bolt"
                 color="text-neon-green"

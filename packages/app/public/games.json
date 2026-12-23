@@ -360,6 +360,36 @@
       "type": "local"
     },
     {
+      "id": "cat-multiverse",
+      "title": "Cat's Multiverse 猫的多重宇宙",
+      "category": [
+        "Story",
+        "Comedy",
+        "Adventure"
+      ],
+      "description": "A humorous four-chapter interactive comedy about a cat owner whose Sunday morning turns into a romp through a cat-ruled kingdom, a cat corporate office, a space cat station and a giant litter-box void. 49 branching choices, 7 endings, hidden items and chaos values, built on the reusable Story Arcade narrative engine with autosave, three manual save slots, read-node rewind, and persistent ending gallery. Full Chinese/English language pack with instant in-game switching, bilingual ending guide and share card, and persistent per-game language preference. Includes a persistent character portrait gallery, multi-ending review with run node timeline, unlocked-chapter replay select, and a three-badge achievement wall with Canvas artwork.",
+      "controls": "Click, tap, Space or Enter to skip typewriter text and advance. Choose options by clicking, tapping, or pressing number keys 1-5. Press F to toggle fast-forward for read text, M to mute, B for read-node rewind, S for save slots, H for the ending gallery, and Esc for the menu. Supports touch and keyboard or mouse. Use the 中文 / English buttons on the title screen or pause menu (or press L) to switch languages. Press C for the character gallery, R for ending review, J for chapter select, and A for the achievement wall.",
+      "image": "/games/cat-multiverse/thumbnail.jpg",
+      "thumbnail": "/games/cat-multiverse/thumbnail.jpg",
+      "tags": [
+        "story",
+        "interactive-fiction",
+        "comedy",
+        "cats",
+        "multiverse",
+        "humor",
+        "branching",
+        "canvas",
+        "story-arcade"
+      ],
+      "author": "LightGame",
+      "version": "1.3.0",
+      "storyPrefix": "cat.",
+      "endingCount": 7,
+      "path": "/games/cat-multiverse/index.html",
+      "type": "local"
+    },
+    {
       "id": "ceo-fortune-quiz",
       "title": "CEO Fortune Quiz",
       "category": "Quiz",
@@ -630,6 +660,35 @@
       "featured": false,
       "date_added": "2026-11-17",
       "image": "/games/danmaku-shrine/thumbnail.jpg"
+    },
+    {
+      "id": "dark-fairytales",
+      "title": "Dark Fairytales 黑暗童话集",
+      "category": [
+        "Story",
+        "Fantasy",
+        "Anthology"
+      ],
+      "description": "A four-chapter dark fairy-tale anthology: Little Red Riding Hood, Sleeping Beauty, the Little Mermaid and Hansel and Gretel each ask whether their endings can be rewritten. 49 branching choices, 8 endings, hidden quill/original page/true name/candle, plus branch graph, daily challenge, author notes, ending share card and story achievements. Full Chinese/English language pack with instant in-game switching, bilingual ending guide and share card, and persistent per-game language preference. Includes a persistent character portrait gallery, multi-ending review with run node timeline, unlocked-chapter replay select, and a three-badge achievement wall with Canvas artwork.",
+      "controls": "Click, tap, Space or Enter to skip typewriter text and advance. Choose options by clicking, tapping, or pressing number keys 1-5. Press F to toggle fast-forward for read text, M to mute, B for read-node rewind, S for save slots, H for the ending gallery, G for the branch graph, N for author notes, and Esc for the menu. Supports touch and keyboard or mouse. Use the 中文 / English buttons on the title screen or pause menu (or press L) to switch languages. Press C for the character gallery, R for ending review, J for chapter select, and A for the achievement wall.",
+      "image": "/games/dark-fairytales/thumbnail.jpg",
+      "thumbnail": "/games/dark-fairytales/thumbnail.jpg",
+      "tags": [
+        "story",
+        "interactive-fiction",
+        "fairy-tales",
+        "anthology",
+        "fantasy",
+        "branching",
+        "canvas",
+        "story-arcade"
+      ],
+      "author": "LightGame",
+      "version": "1.3.0",
+      "storyPrefix": "fai.",
+      "endingCount": 8,
+      "path": "/games/dark-fairytales/index.html",
+      "type": "local"
     },
     {
       "id": "deep-catch-saga",
@@ -1128,6 +1187,35 @@
       "featured": false,
       "date_added": "2026-11-19",
       "image": "/games/frostpuck-arena/thumbnail.jpg"
+    },
+    {
+      "id": "glass-orchard",
+      "title": "Glass Orchard 玻璃果园",
+      "category": [
+        "Story",
+        "Mystery",
+        "Adventure"
+      ],
+      "description": "A ten-chapter interactive mystery about a rain-soaked glass orchard that stores deleted memories. 205 branching choices, 14 endings, four hidden variables and affinity, procedural canvas scenes and portraits, WebAudio BGM state changes, autosave, three manual save slots, read-node rewind, persistent ending gallery, branch graph viewer, UTC daily challenge, author notes, downloadable ending share card, and story achievement reporting. Full Chinese/English language pack with instant in-game switching, bilingual ending guide and share card, and persistent per-game language preference. Includes a persistent character portrait gallery, multi-ending review with run node timeline, unlocked-chapter replay select, and a three-badge achievement wall with Canvas artwork.",
+      "controls": "Click, tap, Space or Enter to skip typewriter text and advance. Choose options by clicking, tapping, or pressing number keys 1-6. Press F to toggle fast-forward for read text, M to mute, B for read-node rewind, S for save slots, H for the ending gallery, and Esc for the menu. All controls work with touch and keyboard or mouse. Use the 中文 / English buttons on the title screen or pause menu (or press L) to switch languages. Press C for the character gallery, R for ending review, J for chapter select, and A for the achievement wall.",
+      "image": "/games/glass-orchard/thumbnail.jpg",
+      "thumbnail": "/games/glass-orchard/thumbnail.jpg",
+      "tags": [
+        "story",
+        "interactive-fiction",
+        "visual-novel",
+        "branching",
+        "mystery",
+        "canvas",
+        "narrative",
+        "story-arcade"
+      ],
+      "author": "LightGame",
+      "version": "1.3.0",
+      "storyPrefix": "gor.",
+      "endingCount": 14,
+      "path": "/games/glass-orchard/index.html",
+      "type": "local"
     },
     {
       "id": "glyphbeast-trail",
@@ -1878,6 +1966,36 @@
       "author": "LightGame",
       "version": "1.0.0",
       "path": "/games/moon-rabbit-jump/index.html",
+      "type": "local"
+    },
+    {
+      "id": "mountain-whispers",
+      "title": "Mountain Whispers 山村志怪录",
+      "category": [
+        "Story",
+        "Folklore",
+        "Horror"
+      ],
+      "description": "A three-chapter folk-horror anthology set in Huilong Village: paper coffins that borrow life, lanterns that remember names, and a mountain spirit that keeps the ledger. 49 branching choice nodes and 7 endings built on the reusable Story Arcade narrative engine with hidden variables, autosave, three manual save slots, read-node rewind, and persistent ending gallery. Full Chinese/English language pack with instant in-game switching, bilingual ending guide and share card, and persistent per-game language preference. Includes a persistent character portrait gallery, multi-ending review with run node timeline, unlocked-chapter replay select, and a three-badge achievement wall with Canvas artwork.",
+      "controls": "Click, tap, Space or Enter to skip typewriter text and advance. Choose options by clicking, tapping, or pressing number keys 1-5. Press F to toggle fast-forward for read text, M to mute, B for read-node rewind, S for save slots, H for the ending gallery, and Esc for the menu. Supports touch and keyboard or mouse. Use the 中文 / English buttons on the title screen or pause menu (or press L) to switch languages. Press C for the character gallery, R for ending review, J for chapter select, and A for the achievement wall.",
+      "image": "/games/mountain-whispers/thumbnail.jpg",
+      "thumbnail": "/games/mountain-whispers/thumbnail.jpg",
+      "tags": [
+        "story",
+        "interactive-fiction",
+        "folklore",
+        "chinese-folklore",
+        "anthology",
+        "mystery",
+        "branching",
+        "canvas",
+        "story-arcade"
+      ],
+      "author": "LightGame",
+      "version": "1.3.0",
+      "storyPrefix": "mtw.",
+      "endingCount": 7,
+      "path": "/games/mountain-whispers/index.html",
       "type": "local"
     },
     {
@@ -3266,6 +3384,34 @@
       "thumbnail": "/games/secret-admirer-quiz/icon.png"
     },
     {
+      "id": "sect-of-blades",
+      "title": "Sect of Blades 门派恩怨录",
+      "category": [
+        "Story",
+        "Wuxia",
+        "Adventure"
+      ],
+      "description": "A three-chapter wuxia interactive drama: return to the Azure Edge Sect after seven years, investigate the master's death during a three-sect tribunal, recover the legendary Nightglow Sword, and decide between the old oath, the sect, and revenge across 49 branching choices and 7 endings. Includes branch graph, daily challenge, author notes, ending share card and story achievements. Full Chinese/English language pack with instant in-game switching, bilingual ending guide and share card, and persistent per-game language preference. Includes a persistent character portrait gallery, multi-ending review with run node timeline, unlocked-chapter replay select, and a three-badge achievement wall with Canvas artwork.",
+      "controls": "Click, tap, Space or Enter to skip typewriter text and advance. Choose options by clicking, tapping, or pressing number keys 1-5. Press F to toggle fast-forward for read text, M to mute, B for read-node rewind, S for save slots, H for the ending gallery, G for the branch graph, N for author notes, and Esc for the menu. Supports touch and keyboard or mouse. Use the 中文 / English buttons on the title screen or pause menu (or press L) to switch languages. Press C for the character gallery, R for ending review, J for chapter select, and A for the achievement wall.",
+      "image": "/games/sect-of-blades/thumbnail.jpg",
+      "thumbnail": "/games/sect-of-blades/thumbnail.jpg",
+      "tags": [
+        "story",
+        "interactive-fiction",
+        "wuxia",
+        "martial-arts",
+        "branching",
+        "canvas",
+        "story-arcade"
+      ],
+      "author": "LightGame",
+      "version": "1.3.0",
+      "storyPrefix": "wud.",
+      "endingCount": 7,
+      "path": "/games/sect-of-blades/index.html",
+      "type": "local"
+    },
+    {
       "id": "shadowspire-ninja",
       "title": "Shadowspire Ninja 影峰登天",
       "category": [
@@ -3461,6 +3607,36 @@
       "controls": "Use Arrow Keys to move the snake. Eat the food to grow longer. Avoid hitting walls and your own tail.",
       "thumbnail": "/games/snake-classic/cover.svg",
       "path": "/games/snake-classic/index.html",
+      "type": "local"
+    },
+    {
+      "id": "snowbound-manor",
+      "title": "Snowbound Manor 雪困山庄",
+      "category": [
+        "Story",
+        "Mystery",
+        "Detective"
+      ],
+      "description": "A fair-play closed-circle whodunit: a blizzard seals off Snowbound Manor, its owner dies inside a locked study, and five guests each guard a secret. Gather medical, ledger, will and footprint evidence across 49 branching choices and accuse the right culprit in 8 endings. Built on the reusable Story Arcade narrative engine with hidden evidence flags, autosave, three manual save slots, read-node rewind, and persistent ending gallery. Full Chinese/English language pack with instant in-game switching, bilingual ending guide and share card, and persistent per-game language preference. Includes a persistent character portrait gallery, multi-ending review with run node timeline, unlocked-chapter replay select, and a three-badge achievement wall with Canvas artwork.",
+      "controls": "Click, tap, Space or Enter to skip typewriter text and advance. Choose options by clicking, tapping, or pressing number keys 1-5. Press F to toggle fast-forward for read text, M to mute, B for read-node rewind, S for save slots, H for the ending gallery, and Esc for the menu. Supports touch and keyboard or mouse. Use the 中文 / English buttons on the title screen or pause menu (or press L) to switch languages. Press C for the character gallery, R for ending review, J for chapter select, and A for the achievement wall.",
+      "image": "/games/snowbound-manor/thumbnail.jpg",
+      "thumbnail": "/games/snowbound-manor/thumbnail.jpg",
+      "tags": [
+        "story",
+        "interactive-fiction",
+        "mystery",
+        "whodunit",
+        "closed-circle",
+        "detective",
+        "branching",
+        "canvas",
+        "story-arcade"
+      ],
+      "author": "LightGame",
+      "version": "1.3.0",
+      "storyPrefix": "sbm.",
+      "endingCount": 8,
+      "path": "/games/snowbound-manor/index.html",
       "type": "local"
     },
     {
@@ -3698,6 +3874,91 @@
       "controls": "Use Arrow Left/Right to move, Arrow Down to speed up descent, Arrow Up to rotate, Space to hard drop.",
       "thumbnail": "/games/tetris-classic/cover.svg",
       "path": "/games/tetris-classic/index.html",
+      "type": "local"
+    },
+    {
+      "id": "last-bus",
+      "title": "The Last Bus 末班车",
+      "category": [
+        "Story",
+        "Urban Legend",
+        "Mystery"
+      ],
+      "description": "A three-chapter urban-legend narrative: board the 23:40 Route 404 last bus, deliver each passenger to the stop they have been waiting for, and decide who drives the bus to its final terminal across 49 branching choices and 7 endings. Includes branch graph, daily challenge, author notes, ending share card and story achievements. Full Chinese/English language pack with instant in-game switching, bilingual ending guide and share card, and persistent per-game language preference. Includes a persistent character portrait gallery, multi-ending review with run node timeline, unlocked-chapter replay select, and a three-badge achievement wall with Canvas artwork.",
+      "controls": "Click, tap, Space or Enter to skip typewriter text and advance. Choose options by clicking, tapping, or pressing number keys 1-5. Press F to toggle fast-forward for read text, M to mute, B for read-node rewind, S for save slots, H for the ending gallery, G for the branch graph, N for author notes, and Esc for the menu. Supports touch and keyboard or mouse. Use the 中文 / English buttons on the title screen or pause menu (or press L) to switch languages. Press C for the character gallery, R for ending review, J for chapter select, and A for the achievement wall.",
+      "image": "/games/last-bus/thumbnail.jpg",
+      "thumbnail": "/games/last-bus/thumbnail.jpg",
+      "tags": [
+        "story",
+        "interactive-fiction",
+        "urban-legend",
+        "mystery",
+        "branching",
+        "canvas",
+        "story-arcade"
+      ],
+      "author": "LightGame",
+      "version": "1.3.0",
+      "storyPrefix": "bus.",
+      "endingCount": 7,
+      "path": "/games/last-bus/index.html",
+      "type": "local"
+    },
+    {
+      "id": "day-loop",
+      "title": "The Nth Day 同一天的第 N 次轮回",
+      "category": [
+        "Story",
+        "Sci-Fi",
+        "Mystery"
+      ],
+      "description": "A three-chapter time-loop mystery: wake up at 7:00 again and again, find the clock-tower anchor, uncover the 21:47 accident, and decide whether to break the loop, stay with Xia Zhi, or become the next anchor across 49 branching choices and 7 endings. Includes branch graph, daily challenge, author notes, ending share card and story achievements. Full Chinese/English language pack with instant in-game switching, bilingual ending guide and share card, and persistent per-game language preference. Includes a persistent character portrait gallery, multi-ending review with run node timeline, unlocked-chapter replay select, and a three-badge achievement wall with Canvas artwork.",
+      "controls": "Click, tap, Space or Enter to skip typewriter text and advance. Choose options by clicking, tapping, or pressing number keys 1-5. Press F to toggle fast-forward for read text, M to mute, B for read-node rewind, S for save slots, H for the ending gallery, G for the branch graph, N for author notes, and Esc for the menu. Supports touch and keyboard or mouse. Use the 中文 / English buttons on the title screen or pause menu (or press L) to switch languages. Press C for the character gallery, R for ending review, J for chapter select, and A for the achievement wall.",
+      "image": "/games/day-loop/thumbnail.jpg",
+      "thumbnail": "/games/day-loop/thumbnail.jpg",
+      "tags": [
+        "story",
+        "interactive-fiction",
+        "time-loop",
+        "mystery",
+        "branching",
+        "canvas",
+        "story-arcade"
+      ],
+      "author": "LightGame",
+      "version": "1.3.0",
+      "storyPrefix": "lop.",
+      "endingCount": 7,
+      "path": "/games/day-loop/index.html",
+      "type": "local"
+    },
+    {
+      "id": "thirty-day-startup",
+      "title": "Thirty Days of Startup 初创三十天",
+      "category": [
+        "Story",
+        "Workplace",
+        "Simulation"
+      ],
+      "description": "A day-by-day workplace survival story: take over a four-desk startup with thirty days of runway, balance product, runway, team trust and investor interest, uncover the founder's secret, and steer the company through days 1-30 across 49 branching choices and 7 endings. Built on the reusable Story Arcade narrative engine with hidden variables, autosave, three manual save slots, read-node rewind, and persistent ending gallery. Full Chinese/English language pack with instant in-game switching, bilingual ending guide and share card, and persistent per-game language preference. Includes a persistent character portrait gallery, multi-ending review with run node timeline, unlocked-chapter replay select, and a three-badge achievement wall with Canvas artwork.",
+      "controls": "Click, tap, Space or Enter to skip typewriter text and advance. Choose options by clicking, tapping, or pressing number keys 1-5. Press F to toggle fast-forward for read text, M to mute, B for read-node rewind, S for save slots, H for the ending gallery, and Esc for the menu. Supports touch and keyboard or mouse. Use the 中文 / English buttons on the title screen or pause menu (or press L) to switch languages. Press C for the character gallery, R for ending review, J for chapter select, and A for the achievement wall.",
+      "image": "/games/thirty-day-startup/thumbnail.jpg",
+      "thumbnail": "/games/thirty-day-startup/thumbnail.jpg",
+      "tags": [
+        "story",
+        "interactive-fiction",
+        "workplace",
+        "startup",
+        "simulation",
+        "branching",
+        "canvas",
+        "story-arcade"
+      ],
+      "author": "LightGame",
+      "version": "1.3.0",
+      "storyPrefix": "tds.",
+      "endingCount": 7,
+      "path": "/games/thirty-day-startup/index.html",
       "type": "local"
     },
     {
@@ -3992,6 +4253,35 @@
       ],
       "thumbnail": "/games/twins-match-up/logo.jpg",
       "image": "/games/twins-match-up/logo.jpg"
+    },
+    {
+      "id": "vanta-nine",
+      "title": "Vanta Nine 万塔九号",
+      "category": [
+        "Story",
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "description": "A three-chapter sci-fi interactive investigation aboard the silent orbital station Vanta Nine. Question the station AI, search cryo bays, uncover the truth behind ten days of missing records, and steer the fate of the crew across 8 endings. Built on the reusable Story Arcade narrative engine with hidden variables, autosave, three manual save slots, read-node rewind, and persistent ending gallery. Full Chinese/English language pack with instant in-game switching, bilingual ending guide and share card, and persistent per-game language preference. Includes a persistent character portrait gallery, multi-ending review with run node timeline, unlocked-chapter replay select, and a three-badge achievement wall with Canvas artwork.",
+      "controls": "Click, tap, Space or Enter to skip typewriter text and advance. Choose options by clicking, tapping, or pressing number keys 1-4. Press F to toggle fast-forward for read text, M to mute, B for read-node rewind, S for save slots, H for the ending gallery, and Esc for the menu. Supports touch and keyboard or mouse. Use the 中文 / English buttons on the title screen or pause menu (or press L) to switch languages. Press C for the character gallery, R for ending review, J for chapter select, and A for the achievement wall.",
+      "image": "/games/vanta-nine/thumbnail.jpg",
+      "thumbnail": "/games/vanta-nine/thumbnail.jpg",
+      "tags": [
+        "story",
+        "interactive-fiction",
+        "sci-fi",
+        "space-station",
+        "mystery",
+        "branching",
+        "canvas",
+        "story-arcade"
+      ],
+      "author": "LightGame",
+      "version": "1.3.0",
+      "storyPrefix": "vnt.",
+      "endingCount": 8,
+      "path": "/games/vanta-nine/index.html",
+      "type": "local"
     },
     {
       "id": "western-showdown-trio",

@@ -1,0 +1,28 @@
+{
+  "id": "cat-multiverse",
+  "title": "Cat's Multiverse 猫的多重宇宙",
+  "category": [
+    "Story",
+    "Comedy",
+    "Adventure"
+  ],
+  "description": "A humorous four-chapter interactive comedy about a cat owner whose Sunday morning turns into a romp through a cat-ruled kingdom, a cat corporate office, a space cat station and a giant litter-box void. 49 branching choices, 7 endings, hidden items and chaos values, built on the reusable Story Arcade narrative engine with autosave, three manual save slots, read-node rewind, and persistent ending gallery. Full Chinese/English language pack with instant in-game switching, bilingual ending guide and share card, and persistent per-game language preference. Includes a persistent character portrait gallery, multi-ending review with run node timeline, unlocked-chapter replay select, and a three-badge achievement wall with Canvas artwork.",
+  "controls": "Click, tap, Space or Enter to skip typewriter text and advance. Choose options by clicking, tapping, or pressing number keys 1-5. Press F to toggle fast-forward for read text, M to mute, B for read-node rewind, S for save slots, H for the ending gallery, and Esc for the menu. Supports touch and keyboard or mouse. Use the 中文 / English buttons on the title screen or pause menu (or press L) to switch languages. Press C for the character gallery, R for ending review, J for chapter select, and A for the achievement wall.",
+  "image": "thumbnail.jpg",
+  "thumbnail": "thumbnail.jpg",
+  "tags": [
+    "story",
+    "interactive-fiction",
+    "comedy",
+    "cats",
+    "multiverse",
+    "humor",
+    "branching",
+    "canvas",
+    "story-arcade"
+  ],
+  "author": "LightGame",
+  "version": "1.3.0",
+  "storyPrefix": "cat.",
+  "endingCount": 7
+}

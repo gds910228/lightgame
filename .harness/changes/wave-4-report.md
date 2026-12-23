@@ -1,113 +1,38 @@
-# 玩家中心追加模块 · 波次四自检报告
+# Wave 4 追加需求交付报告（Story Arcade v1.1）
 
-日期：2026-12-11
-范围：M9 `game-compare` + M10 `weekly-report` + 全站终检
+- 日期：2026-12-22（UTC）
+- 范围：新增 4 款叙事游戏 + 既有 6 款 v1.1 扩展 + 站点 `/stories` 与叙事成就集成
+- 结论：全部通过；每款独立 commit，仅提交未 push。完整门禁、两轮 autotest、控制台/外网审计与节点图原始输出见各款 `<id>-delivery.md`，全站汇总见 `final-check-report.md`。
 
-## 1. 结论
+## 1. 新增 4 款（独立闭环）
 
-| 模块 | 独立提交 | 测试（连续两轮） | lint | build | 浏览器冒烟 | 控制台 | 外网 |
-|---|---|---|---|---:|---|---:|---:|
-| M9 game-compare | `f1027d8 feat(app): game-compare Side-by-side comparison with local zone records` | 13 用例 ×2 全过 | 0/0 | ✅ | 选择 2/3、满员守卫、对比表、移除、历史 | 0 | 0 |
-| M10 weekly-report | `ca1a347 feat(app): weekly-report Local weekly charts and image export` | 17 用例 ×2 全过 | 0/0 | ✅ | 周聚合/切周/空周/导出/真实游玩采集 | 0 | 0 |
+| 游戏 | 提交 | 章节 | 节点 | 分支 | 结局 | 两轮 autotest | 节点图 |
+|---|---|---:|---:|---:|---:|---|---|
+| `sect-of-blades` Sect of Blades《门派恩怨录》 | `0e95e65 feat(game): sect-of-blades Sect of Blades` | 3 | 95 | 49（51.6%） | 7 | 36/36、36/36 | 全结局可达，0 错误 |
+| `day-loop` The Nth Day《同一天的第 N 次轮回》 | `64ef57a feat(game): day-loop The Nth Day` | 3 | 96 | 49（51.0%） | 7 | 36/36、36/36 | 全结局可达，0 错误 |
+| `last-bus` The Last Bus《末班车》 | `63c6319 feat(game): last-bus The Last Bus` | 3 | 95 | 49（51.6%） | 7 | 36/36、36/36 | 全结局可达，0 错误 |
+| `dark-fairytales` Dark Fairytales《黑暗童话集》 | `22f0f5f feat(game): dark-fairytales Dark Fairytales` | 4 | 98 | 49（50.0%） | 8 | 36/36、36/36 | 全结局可达，0 错误 |
 
-最终全量：**221 tests / 17 files**，连续两轮全过。
-`npm run lint` 0 error / 0 warning；`npm run build` 绿（`index-CJw7EXxA.js` / `index-DonBDzZQ.css`）。
-`npm run validate:games` 122 passed。
+- localStorage 前缀：`wud.` / `lop.` / `bus.` / `fai.`，互不冲突。
+- 每款均含：分支图谱、UTC 日期种子每日挑战、作者手记、Canvas 结局分享卡片、叙事成就上报、36 条 autotest、G 钩子、DESIGN.md、metadata、实机缩略图、`<id>.md` 与 `<id>-delivery.md`。
 
-## 2. 测试矩阵
+## 2. 既有 6 款 v1.1 升级
 
-| 模块 | 测试文件 | 用例 | 覆盖要点 |
-|---|---|---:|---|
-| M9 | `compareService.test.ts` | 13 | URL 解析/2–3 守卫/上限、选择/最近存储清洗、评分/收藏/进度/对战/工坊拼接、Best/Most/Shared 高亮、输入不变性 |
-| M10 | `weeklyActivity.test.ts` | 17 | 本地日期/周一起点/12 周选项、每日/每游戏记录、周聚合、柱/Top 模型、周环比、存储清洗、导出文件名、不触碰 progress 键回归 |
+| 游戏 | 提交 | 章节 | 节点 | 分支 | 结局 | 两轮 autotest |
+|---|---|---:|---:|---:|---:|---|
+| `glass-orchard` Glass Orchard《玻璃果园》 | `d671c15 feat(game): glass-orchard story arcade v1.1` | 10 | 378 | 205（54.2%） | 14 | 36/36、36/36 |
+| `vanta-nine` Vanta Nine《万塔九号》 | `99ef9dd feat(game): vanta-nine story arcade v1.1` | 3 | 98 | 49（50.0%） | 8 | 36/36、36/36 |
+| `mountain-whispers` Mountain Whispers《山村志怪录》 | `3d88931 feat(game): mountain-whispers story arcade v1.1` | 3 | 98 | 49（50.0%） | 7 | 36/36、36/36 |
+| `thirty-day-startup` Thirty Days of Startup《初创三十天》 | `f7c5464 feat(game): thirty-day-startup story arcade v1.1` | 5 | 103 | 49（47.6%） | 7 | 36/36、36/36 |
+| `cat-multiverse` Cat's Multiverse《猫的多重宇宙》 | `da3e006 feat(game): cat-multiverse story arcade v1.1` | 4 | 96 | 49（51.0%） | 7 | 36/36、36/36 |
+| `snowbound-manor` Snowbound Manor《雪困山庄》 | `664c790 feat(game): snowbound-manor story arcade v1.1` | 4 | 100 | 49（49.0%） | 8 | 36/36、36/36 |
 
-M10 还覆盖 ProgressContext 钩子的真实浏览器验证：进入 aqua-conduit → Play → Exit
-后，今日记录从 `0` 变为 `1 play / 720ms`，证明 M10 采集链路生效。
+- 6 款与原 4 款新作合计 10 款，全部接入：分支图谱、每日挑战、作者手记、结局分享卡片、叙事成就上报；autotest 扩展至 36 条（31–36 为追加断言）。
+- 旗舰额外扩写至 10 章、205 分支节点、14 结局，全部结局可达。
 
-## 3. M9 关键证据
+## 3. 站点集成
 
-- 首页 Compare 按钮选择 Aqua/Cratecraft → 2/3；再选 Duel Tank → 3/3。
-- 第 4 款：119 个未选按钮变为 `Comparison is full (3 games)`，点击后选择数仍为 3。
-- Compare now → `/compare?games=aqua-conduit,cratecraft-workshop,duel-tank-arena`：
-  3 列、10 行属性；评分 5.0/4.0/3.0（Best rated）、My Favorites/Co-op、
-  Duel 5 场、Workshop 850/3、进度 4 plays。
-- Remove 后 URL 与列数变 2；`cmp.recent` 写入 2 组；Recent comparisons 可见。
-- 375px：`innerWidth=375`、`bodyScrollWidth=375`，无整页横向溢出；表格容器内部滚动。
-- 截图：`.scratch/shots/m9-compare.png`、`m9-compare-mobile.png`。
-
-## 4. M10 关键证据
-
-- Seed 本周：50m / 5 plays / 3-of-7；环比 +400%；3 根 SVG 柱；
-  Top 游戏 Aqua Conduit 25m(3) / Cratecraft Workshop 25m(2)。
-- Prev → 10m / 2 plays / 1-of-7 / 1 根柱；空周 → banner + 0 柱。
-- Export → 状态 “Weekly chart exported as PNG.”（Canvas 栅格化成功；headless 下载文件未落地，
-  已用状态与 SVG 模型验证）。
-- 真实 Play/Exit 后今日 aqua 记录 0 → 1 play / 720ms。
-- 375px 移动端图表、摘要、周切换、导出按钮均可用。
-- 截图：`.scratch/shots/m10-weekly.png`、`m10-weekly-mobile.png`。
-
-## 5. 全站回归（生产构建 4173）
-
-```text
-ok   /                                      errors=0 external=0
-ok   /search?q=neon                           errors=0 external=0
-ok   /browse                                  errors=0 external=0
-ok   /browse?sort=rating                      errors=0 external=0
-ok   /profile                                 errors=0 external=0
-ok   /favorites                               errors=0 external=0
-ok   /recommend                               errors=0 external=0
-ok   /compare?games=...                       errors=0 external=0
-ok   /weekly                                  errors=0 external=0
-ok   /settings                                errors=0 external=0
-ok   /workshops                               errors=0 external=0
-ok   /duels                                   errors=0 external=0
-ok   /duels/records                           errors=0 external=0
-ok   /achievements                            errors=0 external=0
-ok   /about                                   errors=0 external=0
-ok   /game/aqua-conduit                       errors=0 external=0
-ok   /privacy-policy                          errors=0 external=0
-ok   /terms-of-service                        errors=0 external=0
-ok   /contact                                 errors=0 external=0
-ok   /this-route-does-not-exist               errors=0 external=0
-ALL_OK
-```
-
-证据：`.scratch/audit/final2-regression.jsonl`、`final2-*.json`。
-
-## 6. 无障碍（M9/M10）
-
-| 页面 | 视口 | heading | missing names | unlabeled | no alt | skip link | 控制台 | 外网 |
-|---|---|---|---:|---:|---:|---|---:|---:|
-| /compare（3 款） | 1440 | 0 | 0 | 0 | 0 | 首 Tab → main | 0 | 0 |
-| /compare（3 款） | 375 | 0 | 0 | 0 | 0 | 首 Tab → main | 0 | 0 |
-| /weekly | 1440 | 0 | 0 | 0 | 0 | 首 Tab → main | 0 | 0 |
-| /weekly | 375 | 0 | 0 | 0 | 0 | 首 Tab → main | 0 | 0 |
-
-Compare 表格使用 `<caption>` + `scope="col/row"`；Weekly SVG 使用 `<title>/<desc>`。
-
-## 7. 计数、依赖与产物
-
-- games.json **122** / public games **122** / dist/games **122** / metadata **122** / 源目录 **123**。
-- `packages/games/` 未改动；`packages/app/package.json` 未新增依赖。
-- 无图表库；Weekly 图表为纯 SVG + CSS。
-- 环境资产自托管继续有效；所有审计路由 external = 0。
-- Compare/Weekly 路由字符串均在构建 bundle 中（玩家中心 8 模块 + 2 追加模块）。
-
-## 8. 交付物
-
-- 设计说明：`.harness/changes/game-compare.md`、`.harness/changes/weekly-report.md`
-- 波次报告：`wave-1-report.md`、`wave-2-report.md`、`wave-3-report.md`、`wave-4-report.md`
-- 截图：`.scratch/shots/m9-compare*.png`、`m10-weekly*.png`
-- 独立 commit：`f1027d8`、`ca1a347`
-
-## 9. 遗留问题（非阻断）
-
-- Compare 最多 3 款；375px 宽表需横向滑动。
-- Weekly 只从 M10 更新后开始记录日粒度历史；更早只有 lifetime 总量。
-- 跨午夜 session 的时长记到 flush 当天。
-- 导出 PNG 在 headless 标签页未落地为文件；真实浏览器使用 Canvas + `<a download>`，
-  栅格化/状态已验证。
-- Vite chunk 600KB > 500KB 警告；项目规则禁止 `manualChunks`，未做代码分割。
-- React Router v6 Future Flag warning 仍在控制台（warning，不是 error）。
-
-**追加模块 M9/M10 与全站终检完成。**
+- 提交：`f70e670 feat(app): add stories landing page and narrative achievements`
+- `/stories` 落地页按 `Story` 分类展示 10 款游戏、各款结局收集进度与总图鉴完成度；Header 与 MobileMenu 加入口。
+- 站点叙事成就：`Story First Clear`、`Every Ending`、`Story Arcade 100%`，通过 `lightgame:report` 的 `progress`/`event` 帧上报；端到端验证见 `final-check-report.md` §3.3。
+- 集成产物：`games.json` 132 条、`sitemap.xml` 133 URL、`dist/games` 132 款、单元测试 244 通过、lint/build 全绿。
